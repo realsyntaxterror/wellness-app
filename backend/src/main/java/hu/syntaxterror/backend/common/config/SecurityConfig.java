@@ -1,4 +1,4 @@
-package hu.syntaxterror.backend.config;
+package hu.syntaxterror.backend.common.config;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;

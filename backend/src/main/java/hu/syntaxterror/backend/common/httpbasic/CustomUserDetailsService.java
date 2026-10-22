@@ -1,6 +1,9 @@
-package hu.syntaxterror.backend.config.httpbasic;
+package hu.syntaxterror.backend.common.httpbasic;
 
+import hu.syntaxterror.backend.user.model.domain.UserEntity;
+import hu.syntaxterror.backend.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -19,16 +22,12 @@ public class CustomUserDetailsService implements UserDetailsService {
     private UserRepository userRepository;
 
     @Override
+    @NullMarked
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        ApplicationUserEntity applicationUser = userRepository.findByEmail(email);
-        if (applicationUser == null) {
-            throw new UsernameNotFoundException("No user found with email: " + email);
-        }
-
+        UserEntity applicationUser = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("No user found with email: " + email));
         String userRole = applicationUser.getUserType().toString();
         List<GrantedAuthority> authorities = AuthorityUtils.createAuthorityList(userRole);
-        return new CustomUserDetails(
-                applicationUser,
-                authorities);
+        return new CustomUserDetails(applicationUser, authorities);
     }
 }
