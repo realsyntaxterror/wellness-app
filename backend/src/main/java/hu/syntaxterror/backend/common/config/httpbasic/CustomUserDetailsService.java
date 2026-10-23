@@ -1,4 +1,4 @@
-package hu.syntaxterror.backend.common.httpbasic;
+package hu.syntaxterror.backend.common.config.httpbasic;
 
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
 import hu.syntaxterror.backend.user.repository.UserRepository;

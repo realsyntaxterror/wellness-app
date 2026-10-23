@@ -18,7 +18,7 @@ export class UserService {
     const headers = new HttpHeaders(userData ? {
       Authorization: 'Basic ' + btoa(userData.email + ':' + userData.password),
     } : {});
-    return this.http.get<AuthenticatedUserDetailsModel>('http://localhost:8080' + '/users/me', {headers: headers})
+    return this.http.get<AuthenticatedUserDetailsModel>('http://localhost:8080/api/login', {headers: headers})
       .pipe(
         tap((user) => {
           this.handleUserData(user);
