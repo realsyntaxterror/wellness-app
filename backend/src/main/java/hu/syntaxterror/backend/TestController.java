@@ -16,9 +16,11 @@ public class TestController {
 
     private final UserService userService;
 
-    @GetMapping("/api/login")
+    @GetMapping("/api/users/me")
     public ResponseEntity<String> getUserInfo(Principal principal) {
         if (principal != null) {
+
+        } else {
 
         }
         return new ResponseEntity<>("Hello World", HttpStatus.OK);
