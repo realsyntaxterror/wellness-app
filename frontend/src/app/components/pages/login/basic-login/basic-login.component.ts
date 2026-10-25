@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {UserService} from "../../../../services/user.service";
 import {FormsModule, NgForm} from "@angular/forms";
 
@@ -11,10 +11,7 @@ import {FormsModule, NgForm} from "@angular/forms";
   templateUrl: './basic-login.component.html',
 })
 export class BasicLoginComponent {
-  constructor(
-    private userService: UserService,
-  ) {
-  }
+  private userService: UserService = inject(UserService);
 
   public form = {
     email: '',

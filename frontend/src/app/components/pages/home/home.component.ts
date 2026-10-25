@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {HttpClient} from "@angular/common/http";
+import {UserService} from "../../../services/user.service";
 
 @Component({
   imports: [],
@@ -7,4 +9,13 @@ import { Component } from '@angular/core';
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
+  private http: HttpClient = inject(HttpClient);
+  private userService: UserService = inject(UserService);
+  constructor() {
+
+  }
+
+  logout(): void {
+    //this.userService.logout();
+  }
 }
