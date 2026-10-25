@@ -1,14 +1,14 @@
 import {inject, Service} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {BehaviorSubject, Observable, Subject, tap} from "rxjs";
-import {AuthenticatedUserDetailsModel} from "../models/authenticated-user-details.model";
+import {AuthenticatedUserModel} from "../models/authenticated-user.model";
 
 @Service()
 export class UserService {
 
   private http: HttpClient = inject(HttpClient);
 
-  readonly INITIAL_USER_STATE: AuthenticatedUserDetailsModel = {
+  readonly INITIAL_USER_STATE: AuthenticatedUserModel = {
     id: 0,
     firstName: '',
     lastName: '',
@@ -31,18 +31,17 @@ export class UserService {
   }
 
 
-  public loggedInUser: BehaviorSubject<AuthenticatedUserDetailsModel> = new BehaviorSubject<AuthenticatedUserDetailsModel>(this.INITIAL_USER_STATE);
+  public loggedInUser: BehaviorSubject<AuthenticatedUserModel> = new BehaviorSubject<AuthenticatedUserModel>(this.INITIAL_USER_STATE);
 
-
-  public getUserInfo(): Observable<AuthenticatedUserDetailsModel> {
-    return this.http.get<AuthenticatedUserDetailsModel>('http://localhost:8080/users/me');
+  public getUserInfo(): Observable<AuthenticatedUserModel> {
+    return this.http.get<AuthenticatedUserModel>('http://localhost:8080/api/users/me');
   };
 
-  basicLogin(userData: any) : Observable<AuthenticatedUserDetailsModel> {
+  basicLogin(userData: any) : Observable<AuthenticatedUserModel> {
     const headers = new HttpHeaders(userData ? {
       Authorization: 'Basic ' + btoa(userData.email + ':' + userData.password),
     } : {});
-    return this.http.get<AuthenticatedUserDetailsModel>('http://localhost:8080/api/users/me', {headers: headers})
+    return this.http.get<AuthenticatedUserModel>('http://localhost:8080/api/users/me', {headers: headers})
       .pipe(
         tap((user) => {
           this.handleUserData(user);
@@ -50,9 +49,9 @@ export class UserService {
       );
   }
 
-  public handleUserData(user: AuthenticatedUserDetailsModel) {
+  public handleUserData(user: AuthenticatedUserModel) {
     if (user) {
-      const authUser: AuthenticatedUserDetailsModel = {
+      const authUser: AuthenticatedUserModel = {
         ...user,
         isAdmin(): boolean {
           return this.role === 'ADMIN';

@@ -4,6 +4,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import {FormsModule} from "@angular/forms";
+import {HTTP_INTERCEPTORS} from "@angular/common/http";
+import {HttpRequestInterceptor} from "./utils/interceptors/http-request.interceptor";
 
 @NgModule({
   declarations: [
@@ -14,7 +16,9 @@ import {FormsModule} from "@angular/forms";
         AppRoutingModule,
         FormsModule
     ],
-  providers: [],
+  providers: [
+    {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor, multi: true}
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

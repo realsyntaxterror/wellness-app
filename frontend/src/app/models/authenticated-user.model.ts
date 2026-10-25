@@ -1,4 +1,4 @@
-export interface AuthenticatedUserDetailsModel {
+export interface AuthenticatedUserModel {
   id: number;
   role: string;
   firstName: string;
