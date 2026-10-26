@@ -1,6 +1,7 @@
 package hu.syntaxterror.backend.common.config;
 
 import hu.syntaxterror.backend.common.config.httpbasic.CustomUserDetailsService;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -30,6 +31,8 @@ public class SecurityConfig {
     @Value("${cors-policies}")
     private String[] corsPolicies;
 
+    private final CustomLogoutSuccessHandler customLogoutSuccessHandler;
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         setupBasicAuth(http);
@@ -47,7 +50,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/login").permitAll()
                         .anyRequest().authenticated()
                 )
-                .httpBasic(Customizer.withDefaults())
+                .httpBasic(httpBasic -> httpBasic
+                        .authenticationEntryPoint((request, response, authException) -> {
+                                    // Just send a clean 401 status code instead of the header that triggers the popup
+                                    response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");}))
                 .sessionManagement(
                         session -> session
                                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
@@ -59,6 +65,7 @@ public class SecurityConfig {
                         .logoutUrl("/api/logout")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
+                        .logoutSuccessHandler(customLogoutSuccessHandler)
                 )
                 ;
         //@formatter:on

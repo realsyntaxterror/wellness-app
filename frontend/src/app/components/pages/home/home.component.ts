@@ -11,11 +11,15 @@ import {UserService} from "../../../services/user.service";
 export class HomeComponent {
   private http: HttpClient = inject(HttpClient);
   private userService: UserService = inject(UserService);
-  constructor() {
-
-  }
 
   logout(): void {
-    //this.userService.logout();
+    this.userService.logout().subscribe({
+      next: () => {
+
+      },
+      error: err => {
+
+      }
+    });
   }
 }

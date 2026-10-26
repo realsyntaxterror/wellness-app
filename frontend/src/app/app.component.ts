@@ -19,41 +19,15 @@ export class AppComponent implements OnInit {
     this.userService.loggedInUser.subscribe((user) => {
       this.loggedInUser = user && user.isLoggedIn() ? user : null;
 
-      if (this.loggedInUser) {
-        if (this.router.url === '/login' || this.router.url === '/') {
-          this.router.navigateByUrl('/home');
-        }
-      } else {
-        if (this.router.url !== '/login') {
-          this.router.navigateByUrl('/login');
-        }
+      if (this.loggedInUser && (this.router.url === '/login' || this.router.url === '/')) {
+        this.router.navigateByUrl('/home');
+      } else if (!this.loggedInUser && this.router.url !== '/login') {
+        this.router.navigateByUrl('/login');
       }
     });
 
-    this.getUserInfo();
-  }
-
-  public getUserInfo(): void {
+    // only do this once on app startup
     this.userService.getUserInfo().subscribe({
-      next: (user) => {
-        const authUser: AuthenticatedUserModel = {
-          ...user,
-          isAdmin(): boolean {
-            return this.role === 'ADMIN';
-          },
-          isServicer(): boolean {
-            return this.role === 'SERVICER';
-          },
-          isUser(): boolean {
-            return this.role === 'USER';
-          },
-          isLoggedIn(): boolean {
-            return true;
-          },
-        };
-
-        this.userService.loggedInUser.next(authUser);
-      },
       error: () => {
         this.userService.loggedInUser.next(this.userService.INITIAL_USER_STATE);
       }
