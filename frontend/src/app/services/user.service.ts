@@ -69,4 +69,7 @@ export class UserService {
     );
   };
 
+  public adminButton() : Observable<{ message: string }> {
+    return this.http.get<{ message: string }>('http://localhost:8080/api/adminButton');
+  }
 }
