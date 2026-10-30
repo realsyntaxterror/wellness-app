@@ -85,4 +85,9 @@ public class ServiceCatalogService {
 
         return serviceRepository.save(service);
     }
+
+    public void deleteService(Long id){
+        ServiceEntity service = getService(id);
+        serviceRepository.delete(service);
+    }
 }
