@@ -8,8 +8,7 @@ export const adminAuthGuard: CanActivateFn = (route, state) => {
 
   const user = userService.loggedInUser.getValue();
 
-  console.log(user);
   return user && user.isLoggedIn() && user.isAdmin()
     ? true
-    : router.createUrlTree(['']);
+    : router.createUrlTree(['/home']);
 };

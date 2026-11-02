@@ -23,6 +23,7 @@ export class UserService {
 
   public loggedInUser: BehaviorSubject<AuthenticatedUserModel> = new BehaviorSubject<AuthenticatedUserModel>(this.INITIAL_USER_STATE);
 
+
   private toAuthenticatedUser(user: Partial<AuthenticatedUserModel> | null): AuthenticatedUserModel {
     const safeUser = user ?? {};
 
@@ -71,5 +72,9 @@ export class UserService {
 
   public adminButton() : Observable<{ message: string }> {
     return this.http.get<{ message: string }>('http://localhost:8080/api/adminButton');
+  }
+
+  public publicButton() : Observable<{ message: string }> {
+    return this.http.get<{ message: string }>('http://localhost:8080/api/public');
   }
 }

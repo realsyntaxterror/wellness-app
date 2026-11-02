@@ -10,5 +10,5 @@ export const servicerAuthGuard: CanActivateFn = (route, state) => {
 
   return user && user.isLoggedIn() && user.isServicer()
     ? true
-    : router.createUrlTree(['']);
+    : router.createUrlTree(['/home']);
 };

@@ -37,5 +37,10 @@ public class TestController {
         return new ResponseEntity<>(Map.of("message", "Ezt a végpontot csak adminok érhetik el"), HttpStatus.OK);
     }
 
+    @GetMapping("api/public")
+    public ResponseEntity<Map<String, String>> getPublicInfo() {
+        return new ResponseEntity<>(Map.of("message", "Ezt a végpontot mindenki elérheti"), HttpStatus.OK);
+    }
+
 
 }

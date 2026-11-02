@@ -13,7 +13,10 @@ A wellness-alkalmazás a *feedback-app*-hoz hasonlóan HTTP Basic hitelesítést
     * Végpont: `POST /api/logout`
     * Működés: Kitörli a `JSESSIONID` cookie-t, és lefuttatja a `customLogoutSuccessHandler`-t.
 * **Felhasználó betöltése:** A `CustomUserDetailsService` email-cím alapján tölti be a felhasználót, majd a `user.getUserType()` alapján generálja a Spring-jogosultságokat.
-
+* **Frontend session kezelés:** A böngésző kezeli automatikusan, viszont, hogy elküldje a cookie-t a kérésekkel a `withCredentials: true`-t kell tartalmaznia, 
+hogy ne kelljen minden kéréshez oda írni egy interceptor lett létrehozva a `frontend/src/app/utils/interceptors` mappában.
+* **Komponens levédés:** auth.guard-okkal van megoldva, ezek a `frontend/src/app/utils/guards` mappában találhatóak.
+* **app.component:** Felhasználói betöltés illetve ha nincs bejelentkezés, a login oldalra navígálás, ehhez jobb esetben nem kell nyúlnod.
 ---
 
 ## Bejelentkezési folyamat
