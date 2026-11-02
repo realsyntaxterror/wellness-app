@@ -4,7 +4,5 @@ import hu.syntaxterror.backend.notification.model.dto.BookingNotificationDto;
 
 public interface NotificationSender {
 
-    void sendBookingConfirmation(BookingNotificationDto notification);
-
-    void sendBookingChanged(BookingNotificationDto notification, String modificationLink);
+    void send(BookingNotificationDto notification);
 }

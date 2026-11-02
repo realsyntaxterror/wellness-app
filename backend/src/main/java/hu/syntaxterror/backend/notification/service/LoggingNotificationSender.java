@@ -1,25 +1,24 @@
 package hu.syntaxterror.backend.notification.service;
 
 import hu.syntaxterror.backend.notification.model.dto.BookingNotificationDto;
+import hu.syntaxterror.backend.notification.model.dto.NotificationMessage;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
-
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
+@ConditionalOnProperty(prefix = "app.notification", name = "mode", havingValue = "logging", matchIfMissing = true)
 public class LoggingNotificationSender implements NotificationSender {
 
-    @Override
-    public void sendBookingConfirmation(BookingNotificationDto notification) {
-        log.info("[értesítés]foglalás megerősítve {}: {} -val/vel {} az alábbi időpontban {} {}",
-                notification.recipientEmail(), notification.serviceName(), notification.servicerName(),
-                notification.sessionDate(), notification.startTime());
-    }
+    private final NotificationMessageBuilder messageBuilder;
 
     @Override
-    public void sendBookingChanged(BookingNotificationDto notification, String modificationLink) {
-        log.info("[értesítés]foglalás módosítva, értesítés {}: {} -val/vel {} az alábbi időpontban {} ({})",
-                notification.recipientEmail(), notification.serviceName(), notification.servicerName(),
-                notification.sessionDate(), notification.startTime(), modificationLink);
+    public void send(BookingNotificationDto notification) {
+        NotificationMessage message = messageBuilder.build(notification);
+        log.info("[értesítés] címzett: {}, tárgy: {}\n{}",
+                notification.recipientEmail(), message.subject(), message.body());
     }
 }
