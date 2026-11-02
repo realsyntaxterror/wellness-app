@@ -73,4 +73,21 @@ public class ServiceCatalogService {
                 .build();
         return serviceSessionRepository.save(session);
     }
+
+    public ServiceEntity updateService(Long id, CreateServiceDto dto) {
+        ServiceEntity service = getService(id);
+
+        service.setName(dto.name());
+        service.setDescription(dto.description());
+        service.setPrice(dto.price());
+        service.setMinParticipants(dto.minParticipants());
+        service.setMaxParticipants(dto.maxParticipants());
+
+        return serviceRepository.save(service);
+    }
+
+    public void deleteService(Long id){
+        ServiceEntity service = getService(id);
+        serviceRepository.delete(service);
+    }
 }
