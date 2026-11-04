@@ -1,19 +1,20 @@
 import {ChangeDetectorRef, Component, inject} from '@angular/core';
-import {HttpClient} from "@angular/common/http";
 import {UserService} from "../../../services/user.service";
 import {RouterLink} from "@angular/router";
+import {HeaderComponent} from "../../shared-components/header/header.component";
 
 @Component({
   imports: [
-    RouterLink
+    RouterLink,
+    HeaderComponent
   ],
   selector: 'app-home',
   styleUrl: './home.component.scss',
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
-  private userService: UserService = inject(UserService);
-  private cdr = inject(ChangeDetectorRef);
+  private readonly userService: UserService = inject(UserService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   protected message: string = '';
 

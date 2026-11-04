@@ -1,6 +1,9 @@
-<p>Gratulálok, sikeresen bejelentkeztél!</p>
-<p> </p>
-<button (click)="logout()">Kijelentkezés</button>
-<button (click)="adminButton()">Admin gomb</button>
-<p>üzenet: {{message}}</p>
-<button routerLink="/admin">Admin page</button>
+<app-header></app-header>
+<div class="container mt-5">
+    <p>Gratulálok, sikeresen bejelentkeztél!</p>
+    <p> </p>
+    <button (click)="logout()">Kijelentkezés</button>
+    <button (click)="adminButton()">Admin gomb</button>
+    <p>üzenet: {{message}}</p>
+    <button routerLink="/admin">Admin page</button>
+</div>
