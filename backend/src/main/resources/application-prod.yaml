@@ -1,0 +1,54 @@
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+        secure: true
+
+spring:
+  datasource:
+    #    TODO prod env DB data
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+#  security:
+#    oauth2:
+    #      client:
+    #        registration:
+    #          github:
+    #            # TODO GitHub Oauth2 Client
+    #            clientId: ${OAUTH2_GITHUB_CLIENT_ID}
+    #            clientSecret: ${OAUTH2_GITHUB_CLIENT_SECRET}
+    #       redirectUri: https://syntax-terror.progmasters.hu/login/oauth2/code/{registrationId}
+    #     google:
+    #       clientId: ${OAUTH2_GOOGLE_CLIENT_ID}
+    #       clientSecret: ${OAUTH2_GOOGLE_CLIENT_SECRET}
+    #       scope:
+    #         - openid
+    #         - profile
+    #         - email
+  #       redirectUri: https://syntax-terror.progmasters.hu/login/oauth2/code/{registrationId}
+  #logging:
+    #level:
+    #root: WARN
+  #hu.progmasters: TRACE
+
+# TODO
+#email-redirect-url: https://syntax-terror.progmasters.hu
+#successful-login-redirect-url: https://syntax-terror.progmasters.hu
+#failed-login-redirect-url: https://syntax-terror.progmasters.hu/login?error=true
+
+#cors-policies: https://syntax-terror.progmasters.hu
+
+# TODO
+  #github:
+    #  webhook:
+  #    endpoint: https://syntax-terror.progmasters.hu/api/github/webhooks
+    #  token:
+#    path: /path/to/tokens.json
