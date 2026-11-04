@@ -5,7 +5,7 @@ target/
 !**/src/test/**/target/
 .idea/*.xml
 
-deploy-app.sh.sh
+deploy-app.sh
 
 ### STS ###
 .apt_generated
