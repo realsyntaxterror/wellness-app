@@ -5,6 +5,7 @@ import {HomeComponent} from "./components/pages/home/home.component";
 import {authGuard} from "./utils/guards/auth.guard";
 import {AdminpageComponent} from "./components/pages/adminpage/adminpage.component";
 import {adminAuthGuard} from "./utils/guards/admin-auth.guard";
+import {GuestDemoComponent} from "./components/pages/guest-demo/guest-demo.component";
 
 
 const routes: Routes = [
@@ -12,6 +13,7 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'home', component: HomeComponent, canActivate: [authGuard]},
   {path: 'admin', component: AdminpageComponent, canActivate: [adminAuthGuard]},
+  {path: 'guest', component: GuestDemoComponent}
 ];
 
 @NgModule({

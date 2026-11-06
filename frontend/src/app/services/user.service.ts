@@ -77,4 +77,12 @@ export class UserService {
   public publicButton() : Observable<{ message: string }> {
     return this.http.get<{ message: string }>('http://localhost:8080/api/public');
   }
+
+  public saveGuestData(data: string) : Observable<void> {
+    return this.http.post<void>('http://localhost:8080/api/public/guest', data);
+  }
+
+  public getGuestData() : Observable<{ message: string }> {
+    return this.http.get<{ message: string }>('http://localhost:8080/api/public/guest');
+  }
 }
