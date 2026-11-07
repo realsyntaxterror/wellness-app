@@ -25,6 +25,11 @@ spring:
     baseline-on-migrate: false
     locations: classpath:db/migration
     out-of-order: true
+    app:
+      notification:
+        mode: ${NOTIFICATION_MODE:logging}
+        from: ${NOTIFICATION_FROM:noreply@wellness.local}
+        frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:4200}
 app:
   notification:
     mode: ${NOTIFICATION_MODE:logging}
