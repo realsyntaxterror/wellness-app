@@ -1,11 +1,12 @@
 import {ChangeDetectorRef, Component, inject} from '@angular/core';
-import {HttpClient} from "@angular/common/http";
 import {UserService} from "../../../services/user.service";
 import {RouterLink} from "@angular/router";
+import {NgIf} from '@angular/common';
 
 @Component({
   imports: [
-    RouterLink
+    RouterLink,
+    NgIf
   ],
   selector: 'app-home',
   styleUrl: './home.component.scss',
@@ -16,6 +17,10 @@ export class HomeComponent {
   private cdr = inject(ChangeDetectorRef);
 
   protected message: string = '';
+
+  get isAdmin():boolean {
+    return this.userService.loggedInUser.getValue().isAdmin();
+  }
 
   protected logout(): void {
     this.userService.logout().subscribe({

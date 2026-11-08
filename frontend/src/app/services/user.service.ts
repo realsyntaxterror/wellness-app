@@ -1,9 +1,11 @@
-import {inject, Service} from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {BehaviorSubject, catchError, map, Observable, of, Subject, tap} from "rxjs";
 import {AuthenticatedUserModel} from "../models/authenticated-user.model";
 
-@Service()
+@Injectable({
+  providedIn: 'root'
+})
 export class UserService {
 
   private http: HttpClient = inject(HttpClient);
