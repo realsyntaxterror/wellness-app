@@ -17,6 +17,9 @@ spring:
       hibernate:
         show_sql: false
         format_sql: false
+
+cors-policies: https://13.50.152.153
+
 #  security:
 #    oauth2:
     #      client:
@@ -43,8 +46,6 @@ spring:
 #email-redirect-url: https://syntax-terror.progmasters.hu
 #successful-login-redirect-url: https://syntax-terror.progmasters.hu
 #failed-login-redirect-url: https://syntax-terror.progmasters.hu/login?error=true
-
-#cors-policies: https://syntax-terror.progmasters.hu
 
 # TODO
   #github:

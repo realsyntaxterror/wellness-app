@@ -1,5 +1,6 @@
 package hu.syntaxterror.backend;
 
+import hu.syntaxterror.backend.common.config.EndpointPath;
 import hu.syntaxterror.backend.user.model.dto.AuthenticatedUserDto;
 import hu.syntaxterror.backend.user.service.UserService;
 import lombok.AllArgsConstructor;
@@ -20,7 +21,7 @@ public class TestController {
     private final UserService userService;
 
     //TODO átrakni egy UserControllerbe
-    @GetMapping("/api/users/me")
+    @GetMapping(EndpointPath.Test.USERS__ME)
     public ResponseEntity<AuthenticatedUserDto> getUserInfo(Principal principal) {
         AuthenticatedUserDto authenticatedUserDto = null;
         if (principal != null) {
@@ -32,12 +33,12 @@ public class TestController {
     }
 
     @Secured("ADMIN")
-    @GetMapping("api/adminButton")
+    @GetMapping(EndpointPath.Test.ADMIN)
     public ResponseEntity<Map<String, String>> getAdminInfo() {
         return new ResponseEntity<>(Map.of("message", "Ezt a végpontot csak adminok érhetik el"), HttpStatus.OK);
     }
 
-    @GetMapping("api/public")
+    @GetMapping(EndpointPath.Test.PUBLIC)
     public ResponseEntity<Map<String, String>> getPublicInfo() {
         return new ResponseEntity<>(Map.of("message", "Ezt a végpontot mindenki elérheti"), HttpStatus.OK);
     }
