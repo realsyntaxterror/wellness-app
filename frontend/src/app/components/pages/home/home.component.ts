@@ -1,5 +1,4 @@
 import {ChangeDetectorRef, Component, inject} from '@angular/core';
-import {HttpClient} from "@angular/common/http";
 import {UserService} from "../../../services/user.service";
 import {RouterLink} from "@angular/router";
 
@@ -35,5 +34,13 @@ export class HomeComponent {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  protected whoAmI() {
+    this.userService.whoAmI().subscribe({
+      next: response => console.log('whoAmI response:', response),
+      error: error => console.error('whoAmI failed:', error),
+      }
+    )
   }
 }

@@ -1,5 +1,6 @@
 package hu.syntaxterror.backend;
 
+import hu.syntaxterror.backend.booking.model.dto.BookingDto;
 import hu.syntaxterror.backend.user.model.dto.AuthenticatedUserDto;
 import hu.syntaxterror.backend.user.service.UserService;
 import jakarta.servlet.http.HttpSession;
@@ -30,7 +31,7 @@ public class TestController {
         if (principal != null) {
            authenticatedUserDto = userService.mapPrincipalToUserDetails(principal);
         } else {
-            //TODO ide valami hibakezelés mehet ha valamiért nem kaptunk principalt
+            //Ide elvileg csak vendég felhasználók esetén lépünk
         }
         return new ResponseEntity<>(authenticatedUserDto, HttpStatus.OK);
     }
@@ -47,17 +48,35 @@ public class TestController {
         return new ResponseEntity<>(Map.of("message", "Ezt a végpontot mindenki elérheti"), HttpStatus.OK);
     }
 
+    //spring_session_attributes-ba mentés, ez a session lezárultával törlődik
     @PostMapping("api/public/guest")
     public ResponseEntity<Void> guestTest(HttpSession session, @RequestBody String data) {
         session.setAttribute("message", data);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    //spring_session_attribute visszaolvasása
     @GetMapping("api/public/guest")
     public ResponseEntity<Map<String, String>> guestTest(HttpSession session) {
         String data = session.getAttribute("message").toString();
         return new ResponseEntity<>(Map.of("message", data), HttpStatus.OK);
     }
+
+    //Így lehet megnézni, hogy a látogató vendég vagy bejelentkezett felhasználó
+    @GetMapping("api/public/me")
+    public ResponseEntity<Map<String, String>> whoAmI(Principal principal) {
+        if (principal == null) {
+            return new ResponseEntity<>(Map.of("message", "guest"), HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(Map.of("message", principal.getName()), HttpStatus.OK);
+        }
+    }
+
+//    @PostMapping("api/public/book")
+//    public ResponseEntity<Map<String, String>> guestBooking(HttpSession session, @RequestBody BookingDto booking) {
+//
+//        return new ResponseEntity<>(Map.of("message", token), HttpStatus.OK);
+//    }
 
 
 }

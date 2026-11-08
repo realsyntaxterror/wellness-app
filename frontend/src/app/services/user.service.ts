@@ -70,6 +70,8 @@ export class UserService {
     );
   };
 
+
+  //innen minden csak teszt/demo
   public adminButton() : Observable<{ message: string }> {
     return this.http.get<{ message: string }>('http://localhost:8080/api/adminButton');
   }
@@ -84,5 +86,9 @@ export class UserService {
 
   public getGuestData() : Observable<{ message: string }> {
     return this.http.get<{ message: string }>('http://localhost:8080/api/public/guest');
+  }
+
+  whoAmI() {
+    return this.http.get<{ message: string }>('http://localhost:8080/api/public/me');
   }
 }
