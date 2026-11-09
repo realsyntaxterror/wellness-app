@@ -1,0 +1,29 @@
+<nav class="navbar">
+
+  <a routerLink="/home">
+    Főoldal
+  </a>
+
+  <div
+    class="dropdown"
+    *ngIf="isAdmin">
+
+    <button class="dropdown-button">
+      Adminisztráció
+    </button>
+
+    <div class="dropdown-content">
+
+      <a routerLink="/admin/services/create">
+        Szolgáltatás létrehozása
+      </a>
+
+      <a routerLink="/admin/services">
+        Szolgáltatás lista
+      </a>
+
+    </div>
+
+  </div>
+
+</nav>

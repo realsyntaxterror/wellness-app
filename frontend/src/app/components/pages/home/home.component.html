@@ -1,6 +1,4 @@
 <p>Gratulálok, sikeresen bejelentkeztél!</p>
 <p> </p>
 <button (click)="logout()">Kijelentkezés</button>
-<button *ngIf="isAdmin" (click)="adminButton()">Admin gomb</button>
-<p>üzenet: {{message}}</p>
-<button *ngIf="isAdmin" routerLink="/admin">Admin page</button>
+<button *ngIf="isAdmin" routerLink="/admin">Adminisztráció</button>

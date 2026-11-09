@@ -6,16 +6,19 @@ import { AppComponent } from './app.component';
 import {FormsModule} from "@angular/forms";
 import {HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
 import {HttpRequestInterceptor} from "./utils/interceptors/http-request.interceptor";
+import {NavbarComponent} from "./components/layout/navbar/navbar.component";
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+
   ],
-    imports: [
-        BrowserModule,
-        AppRoutingModule,
-        FormsModule,
-    ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+    NavbarComponent,
+  ],
   providers: [
     provideHttpClient(withInterceptorsFromDi()),
     {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor, multi: true}
