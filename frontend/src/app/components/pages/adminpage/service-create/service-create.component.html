@@ -50,11 +50,22 @@
   <br>
 
   <small
-    style="color:red"
     *ngIf="
-      form.get('price')?.touched &&
-      form.get('price')?.hasError('min')
-    ">
+    form.get('price')?.touched &&
+    form.get('price')?.hasError('required')
+  "
+    style="color:red"
+  >
+    Az ár megadása kötelező!
+  </small>
+
+  <small
+    *ngIf="
+    form.get('price')?.touched &&
+    form.get('price')?.hasError('min')
+  "
+    style="color:red"
+  >
     Az ár nem lehet 0 vagy negatív!
   </small>
 
@@ -69,6 +80,26 @@
     max="30"
     formControlName="minParticipants">
 
+  <small
+    *ngIf="
+    form.get('minParticipants')?.touched &&
+    form.get('minParticipants')?.hasError('min')
+  "
+    style="color:red"
+  >
+    A minimális résztvevőszám legalább 1 lehet!
+  </small>
+
+  <small
+    *ngIf="
+    form.get('minParticipants')?.touched &&
+    form.get('minParticipants')?.hasError('max')
+  "
+    style="color:red"
+  >
+    A minimális résztvevőszám legfeljebb 30 lehet!
+  </small>
+
   <br><br>
 
   <label>Maximális résztvevői szám</label>
@@ -79,6 +110,26 @@
     min="1"
     max="30"
     formControlName="maxParticipants">
+
+  <small
+    *ngIf="
+    form.get('maxParticipants')?.touched &&
+    form.get('maxParticipants')?.hasError('min')
+  "
+    style="color:red"
+  >
+    A maximális résztvevőszám legalább 1 lehet!
+  </small>
+
+  <small
+    *ngIf="
+    form.get('maxParticipants')?.touched &&
+    form.get('maxParticipants')?.hasError('max')
+  "
+    style="color:red"
+  >
+    A maximális résztvevőszám legfeljebb 30 lehet!
+  </small>
 
   <br><br>
 
