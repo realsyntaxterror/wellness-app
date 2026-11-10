@@ -2,11 +2,14 @@ import {inject, Service} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {BehaviorSubject, catchError, map, Observable, of, Subject, tap} from "rxjs";
 import {AuthenticatedUserModel} from "../models/authenticated-user.model";
+import {environment} from "../../environments/environment";
 
 @Service()
 export class UserService {
 
   private http: HttpClient = inject(HttpClient);
+
+  private BASE_URL: string = environment.serverUrl + '/api';
 
   readonly INITIAL_USER_STATE: AuthenticatedUserModel = {
     id: 0,
@@ -42,7 +45,7 @@ export class UserService {
   }
 
   public getUserInfo(): Observable<AuthenticatedUserModel> {
-    return this.http.get<AuthenticatedUserModel>('http://localhost:8080/api/users/me').pipe(
+    return this.http.get<AuthenticatedUserModel>(this.BASE_URL + '/users/me').pipe(
       map((user) => this.toAuthenticatedUser(user)),
       tap((user) => this.loggedInUser.next(user)),
       catchError(() => {
@@ -57,7 +60,7 @@ export class UserService {
       Authorization: 'Basic ' + btoa(userData.email + ':' + userData.password),
     } : {});
 
-    return this.http.get<AuthenticatedUserModel>('http://localhost:8080/api/users/me', { headers }).pipe(
+    return this.http.get<AuthenticatedUserModel>(this.BASE_URL + '/users/me', { headers }).pipe(
       map((user) => this.toAuthenticatedUser(user)),
       tap((user) => this.loggedInUser.next(user)),
     );
@@ -65,16 +68,16 @@ export class UserService {
 
 
   public logout(): Observable<void> {
-    return this.http.get<void>('http://localhost:8080/api/logout').pipe(
+    return this.http.get<void>(this.BASE_URL + '/logout').pipe(
       tap(() => this.loggedInUser.next(this.INITIAL_USER_STATE)),
     );
   };
 
   public adminButton() : Observable<{ message: string }> {
-    return this.http.get<{ message: string }>('http://localhost:8080/api/adminButton');
+    return this.http.get<{ message: string }>(this.BASE_URL + '/adminButton');
   }
 
   public publicButton() : Observable<{ message: string }> {
-    return this.http.get<{ message: string }>('http://localhost:8080/api/public');
+    return this.http.get<{ message: string }>(this.BASE_URL + '/public');
   }
 }
