@@ -1,14 +1,11 @@
-
+<div class="container py-4">
 <h2>Szolgáltatás létrehozása</h2>
 
 <form [formGroup]="form">
+  <div class="mb-3">
+  <label class="form-label">Szolgáltatás neve</label>
 
-  <label>Szolgáltatás neve</label>
-  <br>
-
-  <input formControlName="name">
-
-  <br>
+  <input formControlName="name" class="form-control">
 
   <small
     style="color:red"
@@ -18,15 +15,12 @@
     ">
     Ez a mező kitöltése kötelező!
   </small>
+  </div>
 
-  <br><br>
+  <div class="mb-3">
+  <label class="form-label">Leírás</label>
 
-  <label>Leírás</label>
-  <br>
-
-  <input formControlName="description">
-
-  <br>
+  <input formControlName="description" class="form-control">
 
   <small
     style="color:red"
@@ -36,18 +30,16 @@
     ">
     Ez a mező kitöltése kötelező!
   </small>
+  </div>
 
-  <br><br>
-
+  <div class="mb-3">
   <label>Ár</label>
-  <br>
 
   <input
+    class="form-control"
     type="number"
     min="1"
     formControlName="price">
-
-  <br>
 
   <small
     style="color:red"
@@ -57,40 +49,42 @@
     ">
     Az ár nem lehet 0 vagy negatív!
   </small>
+  </div>
 
-  <br><br>
-
+  <div class="mb-3">
   <label>Minimális résztvevői szám</label>
-  <br>
 
   <input
+    class="form-label"
     type="number"
     min="1"
     max="30"
-    formControlName="minParticipants">
+    formControlName="minParticipants"
+    class="form-control">
+  </div>
 
-  <br><br>
-
+  <div class="mb-3">
   <label>Maximális résztvevői szám</label>
-  <br>
+
 
   <input
+    class="form-label"
     type="number"
     min="1"
     max="30"
-    formControlName="maxParticipants">
+    formControlName="maxParticipants"
+    class="form-control">
+  </div>
 
-  <br><br>
-
+  <div class="mb-3">
   <button
     type="button"
-    (click)="save()">
+    (click)="save()"
+    class="btn btn-primary">
     Létrehozás
   </button>
-
+  </div>
 </form>
-
-<br>
 
 <p
   *ngIf="successMessage"
@@ -103,3 +97,5 @@
   style="color: red; font-weight: bold;">
   {{ errorMessage }}
 </p>
+
+</div>

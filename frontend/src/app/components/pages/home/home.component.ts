@@ -2,13 +2,11 @@ import {ChangeDetectorRef, Component, inject} from '@angular/core';
 import {UserService} from "../../../services/user.service";
 import {RouterLink} from "@angular/router";
 import {NgIf} from '@angular/common';
-import {HeaderComponent} from "../../shared-components/header/header.component";
 
 @Component({
   imports: [
     RouterLink,
-    NgIf,
-    HeaderComponent
+    NgIf
   ],
   selector: 'app-home',
   styleUrl: './home.component.scss',
