@@ -1,10 +1,19 @@
-import {Component, inject} from '@angular/core';
-import {ServiceService} from "../../../../services/service.service";
-import {FormBuilder, ReactiveFormsModule, Validators} from "@angular/forms";
-import {ServiceModel} from "../../../../models/service";
-import {HttpErrorResponse} from "@angular/common/http";
-import {NgIf} from "@angular/common";
+import {
+  Component,
+  inject,
+  ChangeDetectorRef
+} from '@angular/core';
 
+import { ServiceService } from '../../../../services/service.service';
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+
+import { ServiceModel } from '../../../../models/service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { NgIf } from '@angular/common';
 @Component({
   selector: 'app-service-create',
   imports: [
@@ -19,6 +28,7 @@ export class ServiceCreateComponent {
 
   private serviceService = inject(ServiceService);
   private fb = inject(FormBuilder);
+  private cdr = inject(ChangeDetectorRef);
 
   protected successMessage = '';
   protected errorMessage = '';
@@ -98,9 +108,13 @@ export class ServiceCreateComponent {
             maxParticipants: 30
           });
 
+          this.form.markAsPristine();
+          this.form.markAsUntouched();
+
         },
 
         error: (err: HttpErrorResponse) => {
+
           this.showError(
             typeof err.error === 'string'
               ? err.error
@@ -115,8 +129,11 @@ export class ServiceCreateComponent {
 
     this.successMessage = message;
 
+    this.cdr.detectChanges();
+
     setTimeout(() => {
       this.successMessage = '';
+      this.cdr.detectChanges();
     }, 10000);
   }
 
@@ -124,8 +141,11 @@ export class ServiceCreateComponent {
 
     this.errorMessage = message;
 
+    this.cdr.detectChanges();
+
     setTimeout(() => {
       this.errorMessage = '';
+      this.cdr.detectChanges();
     }, 10000);
   }
 }
