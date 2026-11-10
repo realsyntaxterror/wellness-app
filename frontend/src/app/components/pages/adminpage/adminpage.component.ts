@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 
 @Component({
-    imports: [
-
-    ],
   selector: 'app-adminpage',
-  styleUrl: './adminpage.component.scss',
+  imports: [
+  ],
   templateUrl: './adminpage.component.html',
+  styleUrl: './adminpage.component.scss'
 })
 export class AdminpageComponent {
 }

@@ -1,5 +1,6 @@
 package hu.syntaxterror.backend.catalog.model.dto;
 
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -21,10 +22,13 @@ public record CreateServiceDto(
 
         @NotNull
         @Min(1)
+        @Max(30)
         Integer minParticipants,
 
         @NotNull
         @Min(1)
+        @Max(30)
         Integer maxParticipants
+
 ) {
 }
