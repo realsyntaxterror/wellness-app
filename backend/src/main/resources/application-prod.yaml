@@ -18,7 +18,7 @@ spring:
         show_sql: false
         format_sql: false
 
-cors-policies: https://13.50.152.153
+cors-policies: http://13.50.152.153
 
 #  security:
 #    oauth2:
