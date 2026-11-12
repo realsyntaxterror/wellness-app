@@ -84,14 +84,14 @@ export class UserService {
   }
 
   public saveGuestData(data: string) : Observable<void> {
-    return this.http.post<void>('http://localhost:8080/api/public/guest', data);
+    return this.http.post<void>(this.BASE_URL + '/public/guest', data);
   }
 
   public getGuestData() : Observable<{ message: string }> {
-    return this.http.get<{ message: string }>('http://localhost:8080/api/public/guest');
+    return this.http.get<{ message: string }>(this.BASE_URL + '/public/guest');
   }
 
   whoAmI() {
-    return this.http.get<{ message: string }>('http://localhost:8080/api/public/me');
+    return this.http.get<{ message: string }>(this.BASE_URL +'/public/me');
   }
 }

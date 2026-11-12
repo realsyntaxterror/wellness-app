@@ -46,21 +46,21 @@ public class TestController {
     }
 
     //spring_session_attributes-ba mentés, ez a session lezárultával törlődik
-    @PostMapping("api/public/guest")
+    @PostMapping(EndpointPath.Test.GUEST)
     public ResponseEntity<Void> guestTest(HttpSession session, @RequestBody String data) {
         session.setAttribute("message", data);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
     //spring_session_attribute visszaolvasása
-    @GetMapping("api/public/guest")
+    @GetMapping(EndpointPath.Test.GUEST)
     public ResponseEntity<Map<String, String>> guestTest(HttpSession session) {
         String data = session.getAttribute("message").toString();
         return new ResponseEntity<>(Map.of("message", data), HttpStatus.OK);
     }
 
     //Így lehet megnézni, hogy a látogató vendég vagy bejelentkezett felhasználó
-    @GetMapping("api/public/me")
+    @GetMapping(EndpointPath.Test.ME)
     public ResponseEntity<Map<String, String>> whoAmI(Principal principal) {
         if (principal == null) {
             return new ResponseEntity<>(Map.of("message", "guest"), HttpStatus.OK);

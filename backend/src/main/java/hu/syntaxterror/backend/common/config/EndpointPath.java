@@ -10,5 +10,7 @@ public class EndpointPath {
         public static final String USERS__ME = BASE_PATH + "/users/me";
         public static final String ADMIN = BASE_PATH + "/adminButton";
         public static final String PUBLIC = BASE_PATH + "/public";
+        public static final String GUEST = BASE_PATH + "/guest";
+        public static final String ME = BASE_PATH + "/public/me";
     }
 }
