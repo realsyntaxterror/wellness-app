@@ -8,6 +8,9 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+  session:
+    jdbc:
+      initialize-schema: never
   jpa:
     database: postgresql
     generate-ddl: false

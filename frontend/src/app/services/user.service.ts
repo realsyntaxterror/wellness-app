@@ -73,11 +73,25 @@ export class UserService {
     );
   };
 
+
+  //innen minden csak teszt/demo
   public adminButton() : Observable<{ message: string }> {
     return this.http.get<{ message: string }>(this.BASE_URL + '/adminButton');
   }
 
   public publicButton() : Observable<{ message: string }> {
     return this.http.get<{ message: string }>(this.BASE_URL + '/public');
+  }
+
+  public saveGuestData(data: string) : Observable<void> {
+    return this.http.post<void>('http://localhost:8080/api/public/guest', data);
+  }
+
+  public getGuestData() : Observable<{ message: string }> {
+    return this.http.get<{ message: string }>('http://localhost:8080/api/public/guest');
+  }
+
+  whoAmI() {
+    return this.http.get<{ message: string }>('http://localhost:8080/api/public/me');
   }
 }
