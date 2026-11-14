@@ -3,7 +3,6 @@ target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
-.idea/*.xml
 
 deploy-app.sh
 
@@ -17,7 +16,7 @@ deploy-app.sh
 .sts4-cache
 
 ### IntelliJ IDEA ###
-.idea
+.idea/*.xml
 *.iws
 *.iml
 *.ipr
