@@ -1,6 +1,9 @@
 package hu.syntaxterror.backend;
 
 import hu.syntaxterror.backend.common.config.EndpointPath;
+import hu.syntaxterror.backend.booking.model.dto.BookingDto;
+import hu.syntaxterror.backend.booking.model.dto.CreateGuestBookingDto;
+import hu.syntaxterror.backend.booking.service.BookingService;
 import hu.syntaxterror.backend.user.model.dto.AuthenticatedUserDto;
 import hu.syntaxterror.backend.user.service.UserService;
 import jakarta.servlet.http.HttpSession;
@@ -12,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
 import java.security.Principal;
 import java.util.Map;
 
@@ -20,6 +24,7 @@ import java.util.Map;
 public class TestController {
 
     private final UserService userService;
+    private final BookingService bookingService;
 
     //TODO átrakni egy UserControllerbe
     @GetMapping(EndpointPath.Test.USERS__ME)
@@ -68,5 +73,12 @@ public class TestController {
             return new ResponseEntity<>(Map.of("message", principal.getName()), HttpStatus.OK);
         }
     }
+
+    @PostMapping("api/public/booking")
+    public ResponseEntity<Void> guestBooking(HttpSession session, @RequestBody CreateGuestBookingDto booking) {
+        bookingService.createBooking(booking);
+        return new ResponseEntity<>(HttpStatus.CREATED);
+    }
+
 
 }

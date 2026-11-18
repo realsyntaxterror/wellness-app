@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import {FormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
 import {HttpRequestInterceptor} from "./utils/interceptors/http-request.interceptor";
 
@@ -15,6 +15,7 @@ import {HttpRequestInterceptor} from "./utils/interceptors/http-request.intercep
         BrowserModule,
         AppRoutingModule,
         FormsModule,
+        ReactiveFormsModule,
     ],
   providers: [
     provideHttpClient(withInterceptorsFromDi()),

@@ -4,7 +4,7 @@ import hu.syntaxterror.backend.booking.model.domain.BookingEntity;
 import hu.syntaxterror.backend.booking.model.domain.BookingItemEntity;
 import hu.syntaxterror.backend.booking.model.domain.BookingItemStatus;
 import hu.syntaxterror.backend.booking.model.domain.BookingStatus;
-import hu.syntaxterror.backend.booking.model.dto.CreateBookingDto;
+import hu.syntaxterror.backend.booking.model.dto.CreateGuestBookingDto;
 import hu.syntaxterror.backend.booking.model.dto.CreateBookingItemDto;
 import hu.syntaxterror.backend.booking.repository.BookingItemRepository;
 import hu.syntaxterror.backend.booking.repository.BookingRepository;
@@ -40,15 +40,15 @@ public class BookingService {
     private final CalendarSyncService calendarSyncService;
 
     @Transactional
-    public BookingEntity createBooking(CreateBookingDto dto) {
+    public BookingEntity createBooking(CreateGuestBookingDto dto) {
         if (dto.items() == null || dto.items().isEmpty()) {
             throw new BusinessException("A foglalásban legalább egy szolgáltatásnak szerepelnie kell");
         }
 
-        UserEntity client = userService.getOrCreateGuestClient(dto.client());
+        //UserEntity client = userService.getOrCreateGuestClient(dto.client());
 
         BookingEntity booking = BookingEntity.builder()
-                .client(client)
+                //.client(client)
                 .note(dto.note())
                 .modificationToken(UUID.randomUUID().toString())
                 .status(BookingStatus.CONFIRMED)
@@ -56,13 +56,29 @@ public class BookingService {
                 .build();
 
         for (CreateBookingItemDto itemDto : dto.items()) {
-            booking.getItems().add(buildBookingItem(booking, client, itemDto));
+            booking.getItems().add(buildBookingItem(booking, itemDto));
         }
 
         BookingEntity saved = bookingRepository.save(booking);
         saved.getItems().forEach(calendarSyncService::enqueue);
         notificationService.notifyBookingCreated(saved);
         return saved;
+    }
+
+    private BookingItemEntity buildBookingItem(BookingEntity booking, CreateBookingItemDto itemDto) {
+        ServiceSessionEntity session = serviceSessionRepository.findById(itemDto.serviceSessionId())
+                .orElseThrow(() -> new NotFoundException("Szolgáltatás nem elérhető: " + itemDto.serviceSessionId()));
+
+        assertCapacityAvailable(session);
+
+        UserEntity servicer = resolveServicer(session, itemDto);
+
+        return BookingItemEntity.builder()
+                .booking(booking)
+                .serviceSession(session)
+                .servicer(servicer)
+                .status(BookingItemStatus.CONFIRMED)
+                .build();
     }
 
     private BookingItemEntity buildBookingItem(BookingEntity booking, UserEntity client, CreateBookingItemDto itemDto) {
