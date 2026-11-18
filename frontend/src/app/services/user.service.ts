@@ -2,6 +2,7 @@ import {inject, Service} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {BehaviorSubject, catchError, map, Observable, of, Subject, tap} from "rxjs";
 import {AuthenticatedUserModel} from "../models/authenticated-user.model";
+import {CreateGuestBookingModel} from "../components/pages/booking-demo/models/create-guest-booking-model";
 
 @Service()
 export class UserService {
@@ -88,7 +89,11 @@ export class UserService {
     return this.http.get<{ message: string }>('http://localhost:8080/api/public/guest');
   }
 
-  whoAmI() {
+  public whoAmI() {
     return this.http.get<{ message: string }>('http://localhost:8080/api/public/me');
+  }
+
+  public submitBookingForm(booking : CreateGuestBookingModel) {
+    return this.http.post<void>('http://localhost:8080/api/public/booking', booking);
   }
 }

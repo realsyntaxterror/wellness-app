@@ -1,0 +1,30 @@
+<form [formGroup]="bookingForm" (ngSubmit)="submitForm()">
+  <label for="email">Email</label>
+  <input id="email" type="text" formControlName="email" />
+
+  <label for="firstName">First name</label>
+  <input id="firstName" type="text" formControlName="firstName" />
+
+  <label for="lastName">Last name</label>
+  <input id="lastName" type="text" formControlName="lastName" />
+
+  <label for="phoneNumber">Phone number</label>
+  <input id="phoneNumber" type="tel" formControlName="phoneNumber" />
+
+  <label for="note">Note</label>
+  <input id="note" type="text" formControlName="note" />
+
+  <label for="session">Available sessions</label>
+  <select
+    id="session"
+    [value]="bookingForm.controls.items.value[0]?.serviceSessionId ?? ''"
+    (change)="updateSelectedSession($event)"
+  >
+    <option value="" disabled>Select a session</option>
+    <option value="1">Morning yoga</option>
+    <option value="2">Evening meditation</option>
+    <option value="3">Weekend pilates</option>
+  </select>
+
+  <button type="submit">Submit</button>
+</form>
