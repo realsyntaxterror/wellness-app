@@ -1,0 +1,157 @@
+<div class="container py-5">
+  <div class="mb-4">
+    <h1 class="h2 mb-2">Időpont választása</h1>
+    <p class="text-body-secondary mb-0">
+      Válassz alkalmat minden kiválasztott szolgáltatáshoz. A naptár bemutató adatokat használ.
+    </p>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-4" aria-label="Kiválasztott szolgáltatások">
+    @for (service of selectedServices; track service.id; let index = $index) {
+      <button
+        type="button"
+        class="btn"
+        [class.btn-success]="activeServiceIndex === index"
+        [class.btn-outline-success]="activeServiceIndex !== index"
+        [attr.aria-current]="activeServiceIndex === index ? 'step' : null"
+        (click)="activateService(index)">
+        {{ index + 1 }}. {{ service.name }}
+        @if (hasAppointment(service.id)) {
+          <span aria-label="Időpont kiválasztva">✓</span>
+        }
+      </button>
+    }
+  </div>
+
+  @if (warningMessage) {
+    <div class="alert alert-warning" role="alert">
+      {{ warningMessage }}
+    </div>
+  }
+
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-7">
+      <section class="card calendar-card shadow-sm" aria-label="Elérhető napok naptára">
+        <div class="card-body p-3 p-md-4">
+          <h2 class="h5 mb-3">{{ selectedService.name }}</h2>
+          <div class="d-flex align-items-center justify-content-between mb-4">
+            <button
+              type="button"
+              class="btn btn-outline-success"
+              aria-label="Előző hónap"
+              [disabled]="isCurrentMonth"
+              (click)="changeMonth(-1)">
+              &lsaquo;
+            </button>
+            <h3 class="h6 text-capitalize mb-0">{{ displayedMonth }}</h3>
+            <button
+              type="button"
+              class="btn btn-outline-success"
+              aria-label="Következő hónap"
+              (click)="changeMonth(1)">
+              &rsaquo;
+            </button>
+          </div>
+
+          <div class="calendar-grid calendar-weekdays mb-2" aria-hidden="true">
+            <span>H</span>
+            <span>K</span>
+            <span>Sze</span>
+            <span>Cs</span>
+            <span>P</span>
+            <span>Szo</span>
+            <span>V</span>
+          </div>
+
+          <div class="calendar-grid">
+            @for (day of calendarDays; track $index) {
+              @if (day) {
+                <button
+                  type="button"
+                  class="calendar-day"
+                  [class.calendar-day-available]="day.hasAvailability"
+                  [class.calendar-day-selected]="selectedDateKey === day.dateKey"
+                  [disabled]="!day.hasAvailability"
+                  [attr.aria-label]="formatDate(day.date)"
+                  [attr.aria-pressed]="selectedDateKey === day.dateKey"
+                  (click)="selectDate(day.dateKey)">
+                  {{ day.date.getDate() }}
+                </button>
+              } @else {
+                <span class="calendar-empty" aria-hidden="true"></span>
+              }
+            }
+          </div>
+
+          <div class="calendar-legend mt-3">
+            <span class="legend-dot"></span>
+            <span>Elérhető nap</span>
+            <span class="legend-disabled-dot ms-3"></span>
+            <span>Nem választható</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-lg-5">
+      <section class="card slots-card shadow-sm mb-4" aria-live="polite">
+        <div class="card-body p-3 p-md-4">
+          @if (selectedDate; as date) {
+            <h2 class="h5 mb-3">{{ formatDate(date) }} alkalmai</h2>
+            @if (selectedDateSlots.length > 0) {
+              <div class="d-grid gap-2">
+                @for (slot of selectedDateSlots; track slot.time) {
+                  <button
+                    type="button"
+                    class="btn btn-outline-success slot-option d-flex justify-content-between align-items-center"
+                    (click)="selectSlot(slot)">
+                    <span class="fw-semibold">{{ slot.time }}</span>
+                    <span class="badge text-bg-success">
+                      {{ slot.remainingCapacity }} szabad hely
+                    </span>
+                  </button>
+                }
+              </div>
+            } @else {
+              <p class="text-body-secondary mb-0">Erre a napra nincs elérhető alkalom.</p>
+            }
+          } @else {
+            <h2 class="h5 mb-2">Elérhető alkalmak</h2>
+            <p class="text-body-secondary mb-0">
+              Válassz egy zölddel jelölt napot az alkalmak megtekintéséhez.
+            </p>
+          }
+        </div>
+      </section>
+
+      <section class="card slots-card shadow-sm" aria-live="polite">
+        <div class="card-body p-3 p-md-4">
+          <h2 class="h5 mb-3">Kiválasztott alkalmak</h2>
+          @if (selectedAppointmentsForDisplay.length > 0) {
+            <ul class="list-group list-group-flush">
+              @for (appointment of selectedAppointmentsForDisplay; track appointment.serviceId) {
+                <li class="list-group-item px-0">
+                  <span class="d-block fw-semibold">{{ appointment.serviceName }}</span>
+                  <span class="text-body-secondary">
+                    {{ formatDate(appointment.date) }}, {{ appointment.time }}
+                  </span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="text-body-secondary mb-0">Még nem választottál időpontot.</p>
+          }
+
+          @if (allServicesHaveAppointment) {
+            <div class="alert alert-success mt-3 mb-0" role="status">
+              Minden kiválasztott szolgáltatáshoz választottál időpontot.
+            </div>
+            <button type="button" class="btn btn-success w-100 mt-3" (click)="continueToClientData()">
+              Tovább az adatok megadásához
+            </button>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

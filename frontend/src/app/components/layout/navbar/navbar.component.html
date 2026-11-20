@@ -1,29 +1,55 @@
-<nav class="navbar">
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/home" (click)="closeNavbar()">Bookmey</a>
 
-  <a routerLink="/home">
-    Főoldal
-  </a>
-
-  <div
-    class="dropdown"
-    *ngIf="isAdmin">
-
-    <button class="dropdown-button">
-      Adminisztráció
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-controls="navbarContent"
+      [attr.aria-expanded]="isNavbarExpanded"
+      aria-label="Navigáció megnyitása vagy bezárása"
+      (click)="toggleNavbar()">
+      <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="dropdown-content">
-
-      <a routerLink="/admin/services/create">
-        Szolgáltatás létrehozása
-      </a>
-
-      <a routerLink="/admin/services">
-        Szolgáltatás lista
-      </a>
-
+    <div id="navbarContent" class="collapse navbar-collapse" [class.show]="isNavbarExpanded">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" (click)="closeNavbar()">Főoldal</a>
+        </li>
+        <li class="nav-item dropdown" *ngIf="isAdmin">
+          <button
+            class="nav-link dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Adminisztráció
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/admin/users" (click)="closeNavbar()">
+                Felhasználók
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown" *ngIf="isServicer">
+          <button
+            class="nav-link dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Szolgáltató
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/admin/services" (click)="closeNavbar()">
+                Szolgáltatásaim
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
     </div>
-
   </div>
-
 </nav>

@@ -15,11 +15,27 @@ import { UserService } from '../../../services/user.service';
 export class NavbarComponent {
 
   private readonly userService = inject(UserService);
+  protected isNavbarExpanded = false;
 
   get isAdmin(): boolean {
     return this.userService
       .loggedInUser
       .getValue()
       .isAdmin();
+  }
+
+  get isServicer(): boolean {
+    return this.userService
+      .loggedInUser
+      .getValue()
+      .isServicer();
+  }
+
+  protected toggleNavbar(): void {
+    this.isNavbarExpanded = !this.isNavbarExpanded;
+  }
+
+  protected closeNavbar(): void {
+    this.isNavbarExpanded = false;
   }
 }

@@ -1,10 +1,12 @@
 import {ChangeDetectorRef, Component, inject} from '@angular/core';
 import {BasicLoginComponent} from "./basic-login/basic-login.component";
 import {UserService} from "../../../services/user.service";
+import {RouterLink} from "@angular/router";
 
 @Component({
   imports: [
-    BasicLoginComponent
+    BasicLoginComponent,
+    RouterLink
   ],
   selector: 'app-login',
   styleUrl: './login.component.scss',
