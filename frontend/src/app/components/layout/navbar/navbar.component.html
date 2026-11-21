@@ -13,7 +13,7 @@
     </button>
 
     <div id="navbarContent" class="collapse navbar-collapse" [class.show]="isNavbarExpanded">
-      <ul class="navbar-nav">
+      <ul class="navbar-nav me-auto">
         <li class="nav-item">
           <a class="nav-link" routerLink="/home" (click)="closeNavbar()">Főoldal</a>
         </li>
@@ -77,6 +77,41 @@
                 Új Admin létrehozása
               </a>
             </li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-lg-auto">
+        <li class="nav-item dropdown">
+          <button
+            class="nav-link dropdown-toggle user-menu-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <span class="fw-semibold">{{ currentUser.firstName }} {{ currentUser.lastName }}</span>
+            <span class="user-role">{{ userTypeLabel }}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <span class="dropdown-item-text small text-body-secondary">
+                {{ currentUser.firstName }} {{ currentUser.lastName }} · {{ userTypeLabel }}
+              </span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button
+                type="button"
+                class="dropdown-item"
+                [disabled]="isLoggingOut"
+                (click)="logout()">
+                {{ isLoggingOut ? 'Kijelentkezés…' : 'Kijelentkezés' }}
+              </button>
+            </li>
+            @if (logoutError) {
+              <li>
+                <span class="dropdown-item-text small text-danger" role="alert">{{ logoutError }}</span>
+              </li>
+            }
           </ul>
         </li>
       </ul>

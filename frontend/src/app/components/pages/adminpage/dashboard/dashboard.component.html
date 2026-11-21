@@ -14,12 +14,12 @@
               Az alkalmak, a jelentkezők száma és a hozzájuk tartozó ügyféladatok áttekintése.
             </p>
           </div>
-          <button type="button" class="btn btn-success" disabled [attr.title]="reportEndpointUnavailable">
-            Áttekintés kérése
-          </button>
+          <span class="badge text-bg-warning align-self-md-start">Bemutató adatok</span>
         </div>
 
-        <div class="alert alert-info" role="status">{{ reportEndpointUnavailable }}</div>
+        <div class="alert alert-info" role="status">
+          Az alábbi sorok mintaadatok, nem a backendből érkeznek. {{ reportEndpointUnavailable }}
+        </div>
 
         <div class="table-responsive">
           <table class="table table-striped table-hover align-middle mb-0">
@@ -33,11 +33,27 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td colspan="5" class="py-4 text-center text-body-secondary">
-                  Riportadat még nem kérhető le.
-                </td>
-              </tr>
+              @for (session of dummyServicerSessions; track session.serviceSessionId) {
+                <tr>
+                  <td>{{ session.serviceName }}</td>
+                  <td>{{ session.sessionDate }}</td>
+                  <td>{{ session.startTime }}</td>
+                  <td>{{ session.clients.length }}</td>
+                  <td>
+                    <ul class="list-unstyled mb-0">
+                      @for (client of session.clients; track client.clientId) {
+                        <li class="mb-2">
+                          <span class="d-block fw-semibold">{{ client.firstName }} {{ client.lastName }}</span>
+                          <span class="d-block text-body-secondary">{{ client.email }}</span>
+                          @if (client.note) {
+                            <span class="d-block small">Megjegyzés: {{ client.note }}</span>
+                          }
+                        </li>
+                      }
+                    </ul>
+                  </td>
+                </tr>
+              }
             </tbody>
           </table>
         </div>
@@ -53,12 +69,12 @@
               Foglalások, ügyfelek, szolgáltatások, szolgáltatók és státuszok.
             </p>
           </div>
-          <button type="button" class="btn btn-success" disabled [attr.title]="reportEndpointUnavailable">
-            Áttekintés kérése
-          </button>
+          <span class="badge text-bg-warning align-self-md-start">Bemutató adatok</span>
         </div>
 
-        <div class="alert alert-info" role="status">{{ reportEndpointUnavailable }}</div>
+        <div class="alert alert-info" role="status">
+          Az alábbi sorok mintaadatok, nem a backendből érkeznek. {{ reportEndpointUnavailable }}
+        </div>
 
         <div class="table-responsive">
           <table class="table table-striped table-hover align-middle mb-0">
@@ -74,11 +90,22 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td colspan="7" class="py-4 text-center text-body-secondary">
-                  Riportadat még nem kérhető le.
-                </td>
-              </tr>
+              @for (booking of dummyAdminBookings; track $index) {
+                <tr>
+                  <td>{{ booking.bookingId }}</td>
+                  <td>{{ booking.clientName }}</td>
+                  <td>{{ booking.serviceName }}</td>
+                  <td>{{ booking.servicerName || 'Nincs kijelölve' }}</td>
+                  <td>{{ booking.sessionDate }}</td>
+                  <td>{{ booking.startTime }}</td>
+                  <td>
+                    <span class="badge" [class.text-bg-success]="booking.status === 'CONFIRMED'"
+                          [class.text-bg-warning]="booking.status === 'PENDING'">
+                      {{ booking.status }}
+                    </span>
+                  </td>
+                </tr>
+              }
             </tbody>
           </table>
         </div>

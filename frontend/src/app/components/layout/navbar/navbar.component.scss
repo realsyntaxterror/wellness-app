@@ -32,6 +32,17 @@
   background: transparent;
 }
 
+.user-menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-role {
+  color: #647568;
+  font-size: 0.8rem;
+}
+
 .dropdown-menu {
   background-color: #fffdf8;
   border-color: #d5e1d2;
