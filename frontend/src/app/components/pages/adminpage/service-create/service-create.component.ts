@@ -64,8 +64,34 @@ export class ServiceCreateComponent {
         Validators.min(1),
         Validators.max(30)
       ]
-    ]
+    ],
+
+    dayOfWeek: ['', Validators.required],
+    startTime: ['', Validators.required],
+    durationMinutes: [
+      60,
+      [
+        Validators.required,
+        Validators.min(1)
+      ]
+    ],
+    extraordinary: [false],
+    sessionDate: ['']
   });
+
+  updateSessionDateValidator(): void {
+    const sessionDateControl =
+      this.form.controls.sessionDate;
+
+    if (this.form.controls.extraordinary.value) {
+      sessionDateControl.setValidators(Validators.required);
+    } else {
+      sessionDateControl.clearValidators();
+      sessionDateControl.setValue('');
+    }
+
+    sessionDateControl.updateValueAndValidity();
+  }
 
   save(): void {
 
@@ -90,10 +116,17 @@ export class ServiceCreateComponent {
       return;
     }
 
+    const rawValue = this.form.getRawValue();
+    const service: ServiceModel = {
+      name: rawValue.name ?? '',
+      description: rawValue.description ?? '',
+      price: rawValue.price ?? 1,
+      minParticipants: rawValue.minParticipants ?? 1,
+      maxParticipants: rawValue.maxParticipants ?? 30
+    };
+
     this.serviceService
-      .createService(
-        this.form.getRawValue() as ServiceModel
-      )
+      .createService(service)
       .subscribe({
 
         next: () => {
@@ -107,7 +140,12 @@ export class ServiceCreateComponent {
             description: '',
             price: 1,
             minParticipants: 1,
-            maxParticipants: 30
+            maxParticipants: 30,
+            dayOfWeek: '',
+            startTime: '',
+            durationMinutes: 60,
+            extraordinary: false,
+            sessionDate: ''
           });
 
           this.form.markAsPristine();

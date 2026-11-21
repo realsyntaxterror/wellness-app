@@ -16,4 +16,10 @@ export class ServiceService {
       service
     );
   }
+
+  listServices(): Observable<ServiceModel[]> {
+    return this.httpClient.get<ServiceModel[]>(
+      "http://localhost:8080/api/services"
+    );
+  }
 }

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 type UserType = 'CLIENT' | 'SERVICER' | 'ADMIN';
 
@@ -38,7 +39,7 @@ const USERS: UserRow[] = [
 ];
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   selector: 'app-user-list',
   styleUrl: './user-list.component.scss',
   templateUrl: './user-list.component.html',

@@ -27,8 +27,28 @@
           </button>
           <ul class="dropdown-menu">
             <li>
+              <a class="dropdown-item" routerLink="/dashboard" (click)="closeNavbar()">
+                Dashboard
+              </a>
+            </li>
+            <li>
               <a class="dropdown-item" routerLink="/admin/users" (click)="closeNavbar()">
                 Felhasználók
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/services" (click)="closeNavbar()">
+                Szolgáltatások listája
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/user-register" (click)="closeNavbar()">
+                Új szolgáltató létrehozása
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/services/create" (click)="closeNavbar()">
+                Új szolgáltatás létrehozása
               </a>
             </li>
           </ul>
@@ -43,8 +63,18 @@
           </button>
           <ul class="dropdown-menu">
             <li>
+              <a class="dropdown-item" routerLink="/dashboard" (click)="closeNavbar()">
+                Dashboard
+              </a>
+            </li>
+            <li>
               <a class="dropdown-item" routerLink="/admin/services" (click)="closeNavbar()">
                 Szolgáltatásaim
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/user-register" (click)="closeNavbar()">
+                Új Admin létrehozása
               </a>
             </li>
           </ul>
