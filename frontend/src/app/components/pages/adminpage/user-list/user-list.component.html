@@ -1,0 +1,91 @@
+<div class="container py-4">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-3">
+    <h2 class="mb-0">Felhasználók teljes listája</h2>
+    <a class="btn btn-success" routerLink="/admin/user-register">
+      Új felhasználó létrehozása
+    </a>
+  </div>
+
+  <div class="row g-3 my-2">
+    <div class="col-sm-6 col-md-4">
+      <label for="userTypeFilter" class="form-label">Szűrés felhasználótípus szerint</label>
+      <select id="userTypeFilter" class="form-select" [(ngModel)]="selectedUserType">
+        <option value="ALL">Minden felhasználótípus</option>
+        @for (userType of userTypes; track userType) {
+          <option [value]="userType">{{ userType }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'userType' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('userType')">
+              Felhasználótípus
+              <span aria-hidden="true">{{ sortColumn === 'userType' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'firstName' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('firstName')">
+              Keresztnév
+              <span aria-hidden="true">{{ sortColumn === 'firstName' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'lastName' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('lastName')">
+              Vezetéknév
+              <span aria-hidden="true">{{ sortColumn === 'lastName' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'email' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('email')">
+              E-mail-cím
+              <span aria-hidden="true">{{ sortColumn === 'email' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'phoneNumber' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('phoneNumber')">
+              Telefonszám
+              <span aria-hidden="true">{{ sortColumn === 'phoneNumber' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th scope="col" class="text-end">Műveletek</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of filteredUsers; track user.email) {
+          <tr>
+            <td>{{ user.userType }}</td>
+            <td class="fw-semibold">{{ user.firstName }}</td>
+            <td>{{ user.lastName }}</td>
+            <td>{{ user.email }}</td>
+            <td class="text-nowrap">{{ user.phoneNumber }}</td>
+            <td class="text-end text-nowrap">
+              <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
+              <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="py-4 text-center text-body-secondary">
+              Nincs megjeleníthető felhasználó.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

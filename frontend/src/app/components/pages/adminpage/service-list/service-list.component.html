@@ -1,0 +1,63 @@
+  <div class="container py-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+      <div>
+        <h2 class="mb-1">Szolgáltatások listája</h2>
+        <p class="text-body-secondary mb-0">Elérhető wellness-szolgáltatások</p>
+      </div>
+      <a class="btn btn-success" routerLink="/admin/services/create">Új szolgáltatás hozzáadása</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+          <th scope="col">Azonosító</th>
+          <th scope="col">Szolgáltatás neve</th>
+          <th scope="col">Leírás</th>
+          <th scope="col" class="text-end">Ár</th>
+          <th scope="col" class="text-center">Min. résztvevő</th>
+          <th scope="col" class="text-center">Max. résztvevő</th>
+          <th scope="col" class="text-end">Műveletek</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>1</td>
+          <td class="fw-semibold">Frissítő masszázs</td>
+          <td>Teljes testet átmozgató, frissítő masszázs.</td>
+          <td class="text-end text-nowrap">12 000 Ft</td>
+          <td class="text-center">1</td>
+          <td class="text-center">1</td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
+            <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="fw-semibold">Jóga kezdőknek</td>
+          <td>Bevezető jógaóra kezdők számára.</td>
+          <td class="text-end text-nowrap">4 500 Ft</td>
+          <td class="text-center">3</td>
+          <td class="text-center">12</td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
+            <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
+          </td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="fw-semibold">Szaunaprogram</td>
+          <td>Vezetett szaunaprogram illóolajokkal.</td>
+          <td class="text-end text-nowrap">6 000 Ft</td>
+          <td class="text-center">2</td>
+          <td class="text-center">8</td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
+            <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>

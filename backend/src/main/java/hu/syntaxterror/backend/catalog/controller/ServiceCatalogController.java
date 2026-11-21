@@ -6,6 +6,7 @@ import hu.syntaxterror.backend.catalog.service.ServiceCatalogService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,6 +29,7 @@ public class ServiceCatalogController {
     }
 
     @PostMapping
+    @Secured("ADMIN")
     @ResponseStatus(HttpStatus.CREATED)
     public ServiceEntity createService(
             @Valid @RequestBody CreateServiceDto createServiceDto){
@@ -35,6 +37,7 @@ public class ServiceCatalogController {
     }
 
     @PutMapping("/{id}")
+    @Secured("ADMIN")
     public ServiceEntity updateService(
             @PathVariable Long id,
             @Valid @RequestBody CreateServiceDto createServiceDto){
@@ -42,6 +45,7 @@ public class ServiceCatalogController {
     }
 
     @DeleteMapping("/{id}")
+    @Secured("ADMIN")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteService(@PathVariable Long id) {
         serviceCatalogService.deleteService(id);

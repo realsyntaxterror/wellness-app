@@ -1,0 +1,78 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <header class="mb-4">
+        <h1 class="h2 mb-2">Foglalás összesítése</h1>
+        <p class="text-body-secondary mb-0">
+          Ellenőrizd a kiválasztott szolgáltatásokat és a megadott adatokat.
+        </p>
+      </header>
+
+      @if (summary; as summary) {
+        <section class="card summary-card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">Kiválasztott szolgáltatások</h2>
+            <div class="list-group list-group-flush">
+              @for (appointment of summary.appointments; track appointment.serviceId) {
+                <div class="list-group-item px-0">
+                  <div class="d-flex flex-column flex-sm-row justify-content-between gap-1">
+                    <span class="fw-semibold">{{ appointment.serviceName }}</span>
+                    <span class="text-body-secondary">
+                      {{ formatDate(appointment.dateKey) }}, {{ appointment.time }}
+                      ({{ appointment.durationMinutes }} perc)
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="card summary-card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">Kapcsolattartási adatok</h2>
+            <dl class="row mb-0">
+              <dt class="col-sm-4">Név</dt>
+              <dd class="col-sm-8">{{ summary.client.firstName }} {{ summary.client.lastName }}</dd>
+
+              <dt class="col-sm-4">E-mail-cím</dt>
+              <dd class="col-sm-8">{{ summary.client.email }}</dd>
+
+              <dt class="col-sm-4">Telefonszám</dt>
+              <dd class="col-sm-8">{{ summary.client.phoneNumber }}</dd>
+
+              @if (summary.client.note.trim()) {
+                <dt class="col-sm-4">Megjegyzés</dt>
+                <dd class="col-sm-8 note-text">{{ summary.client.note }}</dd>
+              }
+            </dl>
+          </div>
+        </section>
+
+        <div class="d-flex flex-column align-items-start gap-3">
+          <button
+            type="button"
+            class="btn btn-success"
+            [disabled]="emailSimulated"
+            (click)="simulateEmail()">
+            {{ emailSimulated ? 'E-mail küldése szimulálva' : 'Foglalás befejezése' }}
+          </button>
+          @if (emailSimulated) {
+            <div class="alert alert-success mb-0" role="status">
+              A visszaigazoló e-mail küldését szimuláltuk a(z) {{ summary.client.email }} címre.
+              Valódi e-mail jelenleg nem kerül kiküldésre.
+            </div>
+          } @else {
+            <p class="small text-body-secondary mb-0">
+              A befejezés csak e-mail-küldést szimulál; a foglalás és az e-mail még nem kerül rögzítésre.
+            </p>
+          }
+        </div>
+      } @else {
+        <div class="alert alert-warning" role="alert">
+          Az összesítő adatai nem érhetők el. Kérjük, válaszd ki újra a szolgáltatásokat és az időpontokat.
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,238 @@
+<div class="container py-4">
+<h2>Szolgáltatás létrehozása</h2>
+
+  <div class="mb-4">
+    <a class="btn btn-primary" routerLink="/admin/services">Vissza</a>
+  </div>
+
+<form [formGroup]="form">
+  <div class="mb-3">
+  <label class="form-label">Szolgáltatás neve</label>
+
+  <input formControlName="name" class="form-control">
+
+  <small
+    style="color:red"
+    *ngIf="
+      form.get('name')?.touched &&
+      form.get('name')?.hasError('required')
+    ">
+    Ez a mező kitöltése kötelező!
+  </small>
+  </div>
+
+  <div class="mb-3">
+  <label class="form-label">Leírás</label>
+
+  <input formControlName="description" class="form-control">
+
+  <small
+    style="color:red"
+    *ngIf="
+      form.get('description')?.touched &&
+      form.get('description')?.hasError('required')
+    ">
+    Ez a mező kitöltése kötelező!
+  </small>
+  </div>
+
+  <div class="mb-3">
+  <label>Ár</label>
+
+  <input
+    class="form-control"
+    type="number"
+    min="1"
+    formControlName="price">
+
+  <small
+    *ngIf="
+    form.get('price')?.touched &&
+    form.get('price')?.hasError('required')
+  "
+    style="color:red"
+  >
+    Az ár megadása kötelező!
+  </small>
+
+  <small
+    *ngIf="
+    form.get('price')?.touched &&
+    form.get('price')?.hasError('min')
+  "
+    style="color:red"
+  >
+    Az ár nem lehet 0 vagy negatív!
+  </small>
+  </div>
+
+  <div class="mb-3">
+  <label>Minimális résztvevői szám</label>
+
+  <input
+    class="form-label"
+    type="number"
+    min="1"
+    max="30"
+    formControlName="minParticipants"
+    class="form-control">
+  </div>
+
+  <div class="mb-3">
+  <small
+    *ngIf="
+    form.get('minParticipants')?.touched &&
+    form.get('minParticipants')?.hasError('min')
+  "
+    style="color:red"
+  >
+    A minimális résztvevőszám legalább 1 lehet!
+  </small>
+
+  <small
+    *ngIf="
+    form.get('minParticipants')?.touched &&
+    form.get('minParticipants')?.hasError('max')
+  "
+    style="color:red"
+  >
+    A minimális résztvevőszám legfeljebb 30 lehet!
+  </small>
+
+  <label>Maximális résztvevői szám</label>
+
+  <input
+    class="form-label"
+    type="number"
+    min="1"
+    max="30"
+    formControlName="maxParticipants"
+    class="form-control">
+  </div>
+
+  <div class="mb-3">
+  <small
+    *ngIf="
+    form.get('maxParticipants')?.touched &&
+    form.get('maxParticipants')?.hasError('min')
+  "
+    style="color:red"
+  >
+    A maximális résztvevőszám legalább 1 lehet!
+  </small>
+
+  <small
+    *ngIf="
+    form.get('maxParticipants')?.touched &&
+    form.get('maxParticipants')?.hasError('max')
+  "
+    style="color:red"
+  >
+    A maximális résztvevőszám legfeljebb 30 lehet!
+  </small>
+
+  <label class="form-label">A hét melyik napján</label>
+  <select
+    class="form-select"
+    formControlName="dayOfWeek">
+    <option value="">Válassz napot</option>
+    <option value="MONDAY">Hétfő</option>
+    <option value="TUESDAY">Kedd</option>
+    <option value="WEDNESDAY">Szerda</option>
+    <option value="THURSDAY">Csütörtök</option>
+    <option value="FRIDAY">Péntek</option>
+    <option value="SATURDAY">Szombat</option>
+    <option value="SUNDAY">Vasárnap</option>
+  </select>
+  <small
+    *ngIf="form.get('dayOfWeek')?.touched && form.get('dayOfWeek')?.hasError('required')"
+    style="color:red">
+    A hét napjának megadása kötelező!
+  </small>
+  </div>
+
+  <div class="mb-3">
+  <label class="form-label">Hány órakor</label>
+  <input
+    class="form-control"
+    type="time"
+    formControlName="startTime">
+  <small
+    *ngIf="form.get('startTime')?.touched && form.get('startTime')?.hasError('required')"
+    style="color:red">
+    A kezdési idő megadása kötelező!
+  </small>
+  </div>
+
+  <div class="mb-3">
+  <label class="form-label">Milyen időtartam (perc)</label>
+  <input
+    class="form-control"
+    type="number"
+    min="1"
+    formControlName="durationMinutes">
+  <small
+    *ngIf="form.get('durationMinutes')?.touched && form.get('durationMinutes')?.hasError('required')"
+    style="color:red">
+    Az időtartam megadása kötelező!
+  </small>
+  <small
+    *ngIf="form.get('durationMinutes')?.touched && form.get('durationMinutes')?.hasError('min')"
+    style="color:red">
+    Az időtartam legalább 1 perc lehet!
+  </small>
+  </div>
+
+  <div class="mb-3">
+  <div class="form-check">
+    <input
+      id="extraordinary"
+      class="form-check-input"
+      type="checkbox"
+      formControlName="extraordinary"
+      (change)="updateSessionDateValidator()">
+    <label class="form-check-label" for="extraordinary">
+      Rendkívüli szolgáltatási alkalmat is regisztrálok
+    </label>
+  </div>
+
+  @if (form.controls.extraordinary.value) {
+    <div class="mt-2">
+      <label class="form-label" for="sessionDate">A rendkívüli alkalom konkrét dátuma</label>
+      <input
+        id="sessionDate"
+        class="form-control"
+        type="date"
+        formControlName="sessionDate">
+      <small
+        *ngIf="form.get('sessionDate')?.touched && form.get('sessionDate')?.hasError('required')"
+        style="color:red">
+        A rendkívüli alkalom dátumának megadása kötelező!
+      </small>
+    </div>
+  }
+  </div>
+
+  <div class="mb-3">
+    <button
+      type="button"
+      (click)="save()"
+      class="btn btn-primary">
+      Létrehozás
+    </button>
+  </div>
+</form>
+
+<p
+  *ngIf="successMessage"
+  style="color: green; font-weight: bold;">
+  {{ successMessage }}
+</p>
+
+<p
+  *ngIf="errorMessage"
+  style="color: red; font-weight: bold;">
+  {{ errorMessage }}
+</p>
+
+</div>

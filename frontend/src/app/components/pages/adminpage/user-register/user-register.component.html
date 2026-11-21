@@ -1,0 +1,166 @@
+<div class="container py-4">
+  <div class="register-header mb-4">
+    <h1 class="h2 mb-2">Felhasználó létrehozása</h1>
+    @if (targetRole) {
+      <p class="text-body-secondary mb-0">
+        Létrehozandó felhasználótípus:
+        <strong>{{ targetRole === 'ADMIN' ? 'Admin' : 'Szolgáltató' }}</strong>
+      </p>
+    }
+  </div>
+
+  @if (targetRole) {
+    <form class="card register-card shadow-sm" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="firstName" class="form-label">Keresztnév</label>
+            <input id="firstName" class="form-control" formControlName="firstName" autocomplete="given-name">
+            @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+              <small class="text-danger">A keresztnév megadása kötelező, legfeljebb 100 karakter lehet.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="lastName" class="form-label">Vezetéknév</label>
+            <input id="lastName" class="form-control" formControlName="lastName" autocomplete="family-name">
+            @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+              <small class="text-danger">A vezetéknév megadása kötelező, legfeljebb 100 karakter lehet.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email cím</label>
+            <input id="email" type="email" class="form-control" formControlName="email" autocomplete="email">
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              <small class="text-danger">Adj meg egy érvényes e-mail-címet.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="phoneNumber" class="form-label">Telefonszám</label>
+            <input id="phoneNumber" type="tel" class="form-control" formControlName="phoneNumber" autocomplete="tel">
+            @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.invalid) {
+              <small class="text-danger">Adj meg egy érvényes telefonszámot.</small>
+            }
+          </div>
+        </div>
+
+        @if (targetRole === 'SERVICER') {
+          <section class="servicer-settings mt-4">
+            <h2 class="h5 mb-3">Szolgáltatói beállítások</h2>
+
+            <fieldset class="mb-4">
+              <legend class="form-label">Mely szolgáltatásokat tudja nyújtani?</legend>
+              @for (service of services; track service.id) {
+                <div class="form-check">
+                  <input
+                    [id]="'service-' + service.id"
+                    class="form-check-input"
+                    type="checkbox"
+                    [checked]="selectedServiceIds.includes(service.id)"
+                    (change)="toggleService(service.id)">
+                  <label class="form-check-label" [for]="'service-' + service.id">{{ service.name }}</label>
+                </div>
+              } @empty {
+                <p class="text-body-secondary mb-0">Nincs elérhető szolgáltatás.</p>
+              }
+            </fieldset>
+
+            <fieldset class="mb-4">
+              <legend class="form-label">Egyéni szabadnapok</legend>
+              @for (dayOff of dayOffs; track $index; let index = $index) {
+                <div class="row g-2 align-items-center mb-2">
+                  <div class="col-sm-5">
+                    <label class="visually-hidden" [for]="'day-off-' + index">Szabadnap dátuma</label>
+                    <input
+                      [id]="'day-off-' + index"
+                      type="date"
+                      class="form-control"
+                      [(ngModel)]="dayOff.dayOffDate"
+                      [ngModelOptions]="{standalone: true}">
+                  </div>
+                  <div class="col-sm-5">
+                    <label class="visually-hidden" [for]="'day-off-reason-' + index">Indoklás</label>
+                    <input
+                      [id]="'day-off-reason-' + index"
+                      type="text"
+                      class="form-control"
+                      placeholder="Indoklás (nem kötelező)"
+                      [(ngModel)]="dayOff.reason"
+                      [ngModelOptions]="{standalone: true}">
+                  </div>
+                  <div class="col-sm-2">
+                    <button type="button" class="btn btn-outline-danger w-100" (click)="removeDayOff(index)">Törlés</button>
+                  </div>
+                </div>
+              }
+              <button type="button" class="btn btn-outline-secondary" (click)="addDayOff()">Szabadnap hozzáadása</button>
+            </fieldset>
+
+            <fieldset>
+              <legend class="form-label">Heti elérhetőségi idősávok</legend>
+              @for (window of availabilityWindows; track $index; let index = $index) {
+                <div class="row g-2 align-items-center mb-2">
+                  <div class="col-sm-4">
+                    <label class="visually-hidden" [for]="'availability-day-' + index">A hét napja</label>
+                    <select
+                      [id]="'availability-day-' + index"
+                      class="form-select"
+                      [(ngModel)]="window.dayOfWeek"
+                      [ngModelOptions]="{standalone: true}">
+                      <option value="MONDAY">Hétfő</option>
+                      <option value="TUESDAY">Kedd</option>
+                      <option value="WEDNESDAY">Szerda</option>
+                      <option value="THURSDAY">Csütörtök</option>
+                      <option value="FRIDAY">Péntek</option>
+                      <option value="SATURDAY">Szombat</option>
+                      <option value="SUNDAY">Vasárnap</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-3">
+                    <label class="visually-hidden" [for]="'availability-start-' + index">Kezdés</label>
+                    <input
+                      [id]="'availability-start-' + index"
+                      type="time"
+                      class="form-control"
+                      [(ngModel)]="window.startTime"
+                      [ngModelOptions]="{standalone: true}">
+                  </div>
+                  <div class="col-sm-3">
+                    <label class="visually-hidden" [for]="'availability-end-' + index">Befejezés</label>
+                    <input
+                      [id]="'availability-end-' + index"
+                      type="time"
+                      class="form-control"
+                      [(ngModel)]="window.endTime"
+                      [ngModelOptions]="{standalone: true}">
+                  </div>
+                  <div class="col-sm-2">
+                    <button type="button" class="btn btn-outline-danger w-100" (click)="removeAvailabilityWindow(index)">Törlés</button>
+                  </div>
+                </div>
+              }
+              <button type="button" class="btn btn-outline-secondary" (click)="addAvailabilityWindow()">Idősáv hozzáadása</button>
+            </fieldset>
+          </section>
+        }
+
+        @if (errorMessage) {
+          <div class="alert alert-danger mt-4 mb-0" role="alert">{{ errorMessage }}</div>
+        }
+        @if (infoMessage) {
+          <div class="alert alert-info mt-4 mb-0" role="status">{{ infoMessage }}</div>
+        }
+
+        <button type="submit" class="btn btn-success mt-4">
+          {{ targetRole === 'ADMIN' ? 'Admin létrehozása' : 'Szolgáltató létrehozása' }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    <div class="alert alert-warning" role="alert">
+      A regisztrációs oldal Admin vagy Servicer jogosultsággal használható.
+    </div>
+  }
+</div>

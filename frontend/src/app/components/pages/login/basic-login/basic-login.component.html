@@ -1,36 +1,46 @@
-<form
-  #loginForm="ngForm"
-  (ngSubmit)="basicLogin(loginForm)"
->
-
-  <article class="col-12 md:col-7">
-    <div class="p-inputgroup">
-      <span class="p-inputgroup-addon"><em class="pi pi-user"></em></span>
-      <input
-        [(ngModel)]="form.email"
-        name="email"
-        placeholder="Email cím"
-        required
-        type="text"
-      >
-    </div>
-  </article>
-
-  <article class="col-12 md:col-7">
-    <div class="p-inputgroup">
-      <span class="p-inputgroup-addon"><em class="pi pi-lock"></em></span>
-      <input
-        [(ngModel)]="form.password"
-        name="password"
-        placeholder="Jelszó"
-        required
-        type="password"
-      >
-    </div>
-  </article>
-  <div class="button-holder my-3">
-    <button [disabled]="!loginForm.valid" class="p-button-secondary submit-btn"
-            type="submit"
-    > Belépés </button>
+<div class="card login-card shadow-sm w-100">
+  <div class="card-body p-4">
+    <h2>WellnessApp</h2>
+    <form
+      #loginForm="ngForm"
+      (ngSubmit)="basicLogin(loginForm)"
+    >
+      <article class="col-12 md:col-7">
+        <div class="p-inputgroup mb-3">
+          <span class="p-inputgroup-addon"><em class="pi pi-user"></em></span>
+          <label for="email" class="form-label">Email cím</label>
+          <input
+            class="form-control"
+            id="email"
+            [(ngModel)]="form.email"
+            name="email"
+            placeholder="Email cím"
+            required
+            type="text"
+          >
+        </div>
+      </article>
+      <article class="col-12 md:col-7">
+        <div class="p-inputgroup mb-3">
+          <span class="p-inputgroup-addon"><em class="pi pi-lock"></em></span>
+          <label for="password" class="form-label">Jelszó</label>
+          <input
+            class="form-control"
+            id="password"
+            [(ngModel)]="form.password"
+            name="password"
+            placeholder="Jelszó"
+            required
+            type="password"
+          >
+        </div>
+      </article>
+      <div class="button-holder my-3">
+        <button [disabled]="!loginForm.valid"
+                class="btn btn-primary w-100 p-button-secondary submit-btn"
+                type="submit"
+        >Belépés</button>
+      </div>
+    </form>
   </div>
-</form>
+</div>
