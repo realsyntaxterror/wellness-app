@@ -16,16 +16,27 @@ import {ClientDataComponent} from "./components/pages/booking/client-data/client
 import {FinishComponent} from "./components/pages/booking/finish/finish.component";
 import {UserRegisterComponent} from "./components/pages/adminpage/user-register/user-register.component";
 import {DashboardComponent} from "./components/pages/adminpage/dashboard/dashboard.component";
+import {MyProfileComponent} from "./components/pages/adminpage/my-profile/my-profile.component";
+import {HolidayListComponent} from "./components/pages/adminpage/holiday-list/holiday-list.component";
+import {BookingListComponent} from "./components/pages/adminpage/booking-list/booking-list.component";
+import {ServiceModifyComponent} from "./components/pages/adminpage/service-modify/service-modify.component";
+import {MyreservationsListComponent} from "./components/pages/adminpage/myreservations-list/myreservations-list.component";
+import {clientAuthGuard} from "./utils/guards/client-auth.guard";
 
 
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch: 'full'},
   {path: 'login',component: LoginComponent},
   {path: 'home', component: HomeComponent, canActivate: [authGuard]},
+  {path: 'profile', component: MyProfileComponent, canActivate: [authGuard]},
+  {path: 'my-reservations', component: MyreservationsListComponent, canActivate: [clientAuthGuard]},
   {path: 'dashboard', component: DashboardComponent, canActivate: [authGuard]},
   {path: 'admin', component: AdminpageComponent, canActivate: [adminAuthGuard]},
+  {path: 'admin/holidays', component: HolidayListComponent, canActivate: [adminAuthGuard]},
+  {path: 'admin/bookings', component: BookingListComponent, canActivate: [serviceListAccessGuard]},
   {path: 'guest', component: GuestDemoComponent},
   {path: 'admin/services/create', component: ServiceCreateComponent, canActivate: [adminAuthGuard]},
+  {path: 'admin/services/:id/modify', component: ServiceModifyComponent, canActivate: [serviceListAccessGuard]},
   {path: 'admin/services', component: ServiceListComponent, canActivate: [serviceListAccessGuard]},
   {path: 'admin/users', component: UserListComponent, canActivate: [adminAuthGuard]},
   {path: 'admin/user-register', component: UserRegisterComponent, canActivate: [authGuard]},

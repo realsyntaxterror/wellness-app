@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { UserService } from '../../../../services/user.service';
 
 type DummyClient = {
@@ -11,6 +12,7 @@ type DummyClient = {
 
 type DummyServicerSession = {
   serviceSessionId: number;
+  serviceId: number;
   serviceName: string;
   sessionDate: string;
   startTime: string;
@@ -19,6 +21,7 @@ type DummyServicerSession = {
 
 type DummyAdminBooking = {
   bookingId: number;
+  serviceId: number;
   clientName: string;
   serviceName: string;
   servicerName: string | null;
@@ -28,7 +31,7 @@ type DummyAdminBooking = {
 };
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-dashboard',
   styleUrl: './dashboard.component.scss',
   templateUrl: './dashboard.component.html',
@@ -43,6 +46,7 @@ export class DashboardComponent {
   protected readonly dummyServicerSessions: DummyServicerSession[] = [
     {
       serviceSessionId: 101,
+      serviceId: 1,
       serviceName: 'Frissítő masszázs',
       sessionDate: '2026-12-03',
       startTime: '09:00',
@@ -65,7 +69,8 @@ export class DashboardComponent {
     },
     {
       serviceSessionId: 102,
-      serviceName: 'Aromaterápiás kezelés',
+      serviceId: 4,
+      serviceName: 'Aromaterápiás masszázs',
       sessionDate: '2026-12-04',
       startTime: '14:30',
       clients: [
@@ -83,6 +88,7 @@ export class DashboardComponent {
   protected readonly dummyAdminBookings: DummyAdminBooking[] = [
     {
       bookingId: 501,
+      serviceId: 1,
       clientName: 'Anna Kovács',
       serviceName: 'Frissítő masszázs',
       servicerName: 'Péter Nagy',
@@ -92,8 +98,9 @@ export class DashboardComponent {
     },
     {
       bookingId: 502,
+      serviceId: 4,
       clientName: 'Eszter Tóth',
-      serviceName: 'Aromaterápiás kezelés',
+      serviceName: 'Aromaterápiás masszázs',
       servicerName: 'Júlia Szabó',
       sessionDate: '2026-12-04',
       startTime: '14:30',
@@ -101,12 +108,23 @@ export class DashboardComponent {
     },
     {
       bookingId: 503,
+      serviceId: 2,
       clientName: 'Márk Horváth',
       serviceName: 'Jóga kezdőknek',
       servicerName: null,
       sessionDate: '2026-12-05',
       startTime: '10:00',
       status: 'CONFIRMED',
+    },
+    {
+      bookingId: 504,
+      serviceId: 3,
+      clientName: 'Júlia Szabó',
+      serviceName: 'Szaunaprogram',
+      servicerName: 'Márk Szabó',
+      sessionDate: '2026-12-06',
+      startTime: '18:00',
+      status: 'PENDING',
     },
   ];
 }

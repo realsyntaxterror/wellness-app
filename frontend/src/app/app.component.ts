@@ -20,7 +20,7 @@ export class AppComponent implements OnInit {
       this.loggedInUser = user && user.isLoggedIn() ? user : null;
 
       if (this.loggedInUser && (this.router.url === '/login' || this.router.url === '/')) {
-        this.router.navigateByUrl('/home');
+        this.router.navigateByUrl(this.getPostLoginRoute(this.loggedInUser));
       } else if (!this.loggedInUser && this.router.url !== '/login') {
         this.router.navigateByUrl('/login');
       }
@@ -32,5 +32,13 @@ export class AppComponent implements OnInit {
         this.userService.loggedInUser.next(this.userService.INITIAL_USER_STATE);
       }
     });
+  }
+
+  private getPostLoginRoute(user: AuthenticatedUserModel): string {
+    if (user.isAdmin() || user.isServicer()) {
+      return '/dashboard';
+    }
+
+    return user.role === 'CLIENT' || user.isUser() ? '/my-reservations' : '/home';
   }
 }

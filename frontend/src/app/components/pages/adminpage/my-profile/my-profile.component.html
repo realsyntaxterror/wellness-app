@@ -1,0 +1,63 @@
+<main class="profile-page container py-4 py-lg-5">
+  <header class="profile-header mb-4">
+    <p class="eyebrow mb-2">Fiókbeállítások</p>
+    <h1 class="h2 mb-2">Saját profil</h1>
+    <p class="text-body-secondary mb-0">A bejelentkezett fiókhoz jelenleg elérhető adatok.</p>
+  </header>
+
+  <section class="card profile-card shadow-sm" aria-labelledby="profile-name">
+    <div class="card-body p-4 p-lg-5">
+      <div class="profile-summary mb-4">
+        <div class="profile-avatar" aria-hidden="true">{{ initials }}</div>
+        <div>
+          <h2 id="profile-name" class="h4 mb-1">{{ displayName }}</h2>
+          <p class="text-body-secondary mb-0">{{ roleLabel }}</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="profile-field">
+            <span class="field-label">Keresztnév</span>
+            <span class="field-value">{{ user.firstName || 'Nincs megadva' }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="profile-field">
+            <span class="field-label">Vezetéknév</span>
+            <span class="field-value">{{ user.lastName || 'Nincs megadva' }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="profile-field">
+            <span class="field-label">E-mail-cím</span>
+            <span class="field-value">{{ user.email || 'Nincs megadva' }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="profile-field">
+            <span class="field-label">Telefonszám</span>
+            <span class="field-value text-body-secondary">A bejelentkezési adatok között nem érhető el</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="profile-field">
+            <span class="field-label">Felhasználói azonosító</span>
+            <span class="field-value">{{ user.id || 'Nincs megadva' }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="profile-field">
+            <span class="field-label">Fióktípus</span>
+            <span class="field-value">{{ roleLabel }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info mt-4 mb-0" role="status">
+        A profil módosítása és mentése jelenleg nem érhető el, mert még nincs felhasználó-módosító backend végpont.
+        Az itt megjelenített adatok a bejelentkezéskor kapott felhasználói adatokból származnak.
+      </div>
+    </div>
+  </section>
+</main>

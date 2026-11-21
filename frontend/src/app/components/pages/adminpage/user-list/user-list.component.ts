@@ -46,6 +46,7 @@ const USERS: UserRow[] = [
 })
 export class UserListComponent {
   protected readonly userTypes: UserType[] = ['CLIENT', 'SERVICER', 'ADMIN'];
+  protected readonly disabledClientEmails = new Set<string>();
   protected selectedUserType: UserType | 'ALL' = 'ALL';
   protected sortColumn: UserSortKey = 'firstName';
   protected sortDirection: 'asc' | 'desc' = 'asc';
@@ -74,5 +75,21 @@ export class UserListComponent {
 
     this.sortColumn = column;
     this.sortDirection = 'asc';
+  }
+
+  protected isDisabled(user: UserRow): boolean {
+    return user.userType === 'CLIENT' && this.disabledClientEmails.has(user.email);
+  }
+
+  protected toggleClientDisabled(user: UserRow): void {
+    if (user.userType !== 'CLIENT') {
+      return;
+    }
+
+    if (this.isDisabled(user)) {
+      this.disabledClientEmails.delete(user.email);
+    } else {
+      this.disabledClientEmails.add(user.email);
+    }
   }
 }

@@ -18,6 +18,10 @@
     </div>
   </div>
 
+  <div class="alert alert-info py-2" role="status">
+    A letiltás jelenleg csak szimuláció: a változás nem kerül mentésre a backendben.
+  </div>
+
   <div class="table-responsive">
     <table class="table table-striped table-hover align-middle">
       <thead class="table-dark">
@@ -67,8 +71,13 @@
       </thead>
       <tbody>
         @for (user of filteredUsers; track user.email) {
-          <tr>
-            <td>{{ user.userType }}</td>
+          <tr [class.table-secondary]="isDisabled(user)">
+            <td>
+              {{ user.userType }}
+              @if (isDisabled(user)) {
+                <span class="badge text-bg-danger ms-2">Letiltva</span>
+              }
+            </td>
             <td class="fw-semibold">{{ user.firstName }}</td>
             <td>{{ user.lastName }}</td>
             <td>{{ user.email }}</td>
@@ -76,6 +85,17 @@
             <td class="text-end text-nowrap">
               <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
               <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
+              @if (user.userType === 'CLIENT') {
+                <button
+                  type="button"
+                  class="btn btn-sm ms-2"
+                  [class.btn-outline-danger]="!isDisabled(user)"
+                  [class.btn-outline-success]="isDisabled(user)"
+                  [attr.aria-label]="(isDisabled(user) ? 'Letiltás feloldása: ' : 'Ügyfél letiltása: ') + user.firstName + ' ' + user.lastName"
+                  (click)="toggleClientDisabled(user)">
+                  {{ isDisabled(user) ? 'Letiltás feloldása' : 'Letiltás' }}
+                </button>
+              }
             </td>
           </tr>
         } @empty {

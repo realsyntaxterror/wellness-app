@@ -7,8 +7,9 @@
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.35rem;
+  grid-template-columns: repeat(7, 2.5rem);
+  justify-content: center;
+  gap: 0.25rem;
   text-align: center;
 }
 
@@ -25,7 +26,8 @@
 .calendar-day,
 .calendar-empty {
   display: grid;
-  min-width: 0;
+  width: 2.5rem;
+  height: 2.5rem;
   aspect-ratio: 1;
   place-items: center;
 }

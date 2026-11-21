@@ -2,61 +2,127 @@
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
       <div>
         <h2 class="mb-1">Szolgáltatások listája</h2>
-        <p class="text-body-secondary mb-0">Elérhető wellness-szolgáltatások</p>
+        <p class="text-body-secondary mb-0">
+          {{ isAdmin ? 'Az összes szolgáltató wellness-szolgáltatásai' : 'Saját wellness-szolgáltatásaid' }}
+        </p>
       </div>
-      <a class="btn btn-success" routerLink="/admin/services/create">Új szolgáltatás hozzáadása</a>
+      @if (isAdmin) {
+        <a class="btn btn-success" routerLink="/admin/services/create">Új szolgáltatás hozzáadása</a>
+      }
+    </div>
+
+    @if (isAdmin) {
+      <div class="row g-3 mb-3">
+        <div class="col-sm-8 col-md-6 col-lg-4">
+          <label for="servicerFilter" class="form-label">Szűrés szolgáltató szerint</label>
+          <select id="servicerFilter" class="form-select" [(ngModel)]="selectedServicerId">
+            <option value="ALL">Minden szolgáltató</option>
+            @for (servicer of servicers; track servicer.id) {
+              <option [ngValue]="servicer.id">{{ servicer.name }} ({{ servicer.email }})</option>
+            }
+          </select>
+        </div>
+      </div>
+    }
+
+    <div class="alert alert-info py-2" role="status">
+      A szolgáltatások és szolgáltatók jelenleg bemutató jellegű dummy adatok.
     </div>
 
     <div class="table-responsive">
       <table class="table table-striped table-hover align-middle">
         <thead class="table-dark">
         <tr>
-          <th scope="col">Azonosító</th>
-          <th scope="col">Szolgáltatás neve</th>
-          <th scope="col">Leírás</th>
-          <th scope="col" class="text-end">Ár</th>
-          <th scope="col" class="text-center">Min. résztvevő</th>
-          <th scope="col" class="text-center">Max. résztvevő</th>
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'id' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('id')">
+              Azonosító
+              <span aria-hidden="true">{{ sortColumn === 'id' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          @if (isAdmin) {
+            <th
+              scope="col"
+              [attr.aria-sort]="sortColumn === 'servicerName' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('servicerName')">
+                Szolgáltató
+                <span aria-hidden="true">{{ sortColumn === 'servicerName' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+              </button>
+            </th>
+          }
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'name' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('name')">
+              Szolgáltatás neve
+              <span aria-hidden="true">{{ sortColumn === 'name' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            [attr.aria-sort]="sortColumn === 'description' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('description')">
+              Leírás
+              <span aria-hidden="true">{{ sortColumn === 'description' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            class="text-end"
+            [attr.aria-sort]="sortColumn === 'price' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('price')">
+              Ár
+              <span aria-hidden="true">{{ sortColumn === 'price' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            class="text-center"
+            [attr.aria-sort]="sortColumn === 'minParticipants' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('minParticipants')">
+              Min. résztvevő
+              <span aria-hidden="true">{{ sortColumn === 'minParticipants' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
+          <th
+            scope="col"
+            class="text-center"
+            [attr.aria-sort]="sortColumn === 'maxParticipants' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+            <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('maxParticipants')">
+              Max. résztvevő
+              <span aria-hidden="true">{{ sortColumn === 'maxParticipants' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+            </button>
+          </th>
           <th scope="col" class="text-end">Műveletek</th>
         </tr>
         </thead>
         <tbody>
-        <tr>
-          <td>1</td>
-          <td class="fw-semibold">Frissítő masszázs</td>
-          <td>Teljes testet átmozgató, frissítő masszázs.</td>
-          <td class="text-end text-nowrap">12 000 Ft</td>
-          <td class="text-center">1</td>
-          <td class="text-center">1</td>
-          <td class="text-end text-nowrap">
-            <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
-            <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
-          </td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td class="fw-semibold">Jóga kezdőknek</td>
-          <td>Bevezető jógaóra kezdők számára.</td>
-          <td class="text-end text-nowrap">4 500 Ft</td>
-          <td class="text-center">3</td>
-          <td class="text-center">12</td>
-          <td class="text-end text-nowrap">
-            <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
-            <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
-          </td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td class="fw-semibold">Szaunaprogram</td>
-          <td>Vezetett szaunaprogram illóolajokkal.</td>
-          <td class="text-end text-nowrap">6 000 Ft</td>
-          <td class="text-center">2</td>
-          <td class="text-center">8</td>
-          <td class="text-end text-nowrap">
-            <button type="button" class="btn btn-sm btn-outline-primary me-2">Módosítás</button>
-            <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
-          </td>
-        </tr>
+        @for (service of services; track service.id) {
+          <tr>
+            <td>{{ service.id }}</td>
+            @if (isAdmin) {
+              <td>{{ service.servicerName }}</td>
+            }
+            <td class="fw-semibold">{{ service.name }}</td>
+            <td>{{ service.description }}</td>
+            <td class="text-end text-nowrap">{{ service.price | number }} Ft</td>
+            <td class="text-center">{{ service.minParticipants }}</td>
+            <td class="text-center">{{ service.maxParticipants }}</td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/admin/services', service.id, 'modify']">
+                Módosítás
+              </a>
+              <button type="button" class="btn btn-sm btn-outline-danger">Törlés</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="isAdmin ? 8 : 7" class="py-4 text-center text-body-secondary">
+              {{ isServicer ? 'Ehhez a szolgáltatóhoz nincs megjeleníthető szolgáltatás.' : 'Nincs megjeleníthető szolgáltatás.' }}
+            </td>
+          </tr>
+        }
         </tbody>
       </table>
     </div>

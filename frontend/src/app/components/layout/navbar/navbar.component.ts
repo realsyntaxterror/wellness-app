@@ -32,6 +32,10 @@ export class NavbarComponent {
     return this.currentUser.isServicer();
   }
 
+  get isClient(): boolean {
+    return this.currentUser.role === 'CLIENT' || this.currentUser.isUser();
+  }
+
   get userTypeLabel(): string {
     if (this.currentUser.isAdmin()) {
       return 'Admin';

@@ -4,6 +4,43 @@
     <p class="text-body-secondary mb-0">Foglalási áttekintések</p>
   </header>
 
+  @if (user.isAdmin()) {
+    <section class="admin-shortcuts mb-4" aria-label="Adminisztrációs oldalak">
+      <a class="card dashboard-tile shadow-sm" routerLink="/admin/users">
+        <span class="tile-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+        <span>
+          <span class="tile-title">Felhasználók</span>
+          <span class="tile-description">Felhasználók listájának megtekintése</span>
+        </span>
+        <i class="bi bi-arrow-right-short tile-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="card dashboard-tile shadow-sm" routerLink="/admin/user-register">
+        <span class="tile-icon" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
+        <span>
+          <span class="tile-title">Új felhasználó</span>
+          <span class="tile-description">Admin vagy szolgáltató létrehozása</span>
+        </span>
+        <i class="bi bi-arrow-right-short tile-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="card dashboard-tile shadow-sm" routerLink="/admin/services">
+        <span class="tile-icon" aria-hidden="true"><i class="bi bi-spa"></i></span>
+        <span>
+          <span class="tile-title">Szolgáltatások</span>
+          <span class="tile-description">Szolgáltatások listája és kezelése</span>
+        </span>
+        <i class="bi bi-arrow-right-short tile-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="card dashboard-tile shadow-sm" routerLink="/admin/bookings">
+        <span class="tile-icon" aria-hidden="true"><i class="bi bi-calendar-check"></i></span>
+        <span>
+          <span class="tile-title">Foglalások</span>
+          <span class="tile-description">Összes szolgáltató foglalásainak áttekintése</span>
+        </span>
+        <i class="bi bi-arrow-right-short tile-arrow" aria-hidden="true"></i>
+      </a>
+    </section>
+  }
+
   @if (user.isServicer()) {
     <section class="card dashboard-card shadow-sm">
       <div class="card-body p-4">
@@ -17,10 +54,6 @@
           <span class="badge text-bg-warning align-self-md-start">Bemutató adatok</span>
         </div>
 
-        <div class="alert alert-info" role="status">
-          Az alábbi sorok mintaadatok, nem a backendből érkeznek. {{ reportEndpointUnavailable }}
-        </div>
-
         <div class="table-responsive">
           <table class="table table-striped table-hover align-middle mb-0">
             <thead class="table-dark">
@@ -30,6 +63,7 @@
                 <th scope="col">Kezdés</th>
                 <th scope="col">Jelentkezők száma</th>
                 <th scope="col">Jelentkezők</th>
+                <th scope="col">Művelet</th>
               </tr>
             </thead>
             <tbody>
@@ -51,6 +85,11 @@
                         </li>
                       }
                     </ul>
+                  </td>
+                  <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" [routerLink]="['/admin/services', session.serviceId, 'modify']">
+                      Módosítás
+                    </a>
                   </td>
                 </tr>
               }
@@ -87,6 +126,7 @@
                 <th scope="col">Dátum</th>
                 <th scope="col">Kezdés</th>
                 <th scope="col">Állapot</th>
+                <th scope="col">Művelet</th>
               </tr>
             </thead>
             <tbody>
@@ -103,6 +143,11 @@
                           [class.text-bg-warning]="booking.status === 'PENDING'">
                       {{ booking.status }}
                     </span>
+                  </td>
+                  <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" [routerLink]="['/admin/services', booking.serviceId, 'modify']">
+                      Módosítás
+                    </a>
                   </td>
                 </tr>
               }

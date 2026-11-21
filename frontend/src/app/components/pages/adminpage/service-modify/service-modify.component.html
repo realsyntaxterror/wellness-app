@@ -1,0 +1,98 @@
+<main class="container py-4 service-modify-page">
+  <header class="mb-4">
+    <p class="eyebrow mb-2">Szolgáltatások</p>
+    <h1 class="h2 mb-2">Szolgáltatás módosítása</h1>
+    <p class="text-body-secondary mb-0">
+      A szolgáltatás adatai a bemutató szolgáltatáslistából töltődnek be.
+    </p>
+  </header>
+
+  <div class="mb-3">
+    <a class="btn btn-outline-secondary" routerLink="/admin/services">Vissza a szolgáltatásokhoz</a>
+  </div>
+
+  @if (errorMessage && !service) {
+    <div class="alert alert-warning" role="alert">{{ errorMessage }}</div>
+  } @else if (service) {
+    <div class="alert alert-info" role="status">
+      Az űrlap csak a backend szolgáltatásmódosító adatmodelljében szereplő mezőket kezeli.
+      A heti ütemezés és az alkalmak külön funkciók; a módosítás itt csak helyi szimuláció.
+    </div>
+
+    <form class="card service-form shadow-sm" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="card-body p-4">
+        <div class="service-heading mb-4">
+          <span class="badge text-bg-secondary">#{{ service.id }}</span>
+          <span class="text-body-secondary">{{ service.servicerName }}</span>
+        </div>
+
+        <div class="mb-3">
+          <label for="serviceName" class="form-label">Szolgáltatás neve</label>
+          <input id="serviceName" class="form-control" formControlName="name">
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <small class="text-danger">A név megadása kötelező, legfeljebb 100 karakter lehet.</small>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="serviceDescription" class="form-label">Leírás</label>
+          <textarea
+            id="serviceDescription"
+            class="form-control"
+            rows="4"
+            formControlName="description"></textarea>
+          @if (form.controls.description.touched && form.controls.description.invalid) {
+            <small class="text-danger">A leírás megadása kötelező, legfeljebb 1000 karakter lehet.</small>
+          }
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="servicePrice" class="form-label">Ár (Ft)</label>
+            <input id="servicePrice" class="form-control" type="number" min="1" formControlName="price">
+            @if (form.controls.price.touched && form.controls.price.invalid) {
+              <small class="text-danger">Az árnak pozitív számnak kell lennie.</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label for="minParticipants" class="form-label">Minimális résztvevői szám</label>
+            <input
+              id="minParticipants"
+              class="form-control"
+              type="number"
+              min="1"
+              max="30"
+              formControlName="minParticipants">
+            @if (form.controls.minParticipants.touched && form.controls.minParticipants.invalid) {
+              <small class="text-danger">Az érték 1 és 30 közötti legyen.</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label for="maxParticipants" class="form-label">Maximális résztvevői szám</label>
+            <input
+              id="maxParticipants"
+              class="form-control"
+              type="number"
+              min="1"
+              max="30"
+              formControlName="maxParticipants">
+            @if (form.controls.maxParticipants.touched && form.controls.maxParticipants.invalid) {
+              <small class="text-danger">Az érték 1 és 30 közötti legyen.</small>
+            }
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger mt-4 mb-0" role="alert">{{ errorMessage }}</div>
+        }
+        @if (infoMessage) {
+          <div class="alert alert-info mt-4 mb-0" role="status">{{ infoMessage }}</div>
+        }
+
+        <button type="submit" class="btn btn-primary mt-4" [disabled]="form.pristine">
+          Módosítás szimulálása
+        </button>
+      </div>
+    </form>
+  }
+</main>

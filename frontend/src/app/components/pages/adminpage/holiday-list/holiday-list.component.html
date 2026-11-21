@@ -1,0 +1,41 @@
+<main class="container holiday-page py-4 py-lg-5">
+  <header class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div>
+      <p class="eyebrow mb-2">Adminisztráció</p>
+      <h1 class="h2 mb-2">Ünnepnapok</h1>
+      <p class="text-body-secondary mb-0">A foglalásoknál figyelembe vett ünnepnapok listája.</p>
+    </div>
+    <div>
+      <label for="holidayYear" class="form-label">Év kiválasztása</label>
+      <select id="holidayYear" class="form-select" [(ngModel)]="selectedYear">
+        @for (year of years; track year) {
+          <option [ngValue]="year">{{ year }}</option>
+        }
+      </select>
+    </div>
+  </header>
+
+  <div class="card holiday-card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Dátum</th>
+            <th scope="col">Ünnepnap</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (holiday of holidays; track holiday.date.getTime()) {
+            <tr>
+              <td class="text-nowrap">{{ formatDate(holiday.date) }}</td>
+              <td class="fw-semibold">{{ holiday.name }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer text-body-secondary">
+      {{ holidays.length }} ünnepnap – {{ selectedYear }}
+    </div>
+  </div>
+</main>

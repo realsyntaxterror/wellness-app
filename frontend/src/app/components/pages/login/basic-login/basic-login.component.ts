@@ -31,7 +31,12 @@ export class BasicLoginComponent {
           isLoggedIn: () => true
         });
 
-        this.router.navigateByUrl('/home');
+        const destination = user.isAdmin() || user.isServicer()
+          ? '/dashboard'
+          : user.role === 'CLIENT' || user.isUser()
+            ? '/my-reservations'
+            : '/home';
+        this.router.navigateByUrl(destination);
       }
     });
   }

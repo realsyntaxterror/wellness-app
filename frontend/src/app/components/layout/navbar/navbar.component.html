@@ -17,6 +17,9 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/home" (click)="closeNavbar()">Főoldal</a>
         </li>
+        <li class="nav-item" *ngIf="isClient">
+          <a class="nav-link" routerLink="/my-reservations" (click)="closeNavbar()">Foglalásaim</a>
+        </li>
         <li class="nav-item dropdown" *ngIf="isAdmin">
           <button
             class="nav-link dropdown-toggle"
@@ -34,6 +37,16 @@
             <li>
               <a class="dropdown-item" routerLink="/admin/users" (click)="closeNavbar()">
                 Felhasználók
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/holidays" (click)="closeNavbar()">
+                Ünnepnapok
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/bookings" (click)="closeNavbar()">
+                Foglalások
               </a>
             </li>
             <li>
@@ -73,6 +86,11 @@
               </a>
             </li>
             <li>
+              <a class="dropdown-item" routerLink="/admin/bookings" (click)="closeNavbar()">
+                Foglalásaim
+              </a>
+            </li>
+            <li>
               <a class="dropdown-item" routerLink="/admin/user-register" (click)="closeNavbar()">
                 Új Admin létrehozása
               </a>
@@ -96,6 +114,16 @@
               <span class="dropdown-item-text small text-body-secondary">
                 {{ currentUser.firstName }} {{ currentUser.lastName }} · {{ userTypeLabel }}
               </span>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/profile" (click)="closeNavbar()">
+                Saját profil
+              </a>
+            </li>
+            <li *ngIf="isClient">
+              <a class="dropdown-item" routerLink="/my-reservations" (click)="closeNavbar()">
+                Saját foglalásaim
+              </a>
             </li>
             <li><hr class="dropdown-divider"></li>
             <li>
