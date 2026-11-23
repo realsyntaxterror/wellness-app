@@ -33,10 +33,8 @@ const routes: Routes = [
   {path: 'booking/selectService', component: SelectServiceComponent},
   {path: 'booking/select-session/:serviceId', component: SelectSessionComponent},
   {path: 'booking/client-data', component: ClientDataComponent},
-  {path: 'booking/finish', component: FinishComponent}
-]
-
-  {path: 'guest', component: GuestDemoComponent}
+  {path: 'booking/finish', component: FinishComponent},
+  {path: 'guest', component: GuestDemoComponent},
 ];
 
 @NgModule({

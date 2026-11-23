@@ -6,7 +6,6 @@ import {NgIf} from '@angular/common';
 @Component({
   imports: [
     RouterLink,
-    NgIf
   ],
   selector: 'app-home',
   styleUrl: './home.component.scss',
