@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, OnInit, inject} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import {CreateGuestBookingModel} from "./models/create-guest-booking-model";
 import {BookingForm} from "./form/booking-form";
@@ -11,11 +11,15 @@ import {CreateBookingItemModel} from "./models/create-booking-item-model";
   styleUrl: './booking-demo.component.scss',
   templateUrl: './booking-demo.component.html',
 })
-export class BookingDemoComponent {
+export class BookingDemoComponent implements OnInit{
 
-  userService: UserService = inject(UserService)
+  userService: UserService = inject(UserService);
 
   readonly bookingForm : BookingForm = new BookingForm();
+
+  NgOnInit() {
+    this.userService.
+  }
 
   readonly availableSessions: (CreateBookingItemModel & { label: string })[] = [
     { serviceSessionId: 1, preferredServicerId: 1, label: 'Morning yoga' },
