@@ -17,6 +17,7 @@ export class LoginComponent {
   private cdr = inject(ChangeDetectorRef);
 
   userService: UserService = inject(UserService)
+
   publicButton() {
     this.userService.publicButton().subscribe({
       next: (response: { message: string }) => {

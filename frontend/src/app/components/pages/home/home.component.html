@@ -1,6 +1,12 @@
+
+
 <div class="container mt-5">
   <p>Gratulálok, sikeresen bejelentkeztél!</p>
+  <p><a routerLink="/calendar">Google Naptár beállításai</a></p>
   <p> </p>
   <button (click)="logout()">Kijelentkezés</button>
-  <button *ngIf="isAdmin" routerLink="/admin">Adminisztráció</button>
+  <button (click)="adminButton()">Admin gomb</button>
+  <p>üzenet: {{message}}</p>
+  <button routerLink="/admin">Admin page</button>
+  <button (click)="whoAmI()">Who am I?</button>
 </div>

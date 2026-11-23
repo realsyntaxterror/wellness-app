@@ -41,4 +41,12 @@ export class HomeComponent {
       }
     });
   }
+
+  protected whoAmI() {
+    this.userService.whoAmI().subscribe({
+      next: response => console.log('whoAmI response:', response),
+      error: error => console.error('whoAmI failed:', error),
+      }
+    )
+  }
 }

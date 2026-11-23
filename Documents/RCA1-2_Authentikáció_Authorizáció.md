@@ -8,7 +8,8 @@ A wellness-alkalmazás a *feedback-app*-hoz hasonlóan HTTP Basic hitelesítést
 * **Védelmi szabályok:** Alapértelmezés szerint **minden kérés le van védve**, kivéve a bejelentkezéshez használt `GET /api/login` végpontot.
 * **CSRF:** Ki van kapcsolva (hasonlóan a *feedback-app*-hoz).
 * **CORS:** Be van kapcsolva; az engedélyezett címek az `application.yaml` fájlban találhatóak.
-* **Munkamenet (Session):** Az alkalmazás session-alapú tárolást használ a bejelentkezett felhasználó azonosításához.
+* **Munkamenet (Session):** Az alkalmazás session-alapú tárolást használ a bejelentkezett felhasználó azonosításához. 
+A Session az adatbázisban tárolódik Spring JDBC Session segítségével. (spring_session, spring_session_attributes táblák)
 * **Kijelentkezés:**
     * Végpont: `POST /api/logout`
     * Működés: Kitörli a `JSESSIONID` cookie-t, és lefuttatja a `customLogoutSuccessHandler`-t.
@@ -45,6 +46,24 @@ A Controller végpontokat a `@Secured("Role")` annotációval lehet levédeni.
 
 > **Megjegyzés:** Jelenleg egy felhasználóhoz egy szerepkör tartozhat, de a több szerepkörre történő módosítás a későbbiekben megvalósítható.
 
+### Vendégfelhasználók: 
+az `api/public/**` végpontok bejelentkezés nélkül is elérhetőek, ezekhek létrejön egy névtelen session/munkamenet 
+amikhez attributumokat (spring_session_attributes tábla) lehet rendelni, ezek a munkamenet lejártakor törlődnek.
+
+**Vendég és tényleges felhasználó megkülönböztetése:**
+  ```
+  if (principal == null) {
+    return "guest";
+  } else { 
+    return "user";
+  }
+  ```
+**session_attribute kezelés**
+  ```
+  session.setAttribute("key", data);
+  session.getAttribute("key");
+  ```
+
 ### Frontend
 A route-okat az `app-routing.module.ts` fájlban a `canActivate: [Guard]` kulcsszóval lehet levédeni.
 
@@ -52,3 +71,19 @@ A route-okat az `app-routing.module.ts` fájlban a `canActivate: [Guard]` kulcss
     * `adminAuthGuard`
     * `servicerAuthGuard`
     * `authGuard`
+
+
+
+## Teszt/demo kódok:
+
+## Backend:
+**TestController:** a getUserInfo() kivételével (bejelentkezéshez kell), az egész törölhető
+
+## Frontend:
+**adminpage:** ha nincs rá szükség, törölhető <br>
+**guest-demo:** törölhető <br>
+**home:** maga a komponens kell, a html és a metódusok törölhetőek <br>
+**user.service:** a login/logout-on kívül minden törölhető (lásd jelölés) <br>
+
+
+

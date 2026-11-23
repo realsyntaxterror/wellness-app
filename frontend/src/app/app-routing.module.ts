@@ -15,9 +15,12 @@ import {ClientDataComponent} from "./components/pages/booking/client-data/client
 import {FinishComponent} from "./components/pages/booking/finish/finish.component";
 import {UserRegisterComponent} from "./components/pages/adminpage/user-register/user-register.component";
 import {DashboardComponent} from "./components/pages/adminpage/dashboard/dashboard.component";
+import {GuestDemoComponent} from "./components/pages/guest-demo/guest-demo.component";
 
 
 const routes: Routes = [
+  {path: 'calendar', loadComponent: () => import('./components/pages/calendar/calendar-settings.component').then(m => m.CalendarSettingsComponent)},
+  {path: 'booking/:token/calendar', loadComponent: () => import('./components/pages/calendar/booking-calendar.component').then(m => m.BookingCalendarComponent)},
   {path: '', redirectTo: 'login', pathMatch: 'full'},
   {path: 'login',component: LoginComponent},
   {path: 'home', component: HomeComponent, canActivate: [authGuard]},
@@ -33,6 +36,8 @@ const routes: Routes = [
   {path: 'booking/finish', component: FinishComponent}
 ]
 
+  {path: 'guest', component: GuestDemoComponent}
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
