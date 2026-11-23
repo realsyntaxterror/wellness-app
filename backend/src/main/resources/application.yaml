@@ -29,6 +29,14 @@ spring:
     locations: classpath:db/migration
     out-of-order: true
 app:
+  google-calendar:
+    enabled: ${GOOGLE_CALENDAR_ENABLED:false}
+    client-id: ${GOOGLE_CALENDAR_CLIENT_ID:}
+    client-secret: ${GOOGLE_CALENDAR_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_CALENDAR_REDIRECT_URI:http://localhost:8080/api/calendar/callback}
+    frontend-url: ${FRONTEND_BASE_URL:http://localhost:4200}
+    encryption-key: ${GOOGLE_CALENDAR_ENCRYPTION_KEY:}
+    zone: ${GOOGLE_CALENDAR_ZONE:Europe/Budapest}
   notification:
     mode: ${NOTIFICATION_MODE:logging}
     from: ${NOTIFICATION_FROM:noreply@wellness.local}

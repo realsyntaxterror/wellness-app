@@ -13,6 +13,7 @@ import hu.syntaxterror.backend.catalog.repository.ServiceSessionRepository;
 import hu.syntaxterror.backend.common.exception.BusinessException;
 import hu.syntaxterror.backend.common.exception.NotFoundException;
 import hu.syntaxterror.backend.notification.service.BookingNotificationService;
+import hu.syntaxterror.backend.calendar.CalendarSyncService;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
 import hu.syntaxterror.backend.user.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -36,6 +37,7 @@ public class BookingService {
     private final UserService userService;
     private final BookingNotificationService notificationService;
     private final Clock clock;
+    private final CalendarSyncService calendarSyncService;
 
     @Transactional
     public BookingEntity createBooking(CreateBookingDto dto) {
@@ -58,6 +60,7 @@ public class BookingService {
         }
 
         BookingEntity saved = bookingRepository.save(booking);
+        saved.getItems().forEach(calendarSyncService::enqueue);
         notificationService.notifyBookingCreated(saved);
         return saved;
     }
@@ -131,6 +134,7 @@ public class BookingService {
         booking.setStatus(BookingStatus.CANCELLED);
         booking.getItems().forEach(item -> item.setStatus(BookingItemStatus.CANCELLED));
         bookingRepository.save(booking);
+        booking.getItems().forEach(calendarSyncService::enqueue);
         notificationService.notifyCancelledByClient(booking);
     }
 
@@ -146,6 +150,7 @@ public class BookingService {
             booking.setStatus(BookingStatus.CANCELLED);
         }
         bookingItemRepository.save(item);
+        calendarSyncService.enqueue(item);
         notificationService.notifyCancelledByServicer(item);
     }
 
@@ -176,6 +181,7 @@ public class BookingService {
         }
 
         BookingItemEntity saved = bookingItemRepository.save(item);
+        calendarSyncService.enqueue(saved);
         notificationService.notifyModified(saved, previousDate, previousStart);
         return saved;
     }
