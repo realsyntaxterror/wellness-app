@@ -96,7 +96,12 @@ export class UserService {
     return this.http.get<{ message: string }>(this.BASE_URL +'/public/me');
   }
 
+  public getBookingItems() {
+
+  }
+
   public submitBookingForm(booking : CreateGuestBookingModel) {
     return this.http.post<void>('http://localhost:8080/api/public/booking', booking);
   }
+
 }
