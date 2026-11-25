@@ -68,9 +68,12 @@ amikhez attributumokat (spring_session_attributes tábla) lehet rendelni, ezek a
 A route-okat az `app-routing.module.ts` fájlban a `canActivate: [Guard]` kulcsszóval lehet levédeni.
 
 * **Elérhető Guard-ok:**
+    * `roleGuard` ez kicsit másképp működik mint a többi: <br>```canActivate: [roleGuard], data: {roles: ['admin', 'servicer']}``` így az admin és a servicer is hozzáférhet.
+    * `authGuard` <br> <br>
+
+    Elavult Guardok
     * `adminAuthGuard`
     * `servicerAuthGuard`
-    * `authGuard`
 
 
 

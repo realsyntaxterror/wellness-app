@@ -11,15 +11,15 @@ import {CreateBookingItemModel} from "./models/create-booking-item-model";
   styleUrl: './booking-demo.component.scss',
   templateUrl: './booking-demo.component.html',
 })
-export class BookingDemoComponent implements OnInit{
+export class BookingDemoComponent {
 
   userService: UserService = inject(UserService);
 
   readonly bookingForm : BookingForm = new BookingForm();
 
-  NgOnInit() {
-    this.userService.
-  }
+  // NgOnInit() {
+  //   this.userService.
+  // }
 
   readonly availableSessions: (CreateBookingItemModel & { label: string })[] = [
     { serviceSessionId: 1, preferredServicerId: 1, label: 'Morning yoga' },

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>DATABASE</ID>
+  <OriginalElement>131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_items</OriginalElement>
+  <nodes>
+    <node x="617.9393285207709" y="695.962238056702">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_sessions</node>
+    <node x="178.07386392119903" y="262.2599462372574">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.spring_session_attributes</node>
+    <node x="-3.17901536205585" y="760.9554202915638">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.servicer_availabilities</node>
+    <node x="748.5779717344735" y="1354.6997854561032">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.google_calendar_connections</node>
+    <node x="-34.1568606423985" y="1293.0886467919477">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_settings</node>
+    <node x="643.4582853618834" y="1218.8798899528915">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.google_calendar_events</node>
+    <node x="-299.2201740471096" y="398.91680902304313">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.users</node>
+    <node x="34.82098463794415" y="615.2662966215023">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.servicer_day_offs</node>
+    <node x="643.4582853618834" y="1083.0599944496798">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.google_calendar_jobs</node>
+    <node x="347.79102381224794" y="971.4259489164881">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_items</node>
+    <node x="-533.1537997430412" y="73.34049507494663">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.flyway_schema_history</node>
+    <node x="266.7729868334046" y="547.3633965367395">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.servicer_services</node>
+    <node x="-235.69366167023622" y="145.3404950749466">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.spring_session</node>
+    <node x="-6.17901536205585" y="971.425948916488">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.bookings</node>
+    <node x="563.2948658991688" y="447.38355513888126">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.services</node>
+    <node x="261.7729868334046" y="704.8260114692941">131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_schedules</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.google_calendar_jobs" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_items" relationship="REFERENCES">
+      <point x="-147.0162576704139" y="41.786380604846954" />
+      <point x="596.8936343297637" y="1181.8463750545268" />
+      <point x="596.8936343297637" y="1117.4867556393635" />
+      <point x="93.71237819356679" y="65.06080672287544" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.servicer_services" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.users" relationship="REFERENCES">
+      <point x="-95.3605570603853" y="-8.181993971940983" />
+      <point x="-68.63959136052267" y="92.2645935417554" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.servicer_day_offs" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.users" relationship="REFERENCES">
+      <point x="78.6498898434171" y="-19.92556914021543" />
+      <point x="-86.7764616046017" y="664.3407274812869" />
+      <point x="100.44371244250789" y="101.50407909686908" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.google_calendar_events" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_items" relationship="REFERENCES">
+      <point x="-62.97310431109227" y="15.412130398296085" />
+      <point x="525.9692088614893" y="1291.2920203511876" />
+      <point x="78.17818504924139" y="75.74056450959915" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.servicer_services" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.services" relationship="REFERENCES">
+      <point x="88.78502578158344" y="16.242864650963384" />
+      <point x="-25.42513136090463" y="80.22270604882158" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_items" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.users" relationship="REFERENCES">
+      <point x="-15.542966411111934" y="17.246611613874393" />
+      <point x="322.5729078379441" y="1069.6725605303625" />
+      <point x="322.5729078379441" y="1190.859072312462" />
+      <point x="-269.4364383069568" y="1190.859072312462" />
+      <point x="-82.21626425984721" y="98.43495895982835" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_sessions" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.users" relationship="REFERENCES">
+      <point x="-98.87560378929356" y="113.22131649507469" />
+      <point x="-168.7069046367215" y="938.1835545517766" />
+      <point x="18.51326941038809" y="91.15330592342582" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_items" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_sessions" relationship="REFERENCES">
+      <point x="97.9447674957064" y="-10.426410895075605" />
+      <point x="718.4393285207709" y="1041.9995380214125" />
+      <point x="0.0" y="129.0" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.spring_session_attributes" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.spring_session" relationship="REFERENCES">
+      <point x="-127.31031387580705" y="20.56807235974543" />
+      <point x="-121.19366167023622" y="339.8280185970028" />
+      <point x="0.0" y="105.0" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.servicer_availabilities" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.users" relationship="REFERENCES">
+      <point x="-76.50459587152017" y="-32.84153819271842" />
+      <point x="-114.49391270524359" y="809.1138820988454" />
+      <point x="-114.49391270524359" y="592.560554818332" />
+      <point x="106.11939790422218" y="88.64374579528885" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.google_calendar_events" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.google_calendar_connections" relationship="REFERENCES">
+      <point x="-60.0" y="-57.0" />
+      <point x="714.9582853618834" y="1478.491140111349" />
+      <point x="-141.9899907837297" y="54.79135465524587" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_schedules" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.services" relationship="REFERENCES">
+      <point x="94.95074791880143" y="-33.687523576873446" />
+      <point x="587.8735260143558" y="752.1384878924207" />
+      <point x="587.8735260143558" y="615.5699431474466" />
+      <point x="100.2971387066384" y="75.18638800856525" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_sessions" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.services" relationship="REFERENCES">
+      <point x="100.58107528222729" y="-78.39174184565286" />
+      <point x="849.6760970963599" y="746.5704962110491" />
+      <point x="849.6760970963599" y="617.8052412168256" />
+      <point x="86.20714008119944" y="77.42168607794429" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.booking_items" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.bookings" relationship="REFERENCES">
+      <point x="-84.10691634005173" y="-32.55261676813711" />
+      <point x="278.2602479457188" y="1019.873332148351" />
+      <point x="278.2602479457188" y="1144.4207298055744" />
+      <point x="93.94114466931637" y="81.20838972848696" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.bookings" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.users" relationship="REFERENCES">
+      <point x="-98.36969458810097" y="-44.6943525550314" />
+      <point x="-228.17373776734232" y="1018.517987522056" />
+      <point x="-40.95356372023272" y="93.58052360222666" />
+    </edge>
+    <edge source="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_sessions" target="131a83ee-3ec1-4762-9cb4-fc79a8ad4e2a.TABLE:wellness.public.service_schedules" relationship="REFERENCES">
+      <point x="-72.02254789615688" y="-58.328831451820406" />
+      <point x="587.8735260143558" y="766.6334066048815" />
+      <point x="587.8735260143558" y="855.2659186295505" />
+      <point x="64.05770591386471" y="69.43990716025633" />
+    </edge>
+  </edges>
+  <RemovedNodes />
+  <RemovedEdges />
+  <settings layout="Hierarchic Compact" zoom="0.42188222710453477" showDependencies="false" x="562.7123492179824" y="955.726506456529" />
+  <SelectedNodes />
+  <Categories>
+    <Category>Columns</Category>
+    <Category>Comments</Category>
+    <Category>Key columns</Category>
+    <Category>Virtual foreign keys</Category>
+  </Categories>
+</Diagram>
+
