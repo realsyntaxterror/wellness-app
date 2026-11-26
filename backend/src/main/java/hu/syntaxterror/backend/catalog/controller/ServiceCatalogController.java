@@ -1,8 +1,11 @@
 package hu.syntaxterror.backend.catalog.controller;
 
 import hu.syntaxterror.backend.catalog.model.domain.ServiceEntity;
+import hu.syntaxterror.backend.catalog.model.domain.ServiceScheduleEntity;
 import hu.syntaxterror.backend.catalog.model.dto.CreateServiceDto;
+import hu.syntaxterror.backend.catalog.model.dto.CreateServiceScheduleDto;
 import hu.syntaxterror.backend.catalog.service.ServiceCatalogService;
+import hu.syntaxterror.backend.common.config.EndpointPath;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -11,40 +14,46 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/services")
+//@RequestMapping("/api/services")
 @RequiredArgsConstructor
 public class ServiceCatalogController {
 
     private final ServiceCatalogService serviceCatalogService;
 
-    @GetMapping
+    @GetMapping(EndpointPath.Catalog.SERVICES)
     public List<ServiceEntity> listServices(){
         return serviceCatalogService.listServices();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(EndpointPath.Catalog.SERVICES + "/{id}")
     public  ServiceEntity getService(@PathVariable Long id){
         return serviceCatalogService.getService(id);
     }
 
-    @PostMapping
+    @PostMapping(EndpointPath.Catalog.SERVICES)
     @ResponseStatus(HttpStatus.CREATED)
     public ServiceEntity createService(
             @Valid @RequestBody CreateServiceDto createServiceDto){
         return serviceCatalogService.createService(createServiceDto);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(EndpointPath.Catalog.SERVICES + "/{id}")
     public ServiceEntity updateService(
             @PathVariable Long id,
             @Valid @RequestBody CreateServiceDto createServiceDto){
         return serviceCatalogService.updateService(id, createServiceDto);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(EndpointPath.Catalog.SERVICES + "/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteService(@PathVariable Long id) {
         serviceCatalogService.deleteService(id);
+    }
+
+    @PostMapping(EndpointPath.Catalog.SESSION)
+    @ResponseStatus(HttpStatus.CREATED)
+    public ServiceScheduleEntity createSession(@Valid @RequestBody CreateServiceScheduleDto dto) {
+        return serviceCatalogService.createSchedule(dto);
     }
 
 }

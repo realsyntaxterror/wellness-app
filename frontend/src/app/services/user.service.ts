@@ -101,16 +101,6 @@ export class UserService {
   }
 
   public submitBookingForm(booking : CreateGuestBookingModel) {
-    return this.http.post<void>('http://localhost:8080/api/public/booking', booking);
+    return this.http.post<void>(this.BASE_URL + '/public/booking', booking);
   }
-
-
-  public getBookingItems() {
-
-  }
-
-  public submitBookingForm(booking : CreateGuestBookingModel) {
-    return this.http.post<void>('http://localhost:8080/api/public/booking', booking);
-  }
-
 }

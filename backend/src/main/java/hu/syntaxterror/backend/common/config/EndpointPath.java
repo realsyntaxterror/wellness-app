@@ -6,8 +6,17 @@ import lombok.experimental.UtilityClass;
 public class EndpointPath {
     private static final String BASE_PATH = "/api";
 
-    public static class Test {
+
+    public static class User {
         public static final String USERS__ME = BASE_PATH + "/users/me";
+    }
+
+    public static class Catalog {
+        public static final String SERVICES = BASE_PATH + "/services";
+        public static final String SESSION = BASE_PATH + "/services/sessions";
+    }
+
+    public static class Test {
         public static final String ADMIN = BASE_PATH + "/adminButton";
         public static final String PUBLIC = BASE_PATH + "/public";
         public static final String GUEST = BASE_PATH + "/public/guest";

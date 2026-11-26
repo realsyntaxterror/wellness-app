@@ -26,18 +26,6 @@ public class TestController {
     private final UserService userService;
     private final BookingService bookingService;
 
-    //TODO átrakni egy UserControllerbe
-    @GetMapping(EndpointPath.Test.USERS__ME)
-    public ResponseEntity<AuthenticatedUserDto> getUserInfo(Principal principal) {
-        AuthenticatedUserDto authenticatedUserDto = null;
-        if (principal != null) {
-           authenticatedUserDto = userService.mapPrincipalToUserDetails(principal);
-        } else {
-            //Ide elvileg csak vendég felhasználók esetén lépünk
-        }
-        return new ResponseEntity<>(authenticatedUserDto, HttpStatus.OK);
-    }
-
     //Teszt végpontok
     @Secured("ADMIN")
     @GetMapping(EndpointPath.Test.ADMIN)
