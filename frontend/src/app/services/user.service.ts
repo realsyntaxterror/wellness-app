@@ -104,4 +104,13 @@ export class UserService {
     return this.http.post<void>('http://localhost:8080/api/public/booking', booking);
   }
 
+
+  public getBookingItems() {
+
+  }
+
+  public submitBookingForm(booking : CreateGuestBookingModel) {
+    return this.http.post<void>('http://localhost:8080/api/public/booking', booking);
+  }
+
 }
