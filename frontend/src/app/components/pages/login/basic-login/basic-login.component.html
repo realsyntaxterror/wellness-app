@@ -1,6 +1,13 @@
 <div class="card login-card shadow-sm w-100">
   <div class="card-body p-4">
-    <h2>WellnessApp</h2>
+    <div class="brand-lockup mb-4">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1 class="brand-name mb-1">Bookmey</h1>
+        <p class="brand-caption mb-0">Adminisztrációs felület</p>
+      </div>
+    </div>
+    <h2 class="h5 login-heading mb-4">Bejelentkezés</h2>
     <form
       #loginForm="ngForm"
       (ngSubmit)="basicLogin(loginForm)"

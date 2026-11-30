@@ -19,9 +19,9 @@ export class AppComponent implements OnInit {
     this.userService.loggedInUser.subscribe((user) => {
       this.loggedInUser = user && user.isLoggedIn() ? user : null;
 
-      if (this.loggedInUser && (this.router.url === '/login' || this.router.url === '/')) {
+      if (this.loggedInUser && (this.router.url === '/login' || this.router.url === '/login/login')) {
         this.router.navigateByUrl(this.getPostLoginRoute(this.loggedInUser));
-      } else if (!this.loggedInUser && this.router.url !== '/login') {
+      } else if (!this.loggedInUser && !this.isPublicRoute(this.router.url)) {
         this.router.navigateByUrl('/login');
       }
     });
@@ -40,5 +40,9 @@ export class AppComponent implements OnInit {
     }
 
     return user.role === 'CLIENT' || user.isUser() ? '/my-reservations' : '/home';
+  }
+
+  private isPublicRoute(url: string): boolean {
+    return url === '/' || url === '/login' || url === '/login/login' || url.startsWith('/booking/');
   }
 }
