@@ -11,9 +11,9 @@
     <a class="btn btn-outline-secondary" routerLink="/admin/services">Vissza a szolgáltatásokhoz</a>
   </div>
 
-  @if (errorMessage && !service) {
+  @if (errorMessage && !true//service) {
     <div class="alert alert-warning" role="alert">{{ errorMessage }}</div>
-  } @else if (service) {
+  } @else if (true //service) {
     <div class="alert alert-info" role="status">
       Az űrlap csak a backend szolgáltatásmódosító adatmodelljében szereplő mezőket kezeli.
       A heti ütemezés és az alkalmak külön funkciók; a módosítás itt csak helyi szimuláció.
@@ -22,8 +22,8 @@
     <form class="card service-form shadow-sm" [formGroup]="form" (ngSubmit)="save()" novalidate>
       <div class="card-body p-4">
         <div class="service-heading mb-4">
-          <span class="badge text-bg-secondary">#{{ service.id }}</span>
-          <span class="text-body-secondary">{{ service.servicerName }}</span>
+<!--          <span class="badge text-bg-secondary">#{{ service.id }}</span>-->
+<!--          <span class="text-body-secondary">{{ service.servicerName }}</span>-->
         </div>
 
         <div class="mb-3">

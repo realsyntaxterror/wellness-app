@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserService } from '../../../../services/user.service';
 import { ServiceService } from '../../../../services/service.service';
-import { ServiceModel } from '../../../../models/service';
+import { ServiceModel } from '../service-list/model/service-model';
 
 type ServiceOption = ServiceModel & { id: number };
 
@@ -58,7 +58,7 @@ export class UserRegisterComponent implements OnInit {
       return;
     }
 
-    this.serviceService.listServices().subscribe({
+    this.serviceService.getServices().subscribe({
       next: (services) => {
         this.services = services.filter(
           (service): service is ServiceOption => typeof service.id === 'number',

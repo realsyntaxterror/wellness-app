@@ -1,5 +1,4 @@
-export interface ServiceModel {
-  id?: number;
+export interface CreateServiceModel {
   name: string;
   description: string;
   price: number;

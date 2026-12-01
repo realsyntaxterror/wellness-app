@@ -1,6 +1,7 @@
 package hu.syntaxterror.backend.user.service;
 
 import hu.syntaxterror.backend.common.exception.NotFoundException;
+import hu.syntaxterror.backend.servicer.model.dto.ServicerOptionDto;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
 import hu.syntaxterror.backend.user.model.domain.UserType;
 import hu.syntaxterror.backend.user.model.dto.AuthenticatedUserDto;
@@ -13,6 +14,7 @@ import org.springframework.security.oauth2.client.authentication.OAuth2Authentic
 import org.springframework.stereotype.Service;
 
 import java.security.Principal;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -71,5 +73,13 @@ public class UserService {
 
     public List<UserDto> getAllUsers() {
         return userRepository.findAll().stream().map(UserDto::new).toList();
+    }
+
+    public List<ServicerOptionDto> getAllServicers() {
+        return userRepository.findAllByUserType(UserType.SERVICER).stream().map(ServicerOptionDto::new).toList();
+    }
+
+    public List<ServicerOptionDto> getCurrentUserAsServicerOption(Long id) {
+        return List.of(new ServicerOptionDto(userRepository.findById(id).get()));
     }
 }

@@ -11,10 +11,11 @@ import {
   Validators
 } from '@angular/forms';
 
-import { ServiceModel } from '../../../../models/service';
+import { ServiceModel } from '../service-list/model/service-model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgIf } from '@angular/common';
 import {RouterLink} from "@angular/router";
+import {CreateServiceModel} from "../../../../models/create-service-model";
 @Component({
   selector: 'app-service-create',
   imports: [
@@ -117,7 +118,7 @@ export class ServiceCreateComponent {
     }
 
     const rawValue = this.form.getRawValue();
-    const service: ServiceModel = {
+    const service: CreateServiceModel = {
       name: rawValue.name ?? '',
       description: rawValue.description ?? '',
       price: rawValue.price ?? 1,

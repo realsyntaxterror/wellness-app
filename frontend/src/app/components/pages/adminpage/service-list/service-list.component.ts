@@ -1,10 +1,12 @@
-import { Component, inject } from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthenticatedUserModel } from '../../../../models/authenticated-user.model';
 import { UserService } from '../../../../services/user.service';
-import { DEMO_SERVICERS, DEMO_SERVICES, DemoServicer, DemoService } from './service-demo-data';
+import {ServiceModel} from "./model/service-model";
+import {ServiceService} from "../../../../services/service.service";
+import {ServicerOptionModel} from "./model/servicer-option-model";
 
 type ServiceSortKey =
   | 'id'
@@ -21,12 +23,38 @@ type ServiceSortKey =
   styleUrl: './service-list.component.scss',
   templateUrl: './service-list.component.html',
 })
-export class ServiceListComponent {
+export class ServiceListComponent implements OnInit{
   private readonly userService = inject(UserService);
+  private readonly serviceService = inject(ServiceService);
 
+  protected serviceList = signal<ServiceModel[]>([]);
+  protected servicerOptions = signal<ServicerOptionModel[]>([]);
   protected selectedServicerId: number | 'ALL' = 'ALL';
   protected sortColumn: ServiceSortKey = 'name';
   protected sortDirection: 'asc' | 'desc' = 'asc';
+
+  ngOnInit() {
+    this.getServices();
+    this.getServicers()
+  }
+
+  protected getServices() {
+    this.serviceService.getServices().subscribe({
+      next: data => {
+        this.serviceList.set(data);
+      },
+      error: error => console.error('Failed to load services', error),
+    });
+  }
+
+  protected getServicers() {
+    this.serviceService.getServicers().subscribe({
+      next: data => {
+        this.servicerOptions.set(data);
+      },
+      error: error => console.error('Failed to load servicers', error),
+    });
+  }
 
   protected get currentUser(): AuthenticatedUserModel {
     return this.userService.loggedInUser.getValue();
@@ -40,48 +68,36 @@ export class ServiceListComponent {
     return this.currentUser.isServicer();
   }
 
-  protected get servicers(): DemoServicer[] {
-    if (this.isAdmin) {
-      return DEMO_SERVICERS;
-    }
+  protected get services(): ServiceModel[] {
+    const services =
+      this.selectedServicerId === 'ALL'
+        ? this.serviceList()
+        : this.serviceList().filter(
+          (service) => service.servicer.id === this.selectedServicerId,
+        );
 
-    return this.isServicer
-      ? [{
-          id: this.currentUser.id,
-          name: `${this.currentUser.firstName} ${this.currentUser.lastName}`.trim(),
-          email: this.currentUser.email,
-        }]
-      : [];
-  }
+    return [...services].sort((left, right) => {
+      let comparison: number;
 
-  protected get services(): DemoService[] {
-    let services: DemoService[];
+      if (this.sortColumn === 'servicerName') {
+        comparison = (left.servicer.name ?? '').localeCompare(
+          right.servicer.name ?? '',
+          'hu',
+          { sensitivity: 'base', numeric: true },
+        );
+      } else {
+        const leftValue = left[this.sortColumn as Exclude<ServiceSortKey, 'servicerName'>];
+        const rightValue = right[this.sortColumn as Exclude<ServiceSortKey, 'servicerName'>];
 
-    if (this.isAdmin) {
-      services = this.selectedServicerId === 'ALL'
-        ? DEMO_SERVICES
-        : DEMO_SERVICES.filter((service) => service.servicerId === this.selectedServicerId);
-    } else if (this.isServicer) {
-      const ownServices = DEMO_SERVICES.filter((service) => service.servicerId === 101);
-      services = ownServices.map((service) => ({
-        ...service,
-        servicerId: this.currentUser.id,
-        servicerName: `${this.currentUser.firstName} ${this.currentUser.lastName}`.trim(),
-      }));
-    } else {
-      services = [];
-    }
-
-    return services.sort((left, right) => {
-      const leftValue = left[this.sortColumn];
-      const rightValue = right[this.sortColumn];
-      const comparison = typeof leftValue === 'number' && typeof rightValue === 'number'
-        ? leftValue - rightValue
-        : String(leftValue ?? '').localeCompare(
-            String(rightValue ?? ''),
-            'hu',
-            { sensitivity: 'base', numeric: true },
-          );
+        comparison =
+          typeof leftValue === 'number' && typeof rightValue === 'number'
+            ? leftValue - rightValue
+            : String(leftValue ?? '').localeCompare(
+              String(rightValue ?? ''),
+              'hu',
+              { sensitivity: 'base', numeric: true },
+            );
+      }
 
       return this.sortDirection === 'asc' ? comparison : -comparison;
     });

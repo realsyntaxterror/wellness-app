@@ -1,6 +1,7 @@
 package hu.syntaxterror.backend.servicer.service;
 
 import hu.syntaxterror.backend.catalog.model.domain.ServiceEntity;
+import hu.syntaxterror.backend.catalog.model.dto.ServiceDto;
 import hu.syntaxterror.backend.catalog.service.ServiceCatalogService;
 import hu.syntaxterror.backend.common.exception.BusinessException;
 import hu.syntaxterror.backend.servicer.model.domain.ServicerAvailabilityEntity;
@@ -9,10 +10,12 @@ import hu.syntaxterror.backend.servicer.model.domain.ServicerServiceEntity;
 import hu.syntaxterror.backend.servicer.model.dto.AssignServicerServiceDto;
 import hu.syntaxterror.backend.servicer.model.dto.CreateServicerAvailabilityDto;
 import hu.syntaxterror.backend.servicer.model.dto.CreateServicerDayOffDto;
+import hu.syntaxterror.backend.servicer.model.dto.ServicerOptionDto;
 import hu.syntaxterror.backend.servicer.repository.ServicerAvailabilityRepository;
 import hu.syntaxterror.backend.servicer.repository.ServicerDayOffRepository;
 import hu.syntaxterror.backend.servicer.repository.ServicerServiceRepository;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
+import hu.syntaxterror.backend.user.repository.UserRepository;
 import hu.syntaxterror.backend.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,6 +23,7 @@ import org.springframework.stereotype.Service;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -44,6 +48,14 @@ public class ServicerService {
                 .service(service)
                 .build();
         return servicerServiceRepository.save(link);
+    }
+
+    public List<ServiceDto> getAllServicesWithServicers() {
+        return servicerServiceRepository.findAll().stream().map(ServiceDto::new).toList();
+    }
+
+    public List<ServicerOptionDto> getAllServicers() {
+        return userService.getAllServicers();
     }
 
     public List<ServicerServiceEntity> listServicesOfServicer(Long servicerId) {

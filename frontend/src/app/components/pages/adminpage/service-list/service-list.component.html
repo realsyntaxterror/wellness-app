@@ -17,7 +17,7 @@
           <label for="servicerFilter" class="form-label">Szűrés szolgáltató szerint</label>
           <select id="servicerFilter" class="form-select" [(ngModel)]="selectedServicerId">
             <option value="ALL">Minden szolgáltató</option>
-            @for (servicer of servicers; track servicer.id) {
+            @for (servicer of servicerOptions(); track servicer.id) {
               <option [ngValue]="servicer.id">{{ servicer.name }} ({{ servicer.email }})</option>
             }
           </select>
@@ -102,7 +102,7 @@
           <tr>
             <td>{{ service.id }}</td>
             @if (isAdmin) {
-              <td>{{ service.servicerName }}</td>
+              <td>{{ service.servicer.name }}</td>
             }
             <td class="fw-semibold">{{ service.name }}</td>
             <td>{{ service.description }}</td>
