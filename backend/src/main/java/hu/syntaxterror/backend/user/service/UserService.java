@@ -5,6 +5,7 @@ import hu.syntaxterror.backend.user.model.domain.UserEntity;
 import hu.syntaxterror.backend.user.model.domain.UserType;
 import hu.syntaxterror.backend.user.model.dto.AuthenticatedUserDto;
 import hu.syntaxterror.backend.user.model.dto.CreateUserDto;
+import hu.syntaxterror.backend.user.model.dto.UserDto;
 import hu.syntaxterror.backend.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -12,6 +13,7 @@ import org.springframework.security.oauth2.client.authentication.OAuth2Authentic
 import org.springframework.stereotype.Service;
 
 import java.security.Principal;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -61,5 +63,13 @@ public class UserService {
             authenticatedUserDto = new AuthenticatedUserDto(usernamePasswordAuthenticationToken);
         }
         return authenticatedUserDto;
+    }
+
+    public List<String> getUserTypes() {
+        return userRepository.getAllUserTypes();
+    }
+
+    public List<UserDto> getAllUsers() {
+        return userRepository.findAll().stream().map(UserDto::new).toList();
     }
 }

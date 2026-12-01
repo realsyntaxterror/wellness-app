@@ -1,4 +1,3 @@
-
 export interface AuthenticatedUserModel {
   id: number;
   role: string;

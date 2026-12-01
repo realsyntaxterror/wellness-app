@@ -11,6 +11,11 @@ public class EndpointPath {
         public static final String USERS__ME = BASE_PATH + "/users/me";
     }
 
+    public static class Admin {
+        public static final String USER_TYPES = BASE_PATH + "/admin/userTypes";
+        public static final String USERS = BASE_PATH + "/admin/userList";
+    }
+
     public static class Catalog {
         public static final String SERVICES = BASE_PATH + "/services";
         public static final String SESSION = BASE_PATH + "/services/sessions";

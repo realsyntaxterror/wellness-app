@@ -11,7 +11,10 @@
       <label for="userTypeFilter" class="form-label">Szűrés felhasználótípus szerint</label>
       <select id="userTypeFilter" class="form-select" [(ngModel)]="selectedUserType">
         <option value="ALL">Minden felhasználótípus</option>
-        @for (userType of userTypes; track userType) {
+        @if (userTypes().length === 0) {
+          <option value="" disabled>Betöltés…</option>
+        }
+        @for (userType of userTypes(); track userType) {
           <option [value]="userType">{{ userType }}</option>
         }
       </select>

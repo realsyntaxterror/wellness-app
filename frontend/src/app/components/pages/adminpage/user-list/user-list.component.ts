@@ -1,42 +1,10 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import {AdminService} from "../../../../services/admin.service";
+import {UserModel} from "./user-model/user-model";
 
-type UserType = 'CLIENT' | 'SERVICER' | 'ADMIN';
-
-type UserRow = {
-  userType: UserType;
-  firstName: string;
-  lastName: string;
-  email: string;
-  phoneNumber: string;
-};
-
-type UserSortKey = keyof UserRow;
-
-const USERS: UserRow[] = [
-  {
-    userType: 'CLIENT',
-    firstName: 'Anna',
-    lastName: 'Kovács',
-    email: 'anna.kovacs@example.com',
-    phoneNumber: '+36 30 123 4567',
-  },
-  {
-    userType: 'SERVICER',
-    firstName: 'Péter',
-    lastName: 'Nagy',
-    email: 'peter.nagy@example.com',
-    phoneNumber: '+36 20 234 5678',
-  },
-  {
-    userType: 'ADMIN',
-    firstName: 'Eszter',
-    lastName: 'Tóth',
-    email: 'eszter.toth@example.com',
-    phoneNumber: '+36 70 345 6789',
-  },
-];
+type UserSortKey = 'firstName' | 'lastName' | 'email' | 'userType' | 'phoneNumber';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -44,21 +12,51 @@ const USERS: UserRow[] = [
   styleUrl: './user-list.component.scss',
   templateUrl: './user-list.component.html',
 })
-export class UserListComponent {
-  protected readonly userTypes: UserType[] = ['CLIENT', 'SERVICER', 'ADMIN'];
+export class UserListComponent implements OnInit {
+
+  protected adminService = inject(AdminService);
+
+  protected userList = signal<UserModel[]>([]);
+  protected userTypes = signal<string[]>([]);
+  protected selectedUserType: string | 'ALL' = 'ALL';
   protected readonly disabledClientEmails = new Set<string>();
-  protected selectedUserType: UserType | 'ALL' = 'ALL';
   protected sortColumn: UserSortKey = 'firstName';
   protected sortDirection: 'asc' | 'desc' = 'asc';
 
-  protected get filteredUsers(): UserRow[] {
-    const users = USERS.filter(
+  ngOnInit() {
+    this.getUserTypes();
+    this.getUsers();
+  }
+
+  protected getUserTypes() {
+    this.adminService.getUserTypes().subscribe({
+      next: data => {
+        this.userTypes.set(data);
+      },
+      error: error => console.error('Failed to load user types:', error),
+    });
+  }
+
+  protected getUsers() {
+    this.adminService.getUserList().subscribe({
+      next: data => {
+        this.userList.set(data);
+      },
+      error: error => console.error('Failed to load users:', error),
+      });
+  }
+
+  protected get filteredUsers(): UserModel[] {
+    const users = this.userList().filter(
       (user) => this.selectedUserType === 'ALL' || user.userType === this.selectedUserType,
     );
 
-    return users.sort((left, right) => {
-      const comparison = left[this.sortColumn].localeCompare(
-        right[this.sortColumn],
+    return [...users].sort((left, right) => {
+      const leftValue = String(left[this.sortColumn] ?? '');
+      const rightValue = String(right[this.sortColumn] ?? '');
+
+      const comparison = leftValue.localeCompare(
+        rightValue,
         'hu',
         { sensitivity: 'base', numeric: true },
       );
@@ -77,11 +75,11 @@ export class UserListComponent {
     this.sortDirection = 'asc';
   }
 
-  protected isDisabled(user: UserRow): boolean {
+  protected isDisabled(user: UserModel): boolean {
     return user.userType === 'CLIENT' && this.disabledClientEmails.has(user.email);
   }
 
-  protected toggleClientDisabled(user: UserRow): void {
+  protected toggleClientDisabled(user: UserModel): void {
     if (user.userType !== 'CLIENT') {
       return;
     }
