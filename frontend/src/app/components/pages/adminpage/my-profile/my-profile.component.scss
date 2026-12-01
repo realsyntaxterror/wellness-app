@@ -1,0 +1,64 @@
+.profile-page {
+  max-width: 960px;
+}
+
+.profile-header .eyebrow {
+  color: #54745e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-header h1,
+.profile-summary h2 {
+  color: #355b48;
+}
+
+.profile-card {
+  border: 1px solid #d5e1d2;
+  border-radius: 1rem;
+  background-color: #fffdf8;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: 0 0 3.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #eaf1e8;
+  color: #355b48;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.profile-field {
+  display: flex;
+  min-height: 5rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e1e9de;
+  border-radius: 0.65rem;
+  background-color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.field-label {
+  color: #647568;
+  font-size: 0.8rem;
+}
+
+.field-value {
+  color: #304b3a;
+  font-weight: 600;
+}

@@ -9,6 +9,7 @@ import hu.syntaxterror.backend.common.config.EndpointPath;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,6 +32,7 @@ public class ServiceCatalogController {
     }
 
     @PostMapping(EndpointPath.Catalog.SERVICES)
+    @Secured("ADMIN")
     @ResponseStatus(HttpStatus.CREATED)
     public ServiceEntity createService(
             @Valid @RequestBody CreateServiceDto createServiceDto){
@@ -38,6 +40,7 @@ public class ServiceCatalogController {
     }
 
     @PutMapping(EndpointPath.Catalog.SERVICES + "/{id}")
+    @Secured("ADMIN")
     public ServiceEntity updateService(
             @PathVariable Long id,
             @Valid @RequestBody CreateServiceDto createServiceDto){
@@ -45,12 +48,14 @@ public class ServiceCatalogController {
     }
 
     @DeleteMapping(EndpointPath.Catalog.SERVICES + "/{id}")
+    @Secured("ADMIN")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteService(@PathVariable Long id) {
         serviceCatalogService.deleteService(id);
     }
 
     @PostMapping(EndpointPath.Catalog.SESSION)
+    @Secured("ADMIN")
     @ResponseStatus(HttpStatus.CREATED)
     public ServiceScheduleEntity createSession(@Valid @RequestBody CreateServiceScheduleDto dto) {
         return serviceCatalogService.createSchedule(dto);

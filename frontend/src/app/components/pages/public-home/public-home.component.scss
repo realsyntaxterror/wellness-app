@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  margin-inline: -12px;
+}
+
+.wellness-home {
+  min-height: 100vh;
+  color: #293a31;
+  background: #fff;
+}
+
+.welcome-section {
+  background: #f3f6f1;
+}
+
+.welcome-section h1 {
+  max-width: 650px;
+  color: #244b3e;
+}
+
+.welcome-card {
+  border-left: 4px solid #6f9275;
+  background: #fff;
+}
+
+.welcome-card h2 {
+  color: #244b3e;
+}
+
+@media (max-width: 575.98px) {
+  .wellness-home .navbar .container {
+    gap: .75rem;
+  }
+
+  .wellness-home .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .wellness-home .navbar .btn {
+    padding: .4rem .65rem;
+  }
+}

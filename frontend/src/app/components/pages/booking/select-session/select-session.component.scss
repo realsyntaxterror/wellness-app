@@ -1,0 +1,86 @@
+.calendar-card,
+.slots-card {
+  border-color: #d5e1d2;
+  border-radius: 0.875rem;
+  background-color: #fffdf8;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 2.5rem);
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  color: #647568;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.calendar-weekdays span {
+  padding: 0.35rem 0;
+}
+
+.calendar-day,
+.calendar-empty {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.calendar-day {
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #78827a;
+}
+
+.calendar-day:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.calendar-day-available {
+  border-color: #b7cbb7;
+  background-color: #eaf1e8;
+  color: #355b48;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calendar-day-available:hover,
+.calendar-day-selected {
+  border-color: #355b48;
+  background-color: #466653;
+  color: #fff;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  color: #647568;
+  font-size: 0.8rem;
+}
+
+.legend-dot,
+.legend-disabled-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.4rem;
+  border: 1px solid #b7cbb7;
+  border-radius: 50%;
+  background-color: #eaf1e8;
+}
+
+.legend-disabled-dot {
+  border-color: #d7dcd7;
+  background-color: #f0f1ef;
+}
+
+.slots-card .list-group-item {
+  border-color: #e3e9e1;
+}

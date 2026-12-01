@@ -6,6 +6,7 @@ import { AppComponent } from './app.component';
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
 import {HttpRequestInterceptor} from "./utils/interceptors/http-request.interceptor";
+import {NavbarComponent} from "./components/layout/navbar/navbar.component";
 
 @NgModule({
   declarations: [
@@ -16,6 +17,7 @@ import {HttpRequestInterceptor} from "./utils/interceptors/http-request.intercep
         AppRoutingModule,
         FormsModule,
         ReactiveFormsModule,
+        NavbarComponent,
     ],
   providers: [
     provideHttpClient(withInterceptorsFromDi()),

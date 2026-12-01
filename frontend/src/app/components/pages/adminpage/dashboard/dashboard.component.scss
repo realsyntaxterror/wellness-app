@@ -1,0 +1,69 @@
+.admin-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.dashboard-tile {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  border-color: #d5e1d2;
+  border-radius: 0.875rem;
+  background-color: #fffdf8;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.dashboard-tile:hover,
+.dashboard-tile:focus-visible {
+  border-color: #8eae91;
+  box-shadow: 0 0.5rem 1rem rgba(48, 75, 58, 0.12) !important;
+  color: inherit;
+  transform: translateY(-2px);
+}
+
+.tile-icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background-color: #eaf1e8;
+  color: #355b48;
+  font-size: 1.25rem;
+}
+
+.tile-title,
+.tile-description {
+  display: block;
+}
+
+.tile-title {
+  color: #355b48;
+  font-weight: 700;
+}
+
+.tile-description {
+  margin-top: 0.2rem;
+  color: #647568;
+  font-size: 0.85rem;
+}
+
+.tile-arrow {
+  color: #54745e;
+  font-size: 1.5rem;
+}
+
+.dashboard-card {
+  border-color: #d5e1d2;
+  border-radius: 0.875rem;
+  background-color: #fffdf8;
+}
+
+.dashboard-card .table {
+  min-width: 46rem;
+}

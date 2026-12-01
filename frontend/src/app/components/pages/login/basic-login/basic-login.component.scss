@@ -1,0 +1,52 @@
+.login-card {
+  max-width: 28rem;
+  border-color: #d5e1d2;
+  border-radius: .75rem;
+  box-shadow: 0 .75rem 2rem rgba(48, 75, 58, .1) !important;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #355b48;
+  background: #eaf1e8;
+  font-size: 1.4rem;
+}
+
+.brand-name {
+  color: #355b48;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+
+.brand-caption {
+  color: #647568;
+  font-size: .8rem;
+}
+
+.login-heading {
+  color: #284736;
+}
+
+.submit-btn {
+  border-color: #355b48;
+  color: #fff;
+  background-color: #355b48;
+}
+
+.submit-btn:hover,
+.submit-btn:focus {
+  border-color: #284736;
+  color: #fff;
+  background-color: #284736;
+}

@@ -1,0 +1,74 @@
+.navbar {
+  padding: 0.75rem 1.5rem;
+  background-color: #eaf1e8;
+  border-bottom: 1px solid #d5e1d2;
+  box-shadow: 0 2px 8px rgba(48, 75, 58, 0.08);
+}
+
+.navbar-brand {
+  color: #355b48;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: #284736;
+}
+
+.navbar-nav .nav-link {
+  color: #466653;
+  border-radius: 0.5rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: #284736;
+  background-color: #dce8da;
+}
+
+.navbar-nav .dropdown-toggle {
+  border: 0;
+  background: transparent;
+}
+
+.user-menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-role {
+  color: #647568;
+  font-size: 0.8rem;
+}
+
+.dropdown-menu {
+  background-color: #fffdf8;
+  border-color: #d5e1d2;
+  box-shadow: 0 0.5rem 1rem rgba(48, 75, 58, 0.12);
+}
+
+.dropdown-item {
+  color: #466653;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: #284736;
+  background-color: #eaf1e8;
+}
+
+.navbar-toggler {
+  border-color: #b7cbb7;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(70, 102, 83, 0.2);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    padding-top: 0.5rem;
+  }
+}

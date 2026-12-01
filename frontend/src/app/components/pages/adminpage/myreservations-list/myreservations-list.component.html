@@ -1,0 +1,89 @@
+<main class="container reservations-page py-4 py-lg-5">
+  <header class="mb-4">
+    <p class="eyebrow mb-2">Ügyfélfiók</p>
+    <h1 class="h2 mb-2">Saját foglalásaim</h1>
+    <p class="text-body-secondary mb-0">A fiókodhoz tartozó foglalások áttekintése.</p>
+  </header>
+
+  <div class="alert alert-info py-2" role="status">
+    A foglalások jelenleg bemutató adatok, mert a foglaláslistázó backend-végpont még nem érhető el.
+  </div>
+
+  <div class="card reservations-card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th
+              scope="col"
+              [attr.aria-sort]="sortColumn === 'date' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('date')">
+                Dátum
+                <span aria-hidden="true">{{ sortColumn === 'date' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              [attr.aria-sort]="sortColumn === 'serviceName' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('serviceName')">
+                Szolgáltatás
+                <span aria-hidden="true">{{ sortColumn === 'serviceName' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              [attr.aria-sort]="sortColumn === 'time' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('time')">
+                Időpont
+                <span aria-hidden="true">{{ sortColumn === 'time' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              class="text-end"
+              [attr.aria-sort]="sortColumn === 'price' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('price')">
+                Ár
+                <span aria-hidden="true">{{ sortColumn === 'price' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              [attr.aria-sort]="sortColumn === 'status' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'">
+              <button type="button" class="btn btn-link link-light p-0 text-decoration-none" (click)="sortBy('status')">
+                Állapot
+                <span aria-hidden="true">{{ sortColumn === 'status' ? (sortDirection === 'asc' ? '▲' : '▼') : '↕' }}</span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reservation of reservations; track reservation.id) {
+            <tr>
+              <td class="text-nowrap">{{ formatDate(reservation.date) }}</td>
+              <td class="fw-semibold">{{ reservation.serviceName }}</td>
+              <td class="text-nowrap">{{ reservation.time }}</td>
+              <td class="text-end text-nowrap">{{ reservation.price | number }} Ft</td>
+              <td>
+                <span
+                  class="badge"
+                  [class.text-bg-success]="reservation.status === 'CONFIRMED'"
+                  [class.text-bg-warning]="reservation.status === 'PENDING'"
+                  [class.text-bg-secondary]="reservation.status === 'CANCELLED'">
+                  {{ statusLabel(reservation.status) }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="py-4 text-center text-body-secondary">
+                Nincs megjeleníthető foglalás.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer text-body-secondary">{{ reservations.length }} foglalás</div>
+  </div>
+</main>

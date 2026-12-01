@@ -1,0 +1,148 @@
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/home" (click)="closeNavbar()">Bookmey</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-controls="navbarContent"
+      [attr.aria-expanded]="isNavbarExpanded"
+      aria-label="Navigáció megnyitása vagy bezárása"
+      (click)="toggleNavbar()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navbarContent" class="collapse navbar-collapse" [class.show]="isNavbarExpanded">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" (click)="closeNavbar()">Főoldal</a>
+        </li>
+        <li class="nav-item" *ngIf="isClient">
+          <a class="nav-link" routerLink="/my-reservations" (click)="closeNavbar()">Foglalásaim</a>
+        </li>
+        <li class="nav-item dropdown" *ngIf="isAdmin">
+          <button
+            class="nav-link dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Adminisztráció
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/dashboard" (click)="closeNavbar()">
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/users" (click)="closeNavbar()">
+                Felhasználók
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/holidays" (click)="closeNavbar()">
+                Ünnepnapok
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/bookings" (click)="closeNavbar()">
+                Foglalások
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/services" (click)="closeNavbar()">
+                Szolgáltatások listája
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/user-register" (click)="closeNavbar()">
+                Új szolgáltató létrehozása
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/services/create" (click)="closeNavbar()">
+                Új szolgáltatás létrehozása
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown" *ngIf="isServicer">
+          <button
+            class="nav-link dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Szolgáltató
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/dashboard" (click)="closeNavbar()">
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/services" (click)="closeNavbar()">
+                Szolgáltatásaim
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/bookings" (click)="closeNavbar()">
+                Foglalásaim
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/user-register" (click)="closeNavbar()">
+                Új Admin létrehozása
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-lg-auto">
+        <li class="nav-item dropdown">
+          <button
+            class="nav-link dropdown-toggle user-menu-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <span class="fw-semibold">{{ currentUser.firstName }} {{ currentUser.lastName }}</span>
+            <span class="user-role">{{ userTypeLabel }}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <span class="dropdown-item-text small text-body-secondary">
+                {{ currentUser.firstName }} {{ currentUser.lastName }} · {{ userTypeLabel }}
+              </span>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/profile" (click)="closeNavbar()">
+                Saját profil
+              </a>
+            </li>
+            <li *ngIf="isClient">
+              <a class="dropdown-item" routerLink="/my-reservations" (click)="closeNavbar()">
+                Saját foglalásaim
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button
+                type="button"
+                class="dropdown-item"
+                [disabled]="isLoggingOut"
+                (click)="logout()">
+                {{ isLoggingOut ? 'Kijelentkezés…' : 'Kijelentkezés' }}
+              </button>
+            </li>
+            @if (logoutError) {
+              <li>
+                <span class="dropdown-item-text small text-danger" role="alert">{{ logoutError }}</span>
+              </li>
+            }
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

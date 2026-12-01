@@ -19,9 +19,9 @@ export class AppComponent implements OnInit {
     this.userService.loggedInUser.subscribe((user) => {
       this.loggedInUser = user && user.isLoggedIn() ? user : null;
 
-      if (this.loggedInUser && (this.router.url === '/login' || this.router.url === '/')) {
-        this.router.navigateByUrl('/home');
-      } else if (!this.loggedInUser && this.router.url !== '/login') {
+      if (this.loggedInUser && (this.router.url === '/login' || this.router.url === '/login/login')) {
+        this.router.navigateByUrl(this.getPostLoginRoute(this.loggedInUser));
+      } else if (!this.loggedInUser && !this.isPublicRoute(this.router.url)) {
         this.router.navigateByUrl('/login');
       }
     });
@@ -32,5 +32,17 @@ export class AppComponent implements OnInit {
         this.userService.loggedInUser.next(this.userService.INITIAL_USER_STATE);
       }
     });
+  }
+
+  private getPostLoginRoute(user: AuthenticatedUserModel): string {
+    if (user.isAdmin() || user.isServicer()) {
+      return '/dashboard';
+    }
+
+    return user.role === 'CLIENT' || user.isUser() ? '/my-reservations' : '/home';
+  }
+
+  private isPublicRoute(url: string): boolean {
+    return url === '/' || url === '/login' || url === '/login/login' || url.startsWith('/booking/');
   }
 }
