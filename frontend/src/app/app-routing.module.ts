@@ -25,9 +25,10 @@ import {PublicHomeComponent} from "./components/pages/public-home/public-home.co
 
 
 const routes: Routes = [
+  {path: '', redirectTo: 'public-home', pathMatch: 'full'},
   {path: 'calendar', loadComponent: () => import('./components/pages/calendar/calendar-settings.component').then(m => m.CalendarSettingsComponent)},
   {path: 'booking/:token/calendar', loadComponent: () => import('./components/pages/calendar/booking-calendar.component').then(m => m.BookingCalendarComponent)},
-  {path: '', component: PublicHomeComponent},
+  {path: 'public-home', component: PublicHomeComponent},
   {path: 'login',component: LoginComponent},
   {path: 'home', component: HomeComponent, canActivate: [authGuard]},
   {path: 'guest', component: GuestDemoComponent},

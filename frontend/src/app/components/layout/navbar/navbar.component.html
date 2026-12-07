@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg">
   <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/home" (click)="closeNavbar()">Bookmey</a>
+    <a class="navbar-brand" [routerLink]="homeRoute" (click)="closeNavbar()">Bookmey</a>
 
     <button
       class="navbar-toggler"
@@ -15,7 +15,7 @@
     <div id="navbarContent" class="collapse navbar-collapse" [class.show]="isNavbarExpanded">
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/home" (click)="closeNavbar()">Főoldal</a>
+          <a class="nav-link" [routerLink]="homeRoute" (click)="closeNavbar()">Főoldal</a>
         </li>
 
         @for (item of NavBarItems(); track item.route) {

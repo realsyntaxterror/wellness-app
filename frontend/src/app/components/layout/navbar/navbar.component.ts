@@ -2,6 +2,7 @@ import {Component, computed, inject} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../../services/user.service';
 import {toSignal} from "@angular/core/rxjs-interop";
+import {adminNavItems, clientNavItems, guestNavItems, NavItem, servicerNavItems} from "./navbar-routes/navbar-routes";
 
 @Component({
   selector: 'app-navbar',
@@ -33,9 +34,25 @@ export class NavbarComponent {
     return guestNavItems;
   });
 
-  // get currentUser() {
-  //   return this.userService.loggedInUser.getValue();
-  // }
+  get homeRoute(): string {
+    if (!this.currentUser().isLoggedIn()) {
+      return '/public-home';
+    }
+
+    if (this.isAdmin) {
+      return '/admin';
+    }
+
+    if (this.isClient) {
+      return '/home';
+    }
+
+    if (this.isServicer) {
+      return '/home'
+    }
+
+    return '/home';
+  }
 
   get isAdmin(): boolean {
     return this.currentUser().isAdmin();
@@ -91,36 +108,3 @@ export class NavbarComponent {
   }
 }
 
-
-type NavItem = {
-  label: string;
-  route: string;
-  roles?: string[];
-};
-
-const adminNavItems: NavItem[] = [
-  {label: 'Dashboard', route: '/dashboard'},
-  {label: 'Felhasználók', route: '/admin/users'},
-  {label: 'Ünnepnapok', route: '/admin/holidays'},
-  {label: 'Foglalások', route: '/admin/bookings'},
-  {label: 'Szolgáltatások listája', route: '/admin/services'},
-  {label: 'Új szolgáltató létrehozása', route: '/admin/user-register'},
-  {label: 'Új szolgáltatás létrehozása', route: '/admin/services/create'}
-];
-
-const servicerNavItems: NavItem[] = [
-  {label: 'Dashboard', route: '/dashboard'},
-  {label: 'Szolgáltatásaim', route: '/admin/services'},
-  {label: 'Foglalásaim', route: '/admin/bookings'}
-];
-
-const clientNavItems: NavItem[] = [
-  {label: 'Foglalásaim', route: '/my-reservations'},
-  {label: 'Szolgáltatások', route: '/booking'}
-];
-
-const guestNavItems: NavItem[] = [
-  {label: 'Foglalásaim', route: '/admin/holidays'},
-  {label: 'Bejelentkezés', route: '/login'},
-  {label: 'Regisztráció', route: '/register'}
-];
