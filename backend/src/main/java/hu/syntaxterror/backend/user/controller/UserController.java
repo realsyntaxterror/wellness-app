@@ -7,6 +7,7 @@ import hu.syntaxterror.backend.common.config.httpbasic.CustomUserDetails;
 import hu.syntaxterror.backend.servicer.model.dto.ServicerOptionDto;
 import hu.syntaxterror.backend.servicer.service.ServicerService;
 import hu.syntaxterror.backend.user.model.dto.AuthenticatedUserDto;
+import hu.syntaxterror.backend.user.model.dto.CreateUserDto;
 import hu.syntaxterror.backend.user.model.dto.UserDto;
 import hu.syntaxterror.backend.user.service.UserService;
 import lombok.AllArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.security.Principal;
 import java.util.List;
@@ -36,6 +38,13 @@ public class UserController {
         }
         return new ResponseEntity<>(authenticatedUserDto, HttpStatus.OK);
     }
+
+    //TODO
+//    @PostMapping(EndpointPath.Admin.CREATE_USER)
+//    @Secured("ADMIN")
+//    public ResponseEntity<Void> createUser(CreateUserDto dto) {
+//        userService.createUser();
+//    }
 
     @GetMapping(EndpointPath.Admin.USER_TYPES)
     @Secured("ADMIN")

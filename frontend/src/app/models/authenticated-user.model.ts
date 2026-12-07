@@ -7,6 +7,6 @@ export interface AuthenticatedUserModel {
 
   isAdmin(): boolean;
   isServicer(): boolean;
-  isUser(): boolean;
+  isClient(): boolean;
   isLoggedIn(): boolean;
 }

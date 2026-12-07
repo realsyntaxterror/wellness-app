@@ -22,7 +22,7 @@ export class UserService {
     role: '',
     isAdmin: () => false,
     isServicer: () => false,
-    isUser: () => false,
+    isClient: () => false,
     isLoggedIn: () => false,
     };
 
@@ -30,19 +30,17 @@ export class UserService {
   public loggedInUser: BehaviorSubject<AuthenticatedUserModel> = new BehaviorSubject<AuthenticatedUserModel>(this.INITIAL_USER_STATE);
 
 
-  private toAuthenticatedUser(user: Partial<AuthenticatedUserModel> | null): AuthenticatedUserModel {
-    const safeUser = user ?? {};
-
+  private toAuthenticatedUser(user: AuthenticatedUserModel): AuthenticatedUserModel {
     return {
-      id: safeUser.id ?? 0,
-      firstName: safeUser.firstName ?? '',
-      lastName: safeUser.lastName ?? '',
-      email: safeUser.email ?? '',
-      role: safeUser.role ?? '',
+      id: user.id,
+      firstName: user.firstName ?? '',
+      lastName: user.lastName ?? '',
+      email: user.email ?? '',
+      role: user.role ?? '',
 
-      isAdmin: () => (safeUser.role ?? '') === 'ADMIN',
-      isServicer: () => (safeUser.role ?? '') === 'SERVICER',
-      isUser: () => (safeUser.role ?? '') === 'USER',
+      isAdmin: () => (user.role ?? '') === 'ADMIN',
+      isServicer: () => (user.role ?? '') === 'SERVICER',
+      isClient: () => (user.role ?? '') === 'CLIENT',
       isLoggedIn: () => true,
     };
   }
@@ -95,10 +93,6 @@ export class UserService {
 
   whoAmI() {
     return this.http.get<{ message: string }>(this.BASE_URL +'/public/me');
-  }
-
-  public getBookingItems() {
-
   }
 
   public submitBookingForm(booking : CreateGuestBookingModel) {

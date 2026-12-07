@@ -14,6 +14,7 @@ public class EndpointPath {
     public static class Admin {
         public static final String USER_TYPES = BASE_PATH + "/admin/userTypes";
         public static final String USERS = BASE_PATH + "/admin/userList";
+        public static final String CREATE_USER = BASE_PATH + "/admin/createUser";
     }
 
     public static class Catalog {
