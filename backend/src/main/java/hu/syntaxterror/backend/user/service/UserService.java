@@ -33,7 +33,7 @@ public class UserService {
 
 
     public UserEntity getOrCreateGuestClient(CreateUserDto dto) {
-        return userRepository.findByEmail(dto.email())
+        return userRepository.findByEmailIgnoreCase(hu.syntaxterror.backend.auth.AuthService.normalizeEmail(dto.email()))
                 .orElseGet(() -> registerClient(dto));
     }
 
@@ -47,7 +47,7 @@ public class UserService {
                 .userType(userType)
                 .firstName(dto.firstName())
                 .lastName(dto.lastName())
-                .email(dto.email())
+                .email(hu.syntaxterror.backend.auth.AuthService.normalizeEmail(dto.email()))
                 .phoneNumber(dto.phoneNumber())
                 .build();
         return userRepository.save(user);
@@ -56,7 +56,12 @@ public class UserService {
     public AuthenticatedUserDto mapPrincipalToUserDetails(Principal principal) {
         AuthenticatedUserDto authenticatedUserDto = null;
         if (principal instanceof OAuth2AuthenticationToken oAuth2AuthenticationToken) {
-            //itt majd lesz valami
+            String subject = oAuth2AuthenticationToken.getPrincipal().getAttribute("sub");
+            if (!"google".equals(oAuth2AuthenticationToken.getAuthorizedClientRegistrationId()) || subject == null)
+                throw new org.springframework.security.authentication.BadCredentialsException("Unknown identity");
+            var user = userRepository.findByGoogleSubject(subject)
+                    .orElseThrow(() -> new org.springframework.security.authentication.BadCredentialsException("Unknown identity"));
+            authenticatedUserDto = hu.syntaxterror.backend.auth.AuthService.dto(user);
         } else if (principal instanceof UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken) {
             authenticatedUserDto = new AuthenticatedUserDto(usernamePasswordAuthenticationToken);
         }

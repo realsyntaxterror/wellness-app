@@ -20,6 +20,12 @@ spring:
 
 cors-policies: https://wellness.bookmey.com
 
+app:
+  auth:
+    frontend-url: ${FRONTEND_BASE_URL:https://wellness.bookmey.com}
+    google:
+      redirect-uri: ${GOOGLE_LOGIN_REDIRECT_URI:https://wellness.bookmey.com/api/login/oauth2/code/google}
+
 #  security:
 #    oauth2:
     #      client:

@@ -1,13 +1,15 @@
 import {inject, Service} from '@angular/core';
-import {HttpClient, HttpHeaders} from "@angular/common/http";
-import {BehaviorSubject, catchError, map, Observable, of, Subject, tap} from "rxjs";
+import {HttpClient} from "@angular/common/http";
+import {BehaviorSubject, catchError, map, Observable, of, tap} from "rxjs";
 import {AuthenticatedUserModel} from "../models/authenticated-user.model";
 import {environment} from "../../environments/environment";
+import {Router} from '@angular/router';
 
 @Service()
 export class UserService {
 
   private http: HttpClient = inject(HttpClient);
+  private router = inject(Router);
 
   private BASE_URL: string = environment.serverUrl + '/api';
 
@@ -28,6 +30,7 @@ export class UserService {
 
 
   private toAuthenticatedUser(user: Partial<AuthenticatedUserModel> | null): AuthenticatedUserModel {
+    if (!user?.id || !user.role) return this.INITIAL_USER_STATE;
     const safeUser = user ?? {};
 
     return {
@@ -39,13 +42,13 @@ export class UserService {
 
       isAdmin: () => (safeUser.role ?? '') === 'ADMIN',
       isServicer: () => (safeUser.role ?? '') === 'SERVICER',
-      isUser: () => (safeUser.role ?? '') === 'USER',
+      isUser: () => (safeUser.role ?? '') === 'CLIENT',
       isLoggedIn: () => true,
     };
   }
 
   public getUserInfo(): Observable<AuthenticatedUserModel> {
-    return this.http.get<AuthenticatedUserModel>(this.BASE_URL + '/users/me').pipe(
+    return this.http.get<AuthenticatedUserModel | null>(this.BASE_URL + '/auth/session').pipe(
       map((user) => this.toAuthenticatedUser(user)),
       tap((user) => this.loggedInUser.next(user)),
       catchError(() => {
@@ -56,11 +59,7 @@ export class UserService {
   }
 
   basicLogin(userData: any) : Observable<AuthenticatedUserModel> {
-    const headers = new HttpHeaders(userData ? {
-      Authorization: 'Basic ' + btoa(userData.email + ':' + userData.password),
-    } : {});
-
-    return this.http.get<AuthenticatedUserModel>(this.BASE_URL + '/users/me', { headers }).pipe(
+    return this.http.post<AuthenticatedUserModel>(this.BASE_URL + '/auth/login', userData).pipe(
       map((user) => this.toAuthenticatedUser(user)),
       tap((user) => this.loggedInUser.next(user)),
     );
@@ -68,10 +67,18 @@ export class UserService {
 
 
   public logout(): Observable<void> {
-    return this.http.get<void>(this.BASE_URL + '/logout').pipe(
-      tap(() => this.loggedInUser.next(this.INITIAL_USER_STATE)),
+    return this.http.post<void>(this.BASE_URL + '/logout', null).pipe(
+      tap(() => { this.loggedInUser.next(this.INITIAL_USER_STATE); this.router.navigateByUrl('/login'); }),
     );
   };
+
+  public register(data: {firstName: string; lastName: string; email: string; password: string; phoneNumber?: string}): Observable<AuthenticatedUserModel> {
+    return this.http.post<AuthenticatedUserModel>(this.BASE_URL + '/auth/register', data);
+  }
+
+  public googleLogin(): void {
+    window.location.assign(environment.serverUrl + '/api/oauth2/authorization/google');
+  }
 
 
   //innen minden csak teszt/demo

@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {UserService} from "../../../../services/user.service";
 import {FormsModule, NgForm} from "@angular/forms";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   imports: [
@@ -14,6 +14,7 @@ import {Router} from "@angular/router";
 export class BasicLoginComponent {
   private userService: UserService = inject(UserService);
   private router: Router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   public form = {
     email: '',
@@ -23,16 +24,17 @@ export class BasicLoginComponent {
   public basicLogin(loginForm: NgForm) {
     this.userService.basicLogin(loginForm.value).subscribe({
       next: (user) => {
-        this.userService.loggedInUser.next({
-          ...user,
-          isAdmin: () => user.role === 'ADMIN',
-          isServicer: () => user.role === 'SERVICER',
-          isUser: () => user.role === 'USER',
-          isLoggedIn: () => true
-        });
-
-        this.router.navigateByUrl('/home');
+        if (!user.isLoggedIn()) return;
+        if (this.route.snapshot.queryParamMap.get('reason') === 'google_link_required') {
+          this.userService.googleLogin();
+        } else {
+          this.router.navigateByUrl('/home');
+        }
       }
     });
+  }
+
+  public googleLogin(): void {
+    this.userService.googleLogin();
   }
 }

@@ -24,8 +24,10 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     @NullMarked
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        UserEntity applicationUser = userRepository.findByEmail(email)
+        UserEntity applicationUser = userRepository.findByEmailIgnoreCase(email.strip())
                 .orElseThrow(() -> new UsernameNotFoundException("No user found with email: " + email));
+        if (applicationUser.getPassword()==null || applicationUser.getPassword().isBlank())
+            throw new UsernameNotFoundException("Password login is unavailable");
         String userRole = applicationUser.getUserType().toString();
         List<GrantedAuthority> authorities = AuthorityUtils.createAuthorityList(userRole);
         return new CustomUserDetails(applicationUser, authorities);
