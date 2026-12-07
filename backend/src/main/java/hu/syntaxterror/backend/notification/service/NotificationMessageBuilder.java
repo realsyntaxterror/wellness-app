@@ -86,7 +86,8 @@ public class NotificationMessageBuilder {
         if (n.modificationLink() == null) {
             return "";
         }
-        return "\nFoglalás módosítása vagy lemondása: " + n.modificationLink() + "\n";
+        return "\nFoglalás módosítása vagy lemondása: " + n.modificationLink() + "\n"
+                + "Hozzáadás a Google Naptárhoz: " + n.modificationLink() + "/calendar\n";
     }
 
     private String formatDateTime(LocalDate date, LocalTime time) {
