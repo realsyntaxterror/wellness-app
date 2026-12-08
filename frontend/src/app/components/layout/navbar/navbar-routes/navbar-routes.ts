@@ -26,7 +26,7 @@ export const clientNavItems: NavItem[] = [
 ];
 
 export const guestNavItems: NavItem[] = [
-  { label: 'Foglalás', route: '/booking/selectService' },
+  { label: 'Foglalás', route: '/booking' },
   { label: 'Foglalásaim', route: '/my-reservations' },
   { label: 'Bejelentkezés', route: '/login' },
   { label: 'Regisztráció', route: '/register' },

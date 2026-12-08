@@ -5,6 +5,7 @@ import {Observable} from "rxjs";
 import {environment} from "../../environments/environment";
 import {CreateServiceModel} from "../models/create-service-model";
 import {ServicerOptionModel} from "../components/pages/adminpage/service-list/model/servicer-option-model";
+import {ServiceOptionModel} from "../components/pages/adminpage/user-register/model/service-option-model";
 
 @Injectable({
   providedIn: 'root'
@@ -31,6 +32,12 @@ export class ServiceService {
   getServices(): Observable<ServiceModel[]> {
     return this.httpClient.get<ServiceModel[]>(
       this.BASE_URL + "/services/list"
+    );
+  }
+
+  getServiceOptions() : Observable<ServiceOptionModel[]> {
+    return this.httpClient.get<ServiceOptionModel[]>(
+      this.BASE_URL + "/service-options"
     );
   }
 }

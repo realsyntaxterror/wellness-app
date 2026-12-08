@@ -2,9 +2,7 @@ package hu.syntaxterror.backend.catalog.service;
 import hu.syntaxterror.backend.catalog.model.domain.ServiceEntity;
 import hu.syntaxterror.backend.catalog.model.domain.ServiceScheduleEntity;
 import hu.syntaxterror.backend.catalog.model.domain.ServiceSessionEntity;
-import hu.syntaxterror.backend.catalog.model.dto.CreateExtraordinarySessionDto;
-import hu.syntaxterror.backend.catalog.model.dto.CreateServiceDto;
-import hu.syntaxterror.backend.catalog.model.dto.CreateServiceScheduleDto;
+import hu.syntaxterror.backend.catalog.model.dto.*;
 import hu.syntaxterror.backend.catalog.repository.ServiceRepository;
 import hu.syntaxterror.backend.catalog.repository.ServiceScheduleRepository;
 import hu.syntaxterror.backend.catalog.repository.ServiceSessionRepository;
@@ -26,8 +24,8 @@ public class ServiceCatalogService {
     private final ServiceSessionRepository serviceSessionRepository;
     private final UserService userService;
 
-    public List<ServiceEntity> listServices() {
-        return serviceRepository.findAll();
+    public List<ServiceDisplayDto> listServices() {
+        return serviceRepository.findAll().stream().map(ServiceDisplayDto::new).toList();
     }
 
     public ServiceEntity getService(Long id) {
@@ -129,4 +127,7 @@ public class ServiceCatalogService {
         }
     }
 
+    public List<ServiceOptionDto> getAllServiceOptions() {
+        return serviceRepository.findAll().stream().map(ServiceOptionDto::new).toList();
+    }
 }

@@ -33,7 +33,6 @@ const routes: Routes = [
   {path: 'login',component: LoginComponent, canActivate: [loginGuard]},
   {path: 'home', component: HomeComponent, canActivate: [authGuard]},
   {path: 'guest', component: GuestDemoComponent},
-  {path: 'booking', component: BookingDemoComponent},
   {path: 'profile', component: MyProfileComponent, canActivate: [authGuard]},
   {path: 'my-reservations', component: MyreservationsListComponent, canActivate: [roleGuard], data: {roles: ['CLIENT']}},
   {path: 'dashboard', component: DashboardComponent, canActivate: [authGuard]},
@@ -48,7 +47,7 @@ const routes: Routes = [
   {path: 'admin/users', component: UserListComponent, canActivate: [roleGuard], data: {roles: ['ADMIN']}},
   {path: 'admin/user-register', component: UserRegisterComponent, canActivate: [authGuard]},
 
-  {path: 'booking/selectService', component: SelectServiceComponent},
+  {path: 'booking', component: SelectServiceComponent},
   {path: 'booking/select-session/:serviceId', component: SelectSessionComponent},
   {path: 'booking/client-data', component: ClientDataComponent},
   {path: 'booking/finish', component: FinishComponent}

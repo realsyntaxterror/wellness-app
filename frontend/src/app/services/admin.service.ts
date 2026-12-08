@@ -2,7 +2,7 @@ import {inject, Service} from '@angular/core';
 import {Observable} from "rxjs";
 import {HttpClient} from "@angular/common/http";
 import {environment} from "../../environments/environment";
-import {UserModel} from "../components/pages/adminpage/user-list/user-model/user-model";
+import {UserModel} from "../components/pages/adminpage/user-list/model/user-model";
 
 @Service()
 export class AdminService {

@@ -1,10 +1,8 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserService } from '../../../../services/user.service';
 import { ServiceService } from '../../../../services/service.service';
-import { ServiceModel } from '../service-list/model/service-model';
-
-type ServiceOption = ServiceModel & { id: number };
+import {ServiceOptionModel} from "./model/service-option-model";
 
 type DayOff = {
   dayOffDate: string;
@@ -38,7 +36,7 @@ export class UserRegisterComponent implements OnInit {
     ]],
   });
 
-  protected services: ServiceOption[] = [];
+  protected services = signal<ServiceOptionModel[]>([]);
   protected selectedServiceIds: number[] = [];
   protected dayOffs: DayOff[] = [];
   protected availabilityWindows: AvailabilityWindow[] = [];
@@ -58,11 +56,11 @@ export class UserRegisterComponent implements OnInit {
       return;
     }
 
-    this.serviceService.getServices().subscribe({
+    this.serviceService.getServiceOptions().subscribe({
       next: (services) => {
-        this.services = services.filter(
-          (service): service is ServiceOption => typeof service.id === 'number',
-        );
+        this.services.set(services.filter(
+          (service): service is ServiceOptionModel => typeof service.id === 'number',
+        ));
       },
       error: () => {
         this.errorMessage = 'A szolgáltatások betöltése nem sikerült.';

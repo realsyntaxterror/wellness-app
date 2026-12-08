@@ -91,6 +91,7 @@ export class NavbarComponent {
       next: () => {
         this.closeNavbar();
         void this.router.navigateByUrl('/login');
+        this.isLoggingOut = false;
       },
       error: () => {
         this.logoutError = 'A kijelentkezés nem sikerült. Próbáld újra.';

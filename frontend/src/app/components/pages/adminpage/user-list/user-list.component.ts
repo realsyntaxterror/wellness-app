@@ -2,7 +2,7 @@ import {Component, inject, OnInit, signal} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {AdminService} from "../../../../services/admin.service";
-import {UserModel} from "./user-model/user-model";
+import {UserModel} from "./model/user-model";
 
 type UserSortKey = 'firstName' | 'lastName' | 'email' | 'userType' | 'phoneNumber';
 

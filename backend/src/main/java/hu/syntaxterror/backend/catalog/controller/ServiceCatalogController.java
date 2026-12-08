@@ -4,6 +4,8 @@ import hu.syntaxterror.backend.catalog.model.domain.ServiceEntity;
 import hu.syntaxterror.backend.catalog.model.domain.ServiceScheduleEntity;
 import hu.syntaxterror.backend.catalog.model.dto.CreateServiceDto;
 import hu.syntaxterror.backend.catalog.model.dto.CreateServiceScheduleDto;
+import hu.syntaxterror.backend.catalog.model.dto.ServiceDisplayDto;
+import hu.syntaxterror.backend.catalog.model.dto.ServiceOptionDto;
 import hu.syntaxterror.backend.catalog.service.ServiceCatalogService;
 import hu.syntaxterror.backend.common.config.EndpointPath;
 import jakarta.validation.Valid;
@@ -22,7 +24,7 @@ public class ServiceCatalogController {
     private final ServiceCatalogService serviceCatalogService;
 
     @GetMapping(EndpointPath.Catalog.SERVICES)
-    public List<ServiceEntity> listServices(){
+    public List<ServiceDisplayDto> listServices(){
         return serviceCatalogService.listServices();
     }
 
@@ -59,6 +61,12 @@ public class ServiceCatalogController {
     @ResponseStatus(HttpStatus.CREATED)
     public ServiceScheduleEntity createSession(@Valid @RequestBody CreateServiceScheduleDto dto) {
         return serviceCatalogService.createSchedule(dto);
+    }
+
+    @GetMapping(EndpointPath.Catalog.SERVICE_OPTIONS)
+    @Secured("ADMIN")
+    public List<ServiceOptionDto> getServiceOptions() {
+        return serviceCatalogService.getAllServiceOptions();
     }
 
 }

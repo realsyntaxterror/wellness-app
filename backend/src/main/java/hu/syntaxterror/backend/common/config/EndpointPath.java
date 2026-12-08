@@ -22,6 +22,7 @@ public class EndpointPath {
         public static final String SESSION = BASE_PATH + "/services/sessions";
         public static final String SERVICER_OPTIONS = BASE_PATH + "/services/servicers";
         public static final String SERVICES_LIST = BASE_PATH + "/services/list";
+        public static final String SERVICE_OPTIONS = BASE_PATH + "/service-options";
     }
 
     public static class Test {

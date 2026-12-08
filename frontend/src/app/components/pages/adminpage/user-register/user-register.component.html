@@ -52,7 +52,7 @@
 
             <fieldset class="mb-4">
               <legend class="form-label">Mely szolgáltatásokat tudja nyújtani?</legend>
-              @for (service of services; track service.id) {
+              @for (service of services(); track service.id) {
                 <div class="form-check">
                   <input
                     [id]="'service-' + service.id"
