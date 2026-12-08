@@ -1,6 +1,8 @@
 <div class="container mt-5">
-  <p> </p>
-  <button (click)="logout()">Kijelentkezés</button>
-
+  @if (user.isAdmin() || user.isServicer()) {
+    <app-dashboard></app-dashboard>
+  } @else if (user.isClient()){
+    <app-myreservations-list></app-myreservations-list>
+  }
 </div>
 

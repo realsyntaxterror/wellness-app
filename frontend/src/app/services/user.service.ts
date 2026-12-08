@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
-import {BehaviorSubject, catchError, map, Observable, of, Subject, tap} from "rxjs";
+import {BehaviorSubject, catchError, finalize, map, Observable, of, Subject, tap} from "rxjs";
 import {AuthenticatedUserModel} from "../models/authenticated-user.model";
 import {CreateGuestBookingModel} from "../components/pages/booking-demo/models/create-guest-booking-model";
 import {environment} from "../../environments/environment";
@@ -27,8 +27,13 @@ export class UserService {
     };
 
 
-  public loggedInUser: BehaviorSubject<AuthenticatedUserModel> = new BehaviorSubject<AuthenticatedUserModel>(this.INITIAL_USER_STATE);
+  public loggedInUser: BehaviorSubject<AuthenticatedUserModel> =
+    new BehaviorSubject<AuthenticatedUserModel>(this.INITIAL_USER_STATE);
 
+  private readonly sessionReadySubject =
+    new BehaviorSubject<boolean>(false);
+
+  readonly sessionReady$ = this.sessionReadySubject.asObservable();
 
   private toAuthenticatedUser(user: AuthenticatedUserModel): AuthenticatedUserModel {
     return {
@@ -53,6 +58,7 @@ export class UserService {
         this.loggedInUser.next(this.INITIAL_USER_STATE);
         return of(this.INITIAL_USER_STATE);
       }),
+      finalize(() => this.sessionReadySubject.next(true))
     );
   }
 
@@ -63,7 +69,9 @@ export class UserService {
 
     return this.http.get<AuthenticatedUserModel>(this.BASE_URL + '/users/me', { headers }).pipe(
       map((user) => this.toAuthenticatedUser(user)),
-      tap((user) => this.loggedInUser.next(user)),
+      tap((user) => {
+        this.loggedInUser.next(user);
+      })
     );
   }
 
@@ -73,6 +81,9 @@ export class UserService {
       tap(() => this.loggedInUser.next(this.INITIAL_USER_STATE)),
     );
   };
+
+
+
 
   //innen minden csak teszt/demo
   public adminButton() : Observable<{ message: string }> {

@@ -22,16 +22,8 @@ export class BasicLoginComponent {
 
   public basicLogin(loginForm: NgForm) {
     this.userService.basicLogin(loginForm.value).subscribe({
-      next: (user) => {
-        const destination =
-          user.isAdmin() || user.role === 'ADMIN'
-            ? '/dashboard'
-            : user.isServicer() || user.role === 'SERVICER'
-              ? '/dashboard'
-              : user.isClient() || user.role === 'USER' || user.role === 'CLIENT'
-                ? '/my-reservations'
-                : '/home';
-        this.router.navigateByUrl(destination);
+      next: () => {
+        this.router.navigateByUrl('/home');
       }
     });
   }

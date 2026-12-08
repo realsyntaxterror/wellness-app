@@ -12,11 +12,7 @@ export class AppComponent implements OnInit {
   private userService = inject(UserService);
 
   ngOnInit(): void {
-    // weboldal újratöltés esetén a felhasználó betöltése
-    this.userService.getUserInfo().subscribe({
-      error: () => {
-        this.userService.loggedInUser.next(this.userService.INITIAL_USER_STATE);
-      }
-    });
+    // weboldal betöltés esetén a felhasználói adatok lekérése
+    this.userService.getUserInfo().subscribe();
   }
 }

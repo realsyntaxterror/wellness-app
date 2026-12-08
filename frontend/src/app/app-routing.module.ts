@@ -22,6 +22,7 @@ import {BookingListComponent} from "./components/pages/adminpage/booking-list/bo
 import {ServiceModifyComponent} from "./components/pages/adminpage/service-modify/service-modify.component";
 import {MyreservationsListComponent} from "./components/pages/adminpage/myreservations-list/myreservations-list.component";
 import {PublicHomeComponent} from "./components/pages/public-home/public-home.component";
+import {loginGuard} from "./utils/guards/login.guard";
 
 
 const routes: Routes = [
@@ -29,7 +30,7 @@ const routes: Routes = [
   {path: 'calendar', loadComponent: () => import('./components/pages/calendar/calendar-settings.component').then(m => m.CalendarSettingsComponent)},
   {path: 'booking/:token/calendar', loadComponent: () => import('./components/pages/calendar/booking-calendar.component').then(m => m.BookingCalendarComponent)},
   {path: 'public-home', component: PublicHomeComponent},
-  {path: 'login',component: LoginComponent},
+  {path: 'login',component: LoginComponent, canActivate: [loginGuard]},
   {path: 'home', component: HomeComponent, canActivate: [authGuard]},
   {path: 'guest', component: GuestDemoComponent},
   {path: 'booking', component: BookingDemoComponent},
