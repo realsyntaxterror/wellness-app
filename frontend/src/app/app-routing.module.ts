@@ -45,7 +45,7 @@ const routes: Routes = [
   {path: 'admin/services/:id/modify', component: ServiceModifyComponent, canActivate: [roleGuard], data: {roles: ['ADMIN', 'SERVICER']}},
   {path: 'admin/services', component: ServiceListComponent, canActivate: [roleGuard], data: {roles: ['ADMIN', 'SERVICER']}},
   {path: 'admin/users', component: UserListComponent, canActivate: [roleGuard], data: {roles: ['ADMIN']}},
-  {path: 'admin/user-register', component: UserRegisterComponent, canActivate: [authGuard]},
+  {path: 'admin/user-register', component: UserRegisterComponent, canActivate: [roleGuard], data: {roles: ['ADMIN']}},
 
   {path: 'booking', component: SelectServiceComponent},
   {path: 'booking/select-session/:serviceId', component: SelectSessionComponent},

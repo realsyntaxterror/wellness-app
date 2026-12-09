@@ -10,7 +10,7 @@ export const adminNavItems: NavItem[] = [
   { label: 'Ünnepnapok', route: '/admin/holidays' },
   { label: 'Foglalások', route: '/admin/bookings' },
   { label: 'Szolgáltatások listája', route: '/admin/services' },
-  { label: 'Új szolgáltató létrehozása', route: '/admin/user-register' },
+  { label: 'Új felhasználó létrehozása', route: '/admin/user-register' },
   { label: 'Új szolgáltatás létrehozása', route: '/admin/services/create' },
 ];
 

@@ -1,15 +1,8 @@
 <div class="container py-4">
   <div class="register-header mb-4">
     <h1 class="h2 mb-2">Felhasználó létrehozása</h1>
-    @if (targetRole) {
-      <p class="text-body-secondary mb-0">
-        Létrehozandó felhasználótípus:
-        <strong>{{ targetRole === 'ADMIN' ? 'Admin' : 'Szolgáltató' }}</strong>
-      </p>
-    }
   </div>
 
-  @if (targetRole) {
     <form class="card register-card shadow-sm" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="card-body p-4">
         <div class="row g-3">
@@ -44,9 +37,29 @@
               <small class="text-danger">Adj meg egy érvényes telefonszámot.</small>
             }
           </div>
-        </div>
 
-        @if (targetRole === 'SERVICER') {
+          <div class="col-md-6">
+            <label for="password" class="form-label">Jelszó</label>
+            <input id="password" type="password" class="form-control" formControlName="password">
+            @if (form.controls.password.touched && form.controls.password.invalid) {
+              <small class="text-danger">A jelszó megadása kötelező, legfeljebb 30 karakter lehet.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="userType" class="form-label">Felhasználó típusa</label>
+            <select id="userType" class="form-select" formControlName="userType">
+              <option value="" disabled>Válassz felhasználótípust</option>
+              <option value="ADMIN">Admin</option>
+              <option value="SERVICER">Servicer</option>
+            </select>
+            @if (form.controls.userType.touched && form.controls.userType.invalid) {
+              <small class="text-danger">A felhasználó típusának kiválasztása kötelező.</small>
+            }
+          </div>
+
+        </div>
+        @if (form.controls.userType.getRawValue() === 'SERVICER'){
           <section class="servicer-settings mt-4">
             <h2 class="h5 mb-3">Szolgáltatói beállítások</h2>
 
@@ -154,13 +167,8 @@
         }
 
         <button type="submit" class="btn btn-success mt-4">
-          {{ targetRole === 'ADMIN' ? 'Admin létrehozása' : 'Szolgáltató létrehozása' }}
+          Felhasználó létrehozása
         </button>
       </div>
     </form>
-  } @else {
-    <div class="alert alert-warning" role="alert">
-      A regisztrációs oldal Admin vagy Servicer jogosultsággal használható.
-    </div>
-  }
 </div>

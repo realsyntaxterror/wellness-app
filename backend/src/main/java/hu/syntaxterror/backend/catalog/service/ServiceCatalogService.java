@@ -22,7 +22,6 @@ public class ServiceCatalogService {
     private final ServiceRepository serviceRepository;
     private final ServiceScheduleRepository serviceScheduleRepository;
     private final ServiceSessionRepository serviceSessionRepository;
-    private final UserService userService;
 
     public List<ServiceDisplayDto> listServices() {
         return serviceRepository.findAll().stream().map(ServiceDisplayDto::new).toList();
@@ -68,9 +67,8 @@ public class ServiceCatalogService {
     }
 
 
-    public ServiceSessionEntity createExtraordinarySession(CreateExtraordinarySessionDto dto) {
+    public ServiceSessionEntity createExtraordinarySession(UserEntity servicer, CreateExtraordinarySessionDto dto) {
         ServiceEntity service = getService(dto.serviceId());
-        UserEntity servicer = dto.servicerId() != null ? userService.findById(dto.servicerId()) : null;
 
         ServiceSessionEntity session = ServiceSessionEntity.builder()
                 .service(service)

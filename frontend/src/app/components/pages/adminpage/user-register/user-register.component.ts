@@ -1,19 +1,12 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import { UserService } from '../../../../services/user.service';
 import { ServiceService } from '../../../../services/service.service';
 import {ServiceOptionModel} from "./model/service-option-model";
+import {UserRegisterModel} from "./model/user-register-model";
+import {DayOff} from "./model/day-off";
+import {AvailabilityWindow} from "./model/availability-window";
 
-type DayOff = {
-  dayOffDate: string;
-  reason: string;
-};
-
-type AvailabilityWindow = {
-  dayOfWeek: string;
-  startTime: string;
-  endTime: string;
-};
 
 @Component({
   imports: [ReactiveFormsModule, FormsModule],
@@ -34,6 +27,8 @@ export class UserRegisterComponent implements OnInit {
       Validators.required,
       Validators.pattern(/^\+?[0-9\s()-]{7,20}$/),
     ]],
+    password: ['', [Validators.required, Validators.maxLength(30)]],
+    userType: ['', Validators.required]
   });
 
   protected services = signal<ServiceOptionModel[]>([]);
@@ -43,19 +38,7 @@ export class UserRegisterComponent implements OnInit {
   protected errorMessage = '';
   protected infoMessage = '';
 
-  protected get targetRole(): 'ADMIN' | 'SERVICER' | null {
-    const role = this.userService.loggedInUser.getValue().role;
-    if (role === 'ADMIN') {
-      return 'SERVICER';
-    }
-    return role === 'SERVICER' ? 'ADMIN' : null;
-  }
-
   ngOnInit(): void {
-    if (this.targetRole !== 'SERVICER') {
-      return;
-    }
-
     this.serviceService.getServiceOptions().subscribe({
       next: (services) => {
         this.services.set(services.filter(
@@ -98,18 +81,8 @@ export class UserRegisterComponent implements OnInit {
     this.errorMessage = '';
     this.infoMessage = '';
 
-    if (!this.targetRole) {
-      this.errorMessage = 'Ehhez a művelethez Admin vagy Servicer jogosultság szükséges.';
-      return;
-    }
-
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      return;
-    }
-
-    if (this.targetRole === 'SERVICER' && this.selectedServiceIds.length === 0) {
-      this.errorMessage = 'Válassz legalább egy szolgáltatást a szolgáltatóhoz.';
       return;
     }
 
@@ -125,7 +98,23 @@ export class UserRegisterComponent implements OnInit {
       return;
     }
 
-    this.infoMessage =
-      'Az űrlap adatai érvényesek, de a felhasználó-regisztrációhoz és a szolgáltatói beállítások mentéséhez még nincs backend végpont. Az adatok nem kerültek mentésre.';
+    const formValue = this.form.getRawValue();
+
+    const newUser: UserRegisterModel = {
+      firstName: formValue.firstName.trim(),
+      lastName: formValue.lastName.trim(),
+      email: formValue.email.trim(),
+      phoneNumber: formValue.phoneNumber.trim(),
+      password: formValue.password,
+      userType: formValue.userType,
+      serviceIds: this.selectedServiceIds,
+      dayOffs: this.dayOffs,
+      availabilityWindows: this.availabilityWindows,
+    };
+
+    this.userService.createUser(newUser).subscribe({
+        next: ()=> this.infoMessage = "Felhasználó sikeresen létrehozva!",
+        error: () => this.errorMessage = "Sikertelen felhasználó létrehozás",
+    });
   }
 }

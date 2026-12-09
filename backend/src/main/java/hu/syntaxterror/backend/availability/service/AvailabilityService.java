@@ -10,6 +10,7 @@ import hu.syntaxterror.backend.holiday.service.HolidayService;
 import hu.syntaxterror.backend.servicer.service.ServicerService;
 import hu.syntaxterror.backend.settings.service.BookingSettingsService;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
+import hu.syntaxterror.backend.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,9 +25,10 @@ public class AvailabilityService {
     private final ServiceSessionRepository serviceSessionRepository;
     private final BookingItemRepository bookingItemRepository;
     private final HolidayService holidayService;
-    private final ServicerService servicerService;
     private final BookingSettingsService bookingSettingsService;
     private final Clock clock;
+    private final UserService userService;
+    private final ServicerService servicerService;
 
     public List<AvailableSlotDto> findAvailableSlots(AvailabilityQueryDto query) {
         LocalDate today = LocalDate.now(clock);

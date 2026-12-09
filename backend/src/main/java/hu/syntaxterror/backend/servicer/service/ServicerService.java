@@ -7,23 +7,21 @@ import hu.syntaxterror.backend.common.exception.BusinessException;
 import hu.syntaxterror.backend.servicer.model.domain.ServicerAvailabilityEntity;
 import hu.syntaxterror.backend.servicer.model.domain.ServicerDayOffEntity;
 import hu.syntaxterror.backend.servicer.model.domain.ServicerServiceEntity;
-import hu.syntaxterror.backend.servicer.model.dto.AssignServicerServiceDto;
-import hu.syntaxterror.backend.servicer.model.dto.CreateServicerAvailabilityDto;
-import hu.syntaxterror.backend.servicer.model.dto.CreateServicerDayOffDto;
-import hu.syntaxterror.backend.servicer.model.dto.ServicerOptionDto;
+import hu.syntaxterror.backend.servicer.model.dto.*;
 import hu.syntaxterror.backend.servicer.repository.ServicerAvailabilityRepository;
 import hu.syntaxterror.backend.servicer.repository.ServicerDayOffRepository;
 import hu.syntaxterror.backend.servicer.repository.ServicerServiceRepository;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
-import hu.syntaxterror.backend.user.repository.UserRepository;
-import hu.syntaxterror.backend.user.service.UserService;
+import hu.syntaxterror.backend.user.model.domain.UserType;
+import hu.syntaxterror.backend.user.model.dto.user_register.AvailabilityDto;
+import hu.syntaxterror.backend.user.model.dto.user_register.DayOffDto;
+import hu.syntaxterror.backend.user.model.dto.user_register.UserRegisterDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -33,14 +31,26 @@ public class ServicerService {
     private final ServicerServiceRepository servicerServiceRepository;
     private final ServicerDayOffRepository servicerDayOffRepository;
     private final ServicerAvailabilityRepository servicerAvailabilityRepository;
-    private final UserService userService;
     private final ServiceCatalogService serviceCatalogService;
 
-    public ServicerServiceEntity assignServiceToServicer(AssignServicerServiceDto dto) {
+
+    public void handleServicerCreationData(UserEntity servicer, UserRegisterDto dto) {
+        for (Long serviceId : dto.serviceIds()) {
+            AssignServicerServiceDto assignServicerServiceDto = new AssignServicerServiceDto(servicer.getId(), serviceId);
+            assignServiceToServicer(servicer, assignServicerServiceDto);
+        }
+        for (DayOffDto dayOff : dto.dayOffs()) {
+            addDayOff(servicer, dayOff);
+        }
+        for (AvailabilityDto availability : dto.availabilityWindows()) {
+            addAvailabilityWindow(servicer, availability);
+        }
+    }
+
+    public ServicerServiceEntity assignServiceToServicer(UserEntity servicer, AssignServicerServiceDto dto) {
         if (servicerServiceRepository.existsByServicer_IdAndService_Id(dto.servicerId(), dto.serviceId())) {
             throw new BusinessException("A szolgáltató ezt a szolgáltatást már nyújtja");
         }
-        UserEntity servicer = userService.findById(dto.servicerId());
         ServiceEntity service = serviceCatalogService.getService(dto.serviceId());
 
         ServicerServiceEntity link = ServicerServiceEntity.builder()
@@ -54,10 +64,6 @@ public class ServicerService {
         return servicerServiceRepository.findAll().stream().map(ServiceDto::new).toList();
     }
 
-    public List<ServicerOptionDto> getAllServicers() {
-        return userService.getAllServicers();
-    }
-
     public List<ServicerServiceEntity> listServicesOfServicer(Long servicerId) {
         return servicerServiceRepository.findAllByServicer_Id(servicerId);
     }
@@ -66,8 +72,7 @@ public class ServicerService {
         return servicerServiceRepository.findAllByService_Id(serviceId);
     }
 
-    public ServicerDayOffEntity addDayOff(CreateServicerDayOffDto dto) {
-        UserEntity servicer = userService.findById(dto.servicerId());
+    public ServicerDayOffEntity addDayOff(UserEntity servicer, DayOffDto dto) {
         ServicerDayOffEntity dayOff = ServicerDayOffEntity.builder()
                 .servicer(servicer)
                 .dayOffDate(dto.dayOffDate())
@@ -80,8 +85,7 @@ public class ServicerService {
         return servicerDayOffRepository.existsByServicer_IdAndDayOffDate(servicerId, date);
     }
 
-    public ServicerAvailabilityEntity addAvailabilityWindow(CreateServicerAvailabilityDto dto) {
-        UserEntity servicer = userService.findById(dto.servicerId());
+    public ServicerAvailabilityEntity addAvailabilityWindow(UserEntity servicer, AvailabilityDto dto) {
         ServicerAvailabilityEntity availability = ServicerAvailabilityEntity.builder()
                 .servicer(servicer)
                 .dayOfWeek(dto.dayOfWeek())

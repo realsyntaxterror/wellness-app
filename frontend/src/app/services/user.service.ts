@@ -4,6 +4,7 @@ import {BehaviorSubject, catchError, finalize, map, Observable, of, Subject, tap
 import {AuthenticatedUserModel} from "../models/authenticated-user.model";
 import {CreateGuestBookingModel} from "../components/pages/booking-demo/models/create-guest-booking-model";
 import {environment} from "../../environments/environment";
+import {UserRegisterModel} from "../components/pages/adminpage/user-register/model/user-register-model";
 
 @Injectable({
   providedIn: 'root'
@@ -82,7 +83,9 @@ export class UserService {
     );
   };
 
-
+  public createUser(newUser: UserRegisterModel) {
+      return this.http.post<void>(this.BASE_URL + '/admin/createUser', newUser);
+  }
 
 
   //innen minden csak teszt/demo
