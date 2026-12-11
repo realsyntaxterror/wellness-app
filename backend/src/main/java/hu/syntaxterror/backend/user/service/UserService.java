@@ -1,7 +1,6 @@
 package hu.syntaxterror.backend.user.service;
 
-import hu.syntaxterror.backend.common.exception.NotFoundException;
-import hu.syntaxterror.backend.servicer.model.dto.AssignServicerServiceDto;
+import hu.syntaxterror.backend.common.config.exception.NotFoundException;
 import hu.syntaxterror.backend.servicer.model.dto.ServicerOptionDto;
 import hu.syntaxterror.backend.servicer.service.ServicerService;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
@@ -9,8 +8,6 @@ import hu.syntaxterror.backend.user.model.domain.UserType;
 import hu.syntaxterror.backend.user.model.dto.AuthenticatedUserDto;
 import hu.syntaxterror.backend.user.model.dto.CreateUserDto;
 import hu.syntaxterror.backend.user.model.dto.UserDto;
-import hu.syntaxterror.backend.user.model.dto.user_register.AvailabilityDto;
-import hu.syntaxterror.backend.user.model.dto.user_register.DayOffDto;
 import hu.syntaxterror.backend.user.model.dto.user_register.UserRegisterDto;
 import hu.syntaxterror.backend.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

@@ -1,4 +1,4 @@
-package hu.syntaxterror.backend.common.exception;
+package hu.syntaxterror.backend.common.config.exception;
 
 public class BusinessException extends RuntimeException {
 

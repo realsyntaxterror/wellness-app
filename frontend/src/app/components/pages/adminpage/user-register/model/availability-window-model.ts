@@ -1,4 +1,4 @@
-export interface AvailabilityWindow{
+export interface AvailabilityWindowModel {
   dayOfWeek: string;
   startTime: string;
   endTime: string;

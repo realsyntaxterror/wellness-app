@@ -4,8 +4,8 @@ import { UserService } from '../../../../services/user.service';
 import { ServiceService } from '../../../../services/service.service';
 import {ServiceOptionModel} from "./model/service-option-model";
 import {UserRegisterModel} from "./model/user-register-model";
-import {DayOff} from "./model/day-off";
-import {AvailabilityWindow} from "./model/availability-window";
+import {DayOffModel} from "./model/day-off-model";
+import {AvailabilityWindowModel} from "./model/availability-window-model";
 
 
 @Component({
@@ -33,8 +33,8 @@ export class UserRegisterComponent implements OnInit {
 
   protected services = signal<ServiceOptionModel[]>([]);
   protected selectedServiceIds: number[] = [];
-  protected dayOffs: DayOff[] = [];
-  protected availabilityWindows: AvailabilityWindow[] = [];
+  protected dayOffs: DayOffModel[] = [];
+  protected availabilityWindows: AvailabilityWindowModel[] = [];
   protected errorMessage = '';
   protected infoMessage = '';
 

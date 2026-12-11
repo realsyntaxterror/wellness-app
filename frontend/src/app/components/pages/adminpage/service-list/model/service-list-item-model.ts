@@ -1,6 +1,6 @@
 import {ServicerOptionModel} from "./servicer-option-model";
 
-export interface ServiceModel {
+export interface ServiceListItemModel {
   id?: number;
   name: string;
   description: string;

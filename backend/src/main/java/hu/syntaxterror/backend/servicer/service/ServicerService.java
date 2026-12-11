@@ -1,9 +1,9 @@
 package hu.syntaxterror.backend.servicer.service;
 
 import hu.syntaxterror.backend.catalog.model.domain.ServiceEntity;
-import hu.syntaxterror.backend.catalog.model.dto.ServiceDto;
+import hu.syntaxterror.backend.catalog.model.dto.ServiceListItemDto;
 import hu.syntaxterror.backend.catalog.service.ServiceCatalogService;
-import hu.syntaxterror.backend.common.exception.BusinessException;
+import hu.syntaxterror.backend.common.config.exception.BusinessException;
 import hu.syntaxterror.backend.servicer.model.domain.ServicerAvailabilityEntity;
 import hu.syntaxterror.backend.servicer.model.domain.ServicerDayOffEntity;
 import hu.syntaxterror.backend.servicer.model.domain.ServicerServiceEntity;
@@ -12,7 +12,6 @@ import hu.syntaxterror.backend.servicer.repository.ServicerAvailabilityRepositor
 import hu.syntaxterror.backend.servicer.repository.ServicerDayOffRepository;
 import hu.syntaxterror.backend.servicer.repository.ServicerServiceRepository;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
-import hu.syntaxterror.backend.user.model.domain.UserType;
 import hu.syntaxterror.backend.user.model.dto.user_register.AvailabilityDto;
 import hu.syntaxterror.backend.user.model.dto.user_register.DayOffDto;
 import hu.syntaxterror.backend.user.model.dto.user_register.UserRegisterDto;
@@ -22,7 +21,10 @@ import org.springframework.stereotype.Service;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -60,8 +62,39 @@ public class ServicerService {
         return servicerServiceRepository.save(link);
     }
 
-    public List<ServiceDto> getAllServicesWithServicers() {
-        return servicerServiceRepository.findAll().stream().map(ServiceDto::new).toList();
+    /**
+     * Ez csak azokat a service-eket adja vissza
+     * amikhez hozzá van rendelve legalább 1 servicer
+     */
+    public List<ServiceListItemDto> getAllServicesWithServicers() {
+        return servicerServiceRepository.findAll().stream().map(ServiceListItemDto::new).toList();
+    }
+
+    /**
+     * Ez az összes service-t visszaadja.
+     * Amihez nincs hozzárendelve servicer
+     * ott a servicer mező összes eleme null lessz
+     */
+    public List<ServiceListItemDto> getAllServicesAsListItem() {
+        List<ServiceListItemDto> assignedServices =
+                getAllServicesWithServicers();
+
+        List<ServiceListItemDto> allCatalogServices =
+                serviceCatalogService.listServicesAsListItems();
+
+        Set<Long> assignedServiceIds = assignedServices.stream()
+                .map(ServiceListItemDto::id)
+                .collect(Collectors.toSet());
+
+        List<ServiceListItemDto> unassignedCatalogServices =
+                allCatalogServices.stream()
+                        .filter(dto -> !assignedServiceIds.contains(dto.id()))
+                        .toList();
+
+        List<ServiceListItemDto> result = new ArrayList<>(assignedServices);
+        result.addAll(unassignedCatalogServices);
+
+        return result;
     }
 
     public List<ServicerServiceEntity> listServicesOfServicer(Long servicerId) {

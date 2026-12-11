@@ -11,6 +11,6 @@ export class BookingService {
   private BASE_URL: string = environment.serverUrl + '/api';
 
   getServiceDisplays() : Observable<ServiceDisplayModel[]> {
-      return this.httpClient.get<ServiceDisplayModel[]>(this.BASE_URL + '/services');
+      return this.httpClient.get<ServiceDisplayModel[]>(this.BASE_URL + '/public/services');
   }
 }

@@ -18,7 +18,7 @@ public class EndpointPath {
     }
 
     public static class Catalog {
-        public static final String SERVICES = BASE_PATH + "/services";
+        public static final String SERVICES = BASE_PATH + "/public/services";
         public static final String SESSION = BASE_PATH + "/services/sessions";
         public static final String SERVICER_OPTIONS = BASE_PATH + "/services/servicers";
         public static final String SERVICES_LIST = BASE_PATH + "/services/list";

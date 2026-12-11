@@ -6,7 +6,6 @@ import {authGuard} from "./utils/guards/auth.guard";
 import {AdminpageComponent} from "./components/pages/adminpage/adminpage.component";
 import {roleGuard} from "./utils/guards/role.guard";
 import {GuestDemoComponent} from "./components/pages/guest-demo/guest-demo.component";
-import {BookingDemoComponent} from "./components/pages/booking-demo/booking-demo.component";
 import {ServiceCreateComponent} from "./components/pages/adminpage/service-create/service-create.component";
 import {ServiceListComponent} from "./components/pages/adminpage/service-list/service-list.component";
 import {UserListComponent} from "./components/pages/adminpage/user-list/user-list.component";

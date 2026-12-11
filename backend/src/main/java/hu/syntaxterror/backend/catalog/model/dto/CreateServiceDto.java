@@ -29,6 +29,5 @@ public record CreateServiceDto(
         @Min(1)
         @Max(30)
         Integer maxParticipants
-
 ) {
 }

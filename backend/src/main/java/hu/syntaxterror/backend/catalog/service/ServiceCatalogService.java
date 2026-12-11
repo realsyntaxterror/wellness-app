@@ -3,13 +3,15 @@ import hu.syntaxterror.backend.catalog.model.domain.ServiceEntity;
 import hu.syntaxterror.backend.catalog.model.domain.ServiceScheduleEntity;
 import hu.syntaxterror.backend.catalog.model.domain.ServiceSessionEntity;
 import hu.syntaxterror.backend.catalog.model.dto.*;
+import hu.syntaxterror.backend.catalog.model.dto.CreateServiceDto;
+import hu.syntaxterror.backend.catalog.model.dto.session_register.CreateServiceWithSessionDto;
+import hu.syntaxterror.backend.catalog.model.dto.session_register.ScheduleDto;
 import hu.syntaxterror.backend.catalog.repository.ServiceRepository;
 import hu.syntaxterror.backend.catalog.repository.ServiceScheduleRepository;
 import hu.syntaxterror.backend.catalog.repository.ServiceSessionRepository;
-import hu.syntaxterror.backend.common.exception.BusinessException;
-import hu.syntaxterror.backend.common.exception.NotFoundException;
+import hu.syntaxterror.backend.common.config.exception.BusinessException;
+import hu.syntaxterror.backend.common.config.exception.NotFoundException;
 import hu.syntaxterror.backend.user.model.domain.UserEntity;
-import hu.syntaxterror.backend.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +27,10 @@ public class ServiceCatalogService {
 
     public List<ServiceDisplayDto> listServices() {
         return serviceRepository.findAll().stream().map(ServiceDisplayDto::new).toList();
+    }
+
+    public List<ServiceListItemDto> listServicesAsListItems() {
+        return serviceRepository.findAll().stream().map(ServiceListItemDto::new).toList();
     }
 
     public ServiceEntity getService(Long id) {
@@ -55,8 +61,44 @@ public class ServiceCatalogService {
         return serviceRepository.save(service);
     }
 
-    public ServiceScheduleEntity createSchedule(CreateServiceScheduleDto dto) {
+    public ServiceEntity createServiceWithSession(CreateServiceWithSessionDto dto) {
+
+        //validateServiceDto(dto);
+
+        String serviceName = dto.name().trim();
+
+        if (serviceRepository.existsByNameIgnoreCase(serviceName)) {
+            throw new BusinessException(
+                    "Már létezik ilyen nevű szolgáltatás!"
+            );
+        }
+
+        ServiceEntity service = ServiceEntity.builder()
+                .name(serviceName)
+                .description(dto.description())
+                .price(dto.price())
+                .minParticipants(dto.minParticipants())
+                .maxParticipants(dto.maxParticipants())
+                .build();
+        serviceRepository.save(service);
+        createSchedule(service, dto.schedule());
+
+        return service;
+    }
+
+    public ServiceScheduleEntity createSchedule(ServiceEntity service, ScheduleDto dto) {
+        ServiceScheduleEntity schedule = ServiceScheduleEntity.builder()
+                .service(service)
+                .dayOfWeek(dto.dayOfWeek())
+                .startTime(dto.startTime())
+                .durationMinutes(dto.durationMinutes())
+                .build();
+        return serviceScheduleRepository.save(schedule);
+    }
+
+    public ServiceScheduleEntity addSchedule(CreateServiceScheduleDto dto) {
         ServiceEntity service = getService(dto.serviceId());
+
         ServiceScheduleEntity schedule = ServiceScheduleEntity.builder()
                 .service(service)
                 .dayOfWeek(dto.dayOfWeek())

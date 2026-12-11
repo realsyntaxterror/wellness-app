@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import {BookingService} from "../../../../services/booking.service";
 import {ServiceDisplayModel} from "./model/service-display-model";
@@ -14,12 +14,13 @@ export class SelectServiceComponent implements OnInit{
   protected readonly selectedServiceIds = new Set<number>();
   private readonly bookingService = inject(BookingService);
 
-  protected services : ServiceDisplayModel[] = [];
+
+  protected services = signal<ServiceDisplayModel[]>([]);
 
   ngOnInit() {
     this.bookingService.getServiceDisplays().subscribe({
       next: services => {
-        this.services = services;
+        this.services.set(services);
       }
     });
   }

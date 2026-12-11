@@ -11,11 +11,11 @@ import {
   Validators
 } from '@angular/forms';
 
-import { ServiceModel } from '../service-list/model/service-model';
+import { ServiceListItemModel } from '../service-list/model/service-list-item-model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgIf } from '@angular/common';
 import {RouterLink} from "@angular/router";
-import {CreateServiceModel} from "../../../../models/create-service-model";
+import {CreateServiceWithSessionModel} from "./model/create-service-with-session-model";
 @Component({
   selector: 'app-service-create',
   imports: [
@@ -118,12 +118,21 @@ export class ServiceCreateComponent {
     }
 
     const rawValue = this.form.getRawValue();
-    const service: CreateServiceModel = {
-      name: rawValue.name ?? '',
-      description: rawValue.description ?? '',
+    const service: CreateServiceWithSessionModel = {
+      name: rawValue.name?.trim() ?? '',
+      description: rawValue.description?.trim() ?? '',
       price: rawValue.price ?? 1,
       minParticipants: rawValue.minParticipants ?? 1,
-      maxParticipants: rawValue.maxParticipants ?? 30
+      maxParticipants: rawValue.maxParticipants ?? 30,
+      schedule: {
+        dayOfWeek: rawValue.dayOfWeek?.trim() ?? '',
+        startTime: rawValue.startTime?.trim() ?? '',
+        durationMinutes: rawValue.durationMinutes ?? 1,
+      },
+      extraOrdinarySession: {
+        extraOrdinary: rawValue.extraordinary ?? false,
+        extraSessionDate: rawValue.sessionDate?.trim() ?? '',
+      }
     };
 
     this.serviceService

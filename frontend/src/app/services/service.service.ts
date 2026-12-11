@@ -1,9 +1,9 @@
 import {inject,Injectable} from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {ServiceModel} from "../components/pages/adminpage/service-list/model/service-model";
+import {ServiceListItemModel} from "../components/pages/adminpage/service-list/model/service-list-item-model";
 import {Observable} from "rxjs";
 import {environment} from "../../environments/environment";
-import {CreateServiceModel} from "../models/create-service-model";
+import {CreateServiceWithSessionModel} from "../components/pages/adminpage/service-create/model/create-service-with-session-model";
 import {ServicerOptionModel} from "../components/pages/adminpage/service-list/model/servicer-option-model";
 import {ServiceOptionModel} from "../components/pages/adminpage/user-register/model/service-option-model";
 
@@ -16,8 +16,8 @@ export class ServiceService {
 
   private BASE_URL: string = environment.serverUrl + '/api';
 
-  createService(service: CreateServiceModel): Observable<CreateServiceModel> {
-    return this.httpClient.post<CreateServiceModel>(
+  createService(service: CreateServiceWithSessionModel): Observable<CreateServiceWithSessionModel> {
+    return this.httpClient.post<CreateServiceWithSessionModel>(
       this.BASE_URL + "/services",
       service
     );
@@ -29,8 +29,8 @@ export class ServiceService {
     );
   }
 
-  getServices(): Observable<ServiceModel[]> {
-    return this.httpClient.get<ServiceModel[]>(
+  getServices(): Observable<ServiceListItemModel[]> {
+    return this.httpClient.get<ServiceListItemModel[]>(
       this.BASE_URL + "/services/list"
     );
   }

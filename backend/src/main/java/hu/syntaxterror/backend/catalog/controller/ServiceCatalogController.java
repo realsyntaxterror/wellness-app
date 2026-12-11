@@ -6,6 +6,7 @@ import hu.syntaxterror.backend.catalog.model.dto.CreateServiceDto;
 import hu.syntaxterror.backend.catalog.model.dto.CreateServiceScheduleDto;
 import hu.syntaxterror.backend.catalog.model.dto.ServiceDisplayDto;
 import hu.syntaxterror.backend.catalog.model.dto.ServiceOptionDto;
+import hu.syntaxterror.backend.catalog.model.dto.session_register.CreateServiceWithSessionDto;
 import hu.syntaxterror.backend.catalog.service.ServiceCatalogService;
 import hu.syntaxterror.backend.common.config.EndpointPath;
 import jakarta.validation.Valid;
@@ -36,9 +37,9 @@ public class ServiceCatalogController {
     @PostMapping(EndpointPath.Catalog.SERVICES)
     @Secured("ADMIN")
     @ResponseStatus(HttpStatus.CREATED)
-    public ServiceEntity createService(
-            @Valid @RequestBody CreateServiceDto createServiceDto){
-        return serviceCatalogService.createService(createServiceDto);
+    public ServiceEntity createServiceWithSession(
+            @Valid @RequestBody CreateServiceWithSessionDto createServiceWithSessionDto){
+        return serviceCatalogService.createServiceWithSession(createServiceWithSessionDto);
     }
 
     @PutMapping(EndpointPath.Catalog.SERVICES + "/{id}")
@@ -59,8 +60,8 @@ public class ServiceCatalogController {
     @PostMapping(EndpointPath.Catalog.SESSION)
     @Secured("ADMIN")
     @ResponseStatus(HttpStatus.CREATED)
-    public ServiceScheduleEntity createSession(@Valid @RequestBody CreateServiceScheduleDto dto) {
-        return serviceCatalogService.createSchedule(dto);
+    public ServiceScheduleEntity addSession(@Valid @RequestBody CreateServiceScheduleDto dto) {
+        return serviceCatalogService.addSchedule(dto);
     }
 
     @GetMapping(EndpointPath.Catalog.SERVICE_OPTIONS)

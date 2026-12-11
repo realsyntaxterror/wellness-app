@@ -1,5 +1,5 @@
-import {DayOff} from "./day-off";
-import {AvailabilityWindow} from "./availability-window";
+import {DayOffModel} from "./day-off-model";
+import {AvailabilityWindowModel} from "./availability-window-model";
 
 export interface UserRegisterModel {
   firstName : string;
@@ -9,6 +9,6 @@ export interface UserRegisterModel {
   password : string;
   userType : string;
   serviceIds : number[];
-  dayOffs : DayOff[];
-  availabilityWindows: AvailabilityWindow[]
+  dayOffs : DayOffModel[];
+  availabilityWindows: AvailabilityWindowModel[]
 }

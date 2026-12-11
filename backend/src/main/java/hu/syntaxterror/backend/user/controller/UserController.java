@@ -1,7 +1,7 @@
 package hu.syntaxterror.backend.user.controller;
 
 import hu.syntaxterror.backend.booking.service.BookingService;
-import hu.syntaxterror.backend.catalog.model.dto.ServiceDto;
+import hu.syntaxterror.backend.catalog.model.dto.ServiceListItemDto;
 import hu.syntaxterror.backend.common.config.EndpointPath;
 import hu.syntaxterror.backend.common.config.httpbasic.CustomUserDetails;
 import hu.syntaxterror.backend.servicer.model.dto.ServicerOptionDto;
@@ -73,8 +73,8 @@ public class UserController {
 
     @GetMapping(EndpointPath.Catalog.SERVICES_LIST)
     @Secured({"ADMIN", "SERVICER"})
-    public ResponseEntity<List<ServiceDto>> getServiceList(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        return new ResponseEntity<>(servicerService.getAllServicesWithServicers(), HttpStatus.OK);
+    public ResponseEntity<List<ServiceListItemDto>> getServiceList(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        return new ResponseEntity<>(servicerService.getAllServicesAsListItem(), HttpStatus.OK);
 //        if (userDetails.getAuthorities().contains("ADMIN")) {
 //            return new ResponseEntity<>(servicerService.getAllServicesWithServicers(), HttpStatus.OK);
 //        } else {

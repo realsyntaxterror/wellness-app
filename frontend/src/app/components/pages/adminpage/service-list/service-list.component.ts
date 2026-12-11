@@ -1,10 +1,10 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {ChangeDetectorRef, Component, inject, OnInit, signal} from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthenticatedUserModel } from '../../../../models/authenticated-user.model';
 import { UserService } from '../../../../services/user.service';
-import {ServiceModel} from "./model/service-model";
+import {ServiceListItemModel} from "./model/service-list-item-model";
 import {ServiceService} from "../../../../services/service.service";
 import {ServicerOptionModel} from "./model/servicer-option-model";
 
@@ -27,7 +27,7 @@ export class ServiceListComponent implements OnInit{
   private readonly userService = inject(UserService);
   private readonly serviceService = inject(ServiceService);
 
-  protected serviceList = signal<ServiceModel[]>([]);
+  protected serviceList = signal<ServiceListItemModel[]>([]);
   protected servicerOptions = signal<ServicerOptionModel[]>([]);
   protected selectedServicerId: number | 'ALL' = 'ALL';
   protected sortColumn: ServiceSortKey = 'name';
@@ -35,7 +35,7 @@ export class ServiceListComponent implements OnInit{
 
   ngOnInit() {
     this.getServices();
-    this.getServicers()
+    this.getServicers();
   }
 
   protected getServices() {
@@ -68,7 +68,7 @@ export class ServiceListComponent implements OnInit{
     return this.currentUser.isServicer();
   }
 
-  protected get services(): ServiceModel[] {
+  protected get services(): ServiceListItemModel[] {
     const services =
       this.selectedServicerId === 'ALL'
         ? this.serviceList()

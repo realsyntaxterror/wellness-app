@@ -14,6 +14,6 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
 
     List<UserEntity> findAllByUserType(UserType userType);
 
-    @Query("SELECT u.userType FROM  UserEntity u")
+    @Query("SELECT DISTINCT u.userType FROM  UserEntity u")
     List<String> getAllUserTypes();
 }
